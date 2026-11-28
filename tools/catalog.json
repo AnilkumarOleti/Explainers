@@ -267,6 +267,13 @@
           "ask": "How does a pill pull cholesterol out of your blood?"
         },
         {
+          "slug": "cholesterol-decoded",
+          "title": "Cholesterol, Decoded",
+          "blurb": "Plaque is particles times years. ApoB, LDL, HDL, Lp(a), the trials that prove what matters, and how to read your own lipid report.",
+          "artifact": "GjhAiTNbukRgk4nL99T7D8",
+          "ask": "Which cholesterol number actually predicts a heart attack?"
+        },
+        {
           "slug": "the-liver-refinery",
           "title": "The Liver Refinery",
           "blurb": "Everything you swallow passes through it first. Thirteen jobs of the liver, from sugar banking and ammonia disposal to drug metabolism, bile and regrowing after surgery.",
