@@ -494,6 +494,14 @@
           "artifact": "59bf967f-846e-4be8-8252-67029eceaecf"
         },
         {
+          "slug": "omaha-almanac",
+          "title": "The Omaha Almanac",
+          "blurb": "Warren Buffett and Charlie Munger's philosophy of money, thinking and living, as one snowball: wet snow, a long hill, and rocks to miss.",
+          "ask": "What did Warren Buffett and Charlie Munger know that most people don't?",
+          "next": {"slug": "mungers-latticework", "title": "Munger's Latticework", "question": "How did Charlie build a mind from the big ideas of every field?"},
+          "artifact": "3ba24e7e-f75b-43f8-8cbf-fd20404914d8"
+        },
+        {
           "slug": "selfish-gene",
           "title": "The Selfish Gene",
           "blurb": "Richard Dawkins's idea in pictures: you are a vehicle, and your genes are the drivers.",
