@@ -36,7 +36,11 @@
         },
         {
           "slug": "dont-peek",
-          "next": {"slug": "why-ab-winners-shrink", "title": "Why A/B Winners Shrink", "question": "You waited until the end. Why might the winner still disappoint after launch?"},
+          "next": {
+            "slug": "why-ab-winners-shrink",
+            "title": "Why A/B Winners Shrink",
+            "question": "You waited until the end. Why might the winner still disappoint after launch?"
+          },
           "starter": "Both versions are identical. Drag the slider and watch false wins climb, then try to make five peeks safe again.",
           "title": "Don't Peek",
           "blurb": "Why does checking a test early crown fake winners? Peeking and sequential testing.",
@@ -381,6 +385,13 @@
           "ask": "How do you switch a brain cell on with light?"
         },
         {
+          "slug": "brain-city",
+          "title": "Your Brain as a City of 86 Billion Citizens",
+          "blurb": "One thought, smelling rain and suddenly being seven, as a city-builder: neurons are residents, neurotransmitters are delivery trucks, myelin is an expressway, and sleep floods the streets clean.",
+          "artifact": "82faf10f-0330-44de-a6d9-df3041e2e5b5",
+          "ask": "What happens in your brain when a smell brings back a memory?"
+        },
+        {
           "slug": "why-cant-you-tickle-yourself",
           "title": "Why can't you tickle yourself?",
           "blurb": "Your brain knows your own touch is coming, so it turns the feeling down before it arrives.",
@@ -498,7 +509,11 @@
           "title": "The Omaha Almanac",
           "blurb": "Warren Buffett and Charlie Munger's philosophy of money, thinking and living, as one snowball: wet snow, a long hill, and rocks to miss.",
           "ask": "What did Warren Buffett and Charlie Munger know that most people don't?",
-          "next": {"slug": "mungers-latticework", "title": "Munger's Latticework", "question": "How did Charlie build a mind from the big ideas of every field?"},
+          "next": {
+            "slug": "mungers-latticework",
+            "title": "Munger's Latticework",
+            "question": "How did Charlie build a mind from the big ideas of every field?"
+          },
           "artifact": "3ba24e7e-f75b-43f8-8cbf-fd20404914d8"
         },
         {

@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your Brain as a City of 86 Billion Citizens | Explainers</title>
+<meta name="description" content="One thought, smelling rain and suddenly being seven, as a city-builder: neurons are residents, neurotransmitters are delivery trucks, myelin is an expressway, and sleep floods the streets clean.">
+<link rel="canonical" href="https://anilkumaroleti.github.io/Explainers/brain-city/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Explainers">
+<meta property="og:title" content="Your Brain as a City of 86 Billion Citizens">
+<meta property="og:description" content="One thought, smelling rain and suddenly being seven, as a city-builder: neurons are residents, neurotransmitters are delivery trucks, myelin is an expressway, and sleep floods the streets clean.">
+<meta property="og:url" content="https://anilkumaroleti.github.io/Explainers/brain-city/">
+<meta property="og:image" content="https://anilkumaroleti.github.io/Explainers/brain-city/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE   everyday learning with a city-builder grin: big pictures, few words, real science underneath
+   IDEA    a city-builder game: a status bar whose clock runs as you scroll, a tourist map of Neuropolis, one working machine per city department
+   PICTURE the brain-shaped city map with the rain-to-memory route lit stop by stop; then a house that shouts, a loading dock, a highway race, a sweeping crew, closing-time bells, a night flood
+   COLOUR  monsoon teal and zoning pastels; signal coral for every spark; departments in civic colours: residential yellow, highway-sign green, hi-vis orange, dusk peach, night blue
+   TYPE    Bungee (city signage) for the city sign + Overpass (highway lettering) for everything else
+   LAYOUT  title across the top, map beneath, play controls at the title's right; departments alternate text beside picture; phones stack title, picture, controls */
+:root{color-scheme:light;--ink:#17202a;--teal:#123139;--teal2:#173c45;--teal3:#2d5d67;--foam:#cfe3df;--mut:#9cc0ba;--coral:#ff5a4a;--coral2:#e2402f;--sun:#fbd75b;--hwy:#0b6b44;--hwy2:#075232;--viz:#ff8a3d;--dusk:#ffd6c4;--coffee:#6b3d22;--night:#0d182c;--water:#6fd6e8;--khaki:#c9a46a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--teal);color:var(--ink);font:17px/1.55 "Overpass",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-weight:900;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.4vw,54px)}
+h2{font-size:clamp(30px,3.3vw,44px)}
+h3{font-size:16px;font-weight:800;line-height:1.2;margin:0 0 8px}
+p{margin:0}
+ul,ol,dl{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+a{color:inherit}
+svg{display:block}
+.band{padding-block:clamp(36px,5vw,76px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px 8px;border-radius:999px;border:3px solid currentColor;background:transparent;font-weight:800;font-size:16px;line-height:1.1;cursor:pointer}
+.btn svg{width:16px;height:16px;fill:currentColor;flex:none}
+.btn:hover{background:rgba(23,32,42,.08)}
+.btn.hot{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.hot:hover{background:var(--coral2);border-color:var(--coral2)}
+.btn.sq{width:46px;padding:0}
+.btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px 6px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;font-size:15px;line-height:1.1;cursor:pointer}
+.chip i{width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid var(--ink);flex:none}
+.chip em{font-style:normal;font-weight:600;opacity:.72}
+.chip[aria-checked=true],.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.chip[aria-checked=true] i{border-color:#fff}
+.lbl{position:absolute;transform:translate(-50%,-50%);font:700 14px/1 "Overpass",sans-serif;background:var(--ink);color:#fff;padding:6px 8px 4px;border-radius:6px;white-space:nowrap;pointer-events:none}
+.lbl.lf{transform:translate(0,-50%)}
+.lbl.rt{transform:translate(-100%,-50%)}
+.scene{position:relative;container-type:inline-size}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.panel{border:3px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink);overflow:hidden}
+@container (max-width:540px){.lbl.opt,.lbl .w{display:none}.lbl{font-size:13px;padding:5px 6px 3px}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px}
+.facts div{border-top:3px solid currentColor;padding-top:8px}
+.facts dt{font-weight:900;font-size:24px;line-height:1.1}
+.facts dd{margin:4px 0 0;font-size:15px;line-height:1.35}
+.head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:end;margin-bottom:24px}
+.head p{font-size:18px}
+.head .b{display:grid;gap:10px}
+.dept{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+.dept.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.dept.rev .side{order:2}
+.side{display:grid;gap:18px}
+.b{display:grid;gap:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pic{margin:0;display:grid;gap:12px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:30px}
+.row3>div{border-top:3px solid currentColor;padding-top:10px}
+.row3 b{display:block;font-size:19px;font-weight:900;line-height:1.2;margin-bottom:4px}
+.row3 p{font-size:16px;line-height:1.45}
+.hud{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:clamp(10px,2.2vw,28px);padding:8px max(16px,3vw);background:#0b2329;color:#e9f4f1;border-bottom:3px solid var(--coral);transition:background-color .6s}
+.hud.night{background:#081120}
+.sign{font:19px/1 "Bungee",Impact,sans-serif;background:var(--hwy);color:#fff;border:2px solid #fff;box-shadow:0 0 0 2px var(--hwy);border-radius:7px;padding:7px 10px 4px;text-decoration:none;white-space:nowrap}
+.hs{display:grid;line-height:1.15}
+.hs span,.hm>span{font-size:13px;color:var(--mut)}
+.hs b,.ck b{font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ck{display:flex;align-items:center;gap:7px;margin-left:auto}
+.ck svg{width:22px;height:22px}
+.hm{display:grid;gap:5px;line-height:1}
+.hm i{display:block;width:92px;height:9px;background:#24454c;border-radius:9px;overflow:hidden}
+.hm .f{display:block;height:100%;width:10%;background:var(--coral);border-radius:9px}
+.hm.tr .f{background:var(--khaki)}
+.hud .sm{display:none}
+@media(max-width:760px){.hud .pop,.hud .pw{display:none}}
+@media(max-width:520px){.hud{gap:10px}.hm i{width:50px}.hud .lg{display:none}.hud .sm{display:inline}.sign{font-size:15px;padding:6px 8px 3px}.ck b{font-size:15px}}
+.hero{background:var(--teal);color:#eef6f4;padding-top:clamp(22px,3vw,40px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"ht hc" "map map" "stp stp" "nt nt";column-gap:32px;row-gap:14px;align-items:end}
+.ht{grid-area:ht}
+.lede{font-size:18px;color:var(--foam);max-width:44em;margin-top:12px}
+.hc{grid-area:hc;display:grid;gap:10px;justify-items:end;width:min(340px,100%)}
+.hc .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hc .btn:not(.hot){color:#eef6f4}
+.hc .btn:not(.hot):hover{background:rgba(255,255,255,.12)}
+.tick{font-weight:700;font-size:16px;line-height:1.35;color:#fff;min-height:2.7em;text-align:right}
+.mapbox{grid-area:map;position:relative;container-type:inline-size;aspect-ratio:1000/640;width:min(100%,max(560px,calc((100svh - 300px)*1.5625)));justify-self:center}
+.mapbox>svg{position:absolute;inset:0;width:100%;height:100%}
+.pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%)}
+.pin b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--ink);font-weight:800;font-size:15px;line-height:1;border:3px solid var(--coral);box-shadow:0 2px 0 rgba(0,0,0,.3);transition:transform .3s,background-color .3s,color .3s}
+.pin.done b{background:#ffd9d4}
+.pin.on b{background:var(--coral);color:#fff;transform:scale(1.28)}
+.pin span{position:absolute;white-space:nowrap;font-weight:700;font-size:14px;line-height:1;background:#0b2329;color:#fff;padding:6px 8px 4px;border-radius:6px}
+.pin .r{left:calc(100% + 7px);top:50%;transform:translateY(-50%)}
+.pin .l{right:calc(100% + 7px);top:50%;transform:translateY(-50%)}
+.pin .u{bottom:calc(100% + 7px);left:50%;transform:translateX(-50%)}
+.pin .d{top:calc(100% + 7px);left:50%;transform:translateX(-50%)}
+.pin.cs{width:0;height:0}
+.pin.cs .r{left:6px}
+.bub{position:absolute;bottom:calc(100% + 12px);left:-6px;background:#fff;color:var(--ink);font-style:normal;font-weight:800;font-size:15px;line-height:1.2;padding:8px 12px 6px;border-radius:12px;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.pin.say .bub{opacity:1;transform:none}
+.dist{position:absolute;transform:translate(-50%,-50%);font-weight:800;font-size:13px;line-height:1;color:var(--ink);background:rgba(255,255,255,.86);padding:5px 7px 3px;border-radius:5px;white-space:nowrap}
+@container (max-width:860px){.dist{display:none}}
+@container (max-width:640px){.pin span{display:none}.pin b{width:22px;height:22px;font-size:13px;border-width:2px}.pin.cs{display:none}.bub{font-size:13px;padding:6px 9px 4px}}
+#map .sh path{fill:#0a2227}
+#map .wall path{fill:none;stroke:#1d4a53;stroke-width:30;stroke-linejoin:round}
+#map .zF{fill:#ffb8a6}
+#map .zP{fill:#ffe08a}
+#map .zT{fill:#bfe3b4}
+#map .zO{fill:#a9cff3}
+#map .zC{fill:#dcc6f2}
+#map .zS{fill:#d6cfc3}
+#map .st{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;opacity:.7}
+#map .bk{fill:#17202a;opacity:.15}
+#map .rf{fill:#fff;opacity:.55}
+#map .ave{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round}
+#map .riv{fill:none;stroke:#3f9cd0;stroke-width:12;stroke-linecap:round}
+#map .riv2{fill:none;stroke:#9ad8f4;stroke-width:3;stroke-linecap:round;stroke-dasharray:10 9}
+#map .out{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+#map .fol{fill:none;stroke:#a98bd0;stroke-width:3;stroke-linecap:round}
+#map .glo{opacity:0;transition:opacity .9s}
+#map .glo.on{opacity:1}
+#map .main{fill:none;stroke:#4f6a70;stroke-width:3;stroke-dasharray:1 8;stroke-linecap:round}
+#map .thal{fill:#fff;fill-opacity:.75;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:6 4}
+#map .hip{fill:none;stroke:#fff3c9;stroke-width:20;stroke-linecap:round}
+#map .hipo{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:5 5;stroke-linecap:round}
+#map .amy{fill:#ffd0c4;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:5 3}
+#map .road{fill:none;stroke:var(--ink);stroke-width:8;stroke-linecap:round}
+#map .road2{fill:none;stroke:#fbd75b;stroke-width:2;stroke-dasharray:6 6}
+#map .bulb{fill:#ffe9a8;stroke:var(--ink);stroke-width:2.5}
+#map .route path{fill:none;stroke:var(--coral);stroke-width:3.5;stroke-dasharray:1 8;stroke-linecap:round}
+#map .lp{fill:none;stroke:var(--coral);stroke-width:7;stroke-linecap:round}
+#map .tok{fill:#fff;stroke:var(--coral);stroke-width:4;opacity:0}
+#map .wv{fill:none;stroke:#2f6370;stroke-width:2.5;stroke-linecap:round}
+#map .cloud{fill:url(#cg)}
+#map .earth{fill:#7a4e33}
+#map .drop{stroke:#d5eef5;stroke-width:2.5;stroke-linecap:round;animation:fall 1.1s linear infinite}
+#map .geo circle{fill:#f3d08a;animation:rise 2.6s ease-in-out infinite}
+@keyframes fall{0%{transform:translateY(-40px);opacity:0}20%{opacity:.9}100%{transform:translateY(90px);opacity:0}}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}25%{opacity:1}100%{transform:translate(64px,-6px);opacity:0}}
+.stops{grid-area:stp;position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(160px,1fr);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:thin}
+.stops li{scroll-snap-align:start;display:flex}
+.stop{width:100%;text-align:left;display:grid;align-content:start;gap:3px;padding:12px 12px 14px;border-radius:14px;border:2px solid var(--teal3);background:var(--teal2);color:#eef6f4;cursor:pointer;transition:border-color .3s,background-color .3s}
+.stop:hover{border-color:#5d8f98}
+.stop.on{border-color:var(--coral);background:#224d57}
+.stop .n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--ink);font-weight:800;font-size:15px;line-height:1;border:3px solid var(--coral);margin-bottom:6px}
+.stop.on .n{background:var(--coral);color:#fff}
+.stop strong{font-size:17px;line-height:1.15}
+.stop small{font-size:13px;color:var(--mut)}
+.stop span{font-size:14px;line-height:1.4;color:#dbe9e6;margin-top:4px}
+.stop svg{width:72px;margin-top:8px}
+.note{grid-area:nt;font-size:14px;color:var(--mut)}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"ht" "map" "hc" "stp" "nt"}.hc{justify-items:start;width:100%}.hc .row{justify-content:flex-start}.tick{text-align:left;min-height:0}}
+.res{background:var(--sun)}
+.res .scene{background:#fff1bd}
+.nb rect{fill:#fff8e6;stroke:var(--ink);stroke-width:3}
+.nb .nr{fill:#e8644f;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.nb .dr{fill:var(--ink);stroke:none}
+.den{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round}
+.den2{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.tip{fill:var(--coral);stroke:var(--ink);stroke-width:2}
+.win{fill:#2b3440;transition:fill .12s}
+#house.fire .win{fill:#ffd166}
+#burst{opacity:0;transition:opacity .15s}
+#burst.on{opacity:1}
+#ndock.hop .mt{animation:hop .5s ease-out}
+@keyframes hop{30%{transform:translateY(-10px)}}
+.env rect{fill:#fff;stroke-width:2.5}
+.env path{fill:none;stroke-width:2}
+.env.ex rect,.env.ex path{stroke:var(--coral)}
+.env.in rect,.env.in path{stroke:#2f7fe0}
+.scope{position:relative;background:var(--ink);border-radius:14px;padding:10px 12px 10px 58px;color:#fff}
+.scope svg{width:100%;height:110px}
+.scope .y{position:absolute;left:12px;font-size:13px;font-weight:700;color:#ffb3a8;transform:translateY(-50%)}
+.cap{font-size:14px;line-height:1.4;margin-top:6px;color:#d7dde3}
+.cap b{font-variant-numeric:tabular-nums;color:#fff}
+.dock{background:#fff}
+.dock .scene{background:#eaf6f8}
+.fleet{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.dw{fill:#2b3440;transition:fill .3s}
+.mf{transition:opacity .25s}
+.dbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.dbar p{font-weight:700;font-size:17px;max-width:62ch;min-height:2.8em}
+.hwy{background:var(--hwy);color:#fff}
+.gsign{position:relative;display:inline-block;background:var(--hwy2);border:4px solid #fff;border-radius:14px;padding:22px 26px 18px;box-shadow:0 0 0 4px var(--hwy2),0 10px 0 4px #043722;margin-top:34px}
+.gtab{position:absolute;top:-38px;right:24px;background:var(--hwy2);border:4px solid #fff;border-bottom:0;border-radius:10px 10px 0 0;padding:8px 12px 5px;font:16px/1 "Bungee",Impact,sans-serif;white-space:nowrap}
+.hwy .head p{color:#e3f3ea}
+.hwy .scene{background:#0a5e3c;border-color:#fff;box-shadow:0 6px 0 #043722}
+.hwy .lbl{background:#fff;color:var(--ink)}
+.hwy .ctl{margin-top:18px}
+.tog{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:var(--coral);margin:0}
+.hmsg{font-weight:700;min-height:1.6em;margin-top:8px}
+.hwy .facts{margin-top:26px}
+#hsvg .sl{fill:#f7f3e8;transition:opacity .3s}
+#hsvg .sl.gone{opacity:0}
+#hsvg .hole{fill:#151c18;stroke:#4a5a50;stroke-width:3;opacity:0;transition:opacity .3s}
+#hsvg .hole.show{opacity:1}
+#hsvg .nd{fill:#ffd43b;stroke:var(--ink);stroke-width:2}
+#hsvg .nd.hit{fill:#fff}
+#hsvg .pulse{fill:var(--coral);stroke:#fff;stroke-width:3}
+.crew{background:var(--viz)}
+.cv{position:relative;aspect-ratio:4/3;background:#fff6ec}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;cursor:crosshair}
+.gstat{position:absolute;left:10px;bottom:10px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:6px 10px 4px;border-radius:8px;pointer-events:none}
+.cards{display:grid;gap:10px}
+.cards li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px;align-items:start;background:#fff1e3;border:2px solid var(--ink);border-radius:14px;padding:10px 12px}
+.cards svg{grid-row:span 2;width:52px;height:52px}
+.cards b{font-size:17px;line-height:1.25}
+.cards span{font-size:15px;line-height:1.4}
+.dusk{background:var(--dusk)}
+.lab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.dusk .scene{background:#fff2ea}
+.dusk .lbl{background:var(--coffee)}
+.bkey{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;font-weight:700}
+.bkey span{display:inline-flex;align-items:center;gap:6px}
+.bkey svg{width:36px;height:30px}
+.bread{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:800;font-size:18px}
+.warn{font-weight:700;color:#a3271a;min-height:1.5em}
+.cc{display:grid;gap:18px}
+.tl{display:block;font-size:16px;font-weight:800}
+.tl b{font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:12px;background:linear-gradient(90deg,#ffe08a,#ff9f7a 62%,#2b3566);border:2px solid var(--coffee)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--coffee);border:4px solid #fff;margin-top:-11px;box-shadow:0 0 0 2px var(--coffee)}
+input[type=range]::-moz-range-track{height:12px;border-radius:12px;background:linear-gradient(90deg,#ffe08a,#ff9f7a 62%,#2b3566);border:2px solid var(--coffee)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--coffee);border:4px solid #fff}
+.drinks,.hl,.doses{display:flex;flex-wrap:wrap;gap:8px}
+.drink{display:inline-flex;align-items:baseline;gap:6px;min-height:44px;padding:10px 14px 6px;border-radius:12px;border:2px solid var(--coffee);background:#fff;color:var(--ink);font-weight:800;font-size:15px;cursor:pointer}
+.drink small{font-weight:600;font-size:13px;color:#6f5a4d}
+.drink:hover{background:#fff4ec}
+.dusk .chip{border-color:var(--coffee)}
+.dusk .chip[aria-pressed=true]{background:var(--coffee);color:#fff}
+.doses li{display:inline-flex;align-items:center;gap:2px;background:#fff;border:2px solid var(--coffee);border-radius:999px;padding:2px 2px 0 12px;font-size:14px;font-weight:700}
+.doses li.empty{border-style:dashed;padding:9px 12px 6px;font-weight:600}
+.x{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:0;background:transparent;cursor:pointer}
+.x svg{width:12px;height:12px;stroke:var(--coffee);stroke-width:2.5;stroke-linecap:round}
+.x:hover{background:#ffe3d6}
+.small{font-size:14px;line-height:1.45;color:#5c4a40}
+.chartbox{margin-top:34px;display:grid;gap:10px}
+.chartbox .fig{position:relative;height:260px;background:#fff7f2;border:2px solid var(--coffee);border-radius:14px}
+.chartbox .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;font-weight:700}
+.legend i{display:inline-block;width:24px;height:10px;border-radius:3px;margin-right:7px;vertical-align:middle}
+.cafcap{font-size:19px;font-weight:800;line-height:1.35}
+#cafchart text{font:600 14px "Overpass",sans-serif;fill:#4a3a30;paint-order:stroke;stroke:#fff7f2;stroke-width:4px}
+#bsvg .bb{transform-box:fill-box;transform-origin:50% 0}
+#bsvg .bs{fill:#e9b949;stroke:var(--coffee);stroke-width:3;stroke-linejoin:round}
+#bsvg .on .bs{fill:#ffd54d}
+#bsvg .ring .bb{animation:ding .42s ease-in-out infinite alternate}
+@keyframes ding{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
+.night{background:var(--night);color:#e7eefb}
+.night .head p{color:#c9d6ef}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--water);border-radius:999px;padding:3px;gap:3px}
+.seg .chip{border:0;background:transparent;color:#e7eefb}
+.seg .chip[aria-pressed=true]{background:var(--water);color:var(--night)}
+.fcv{position:relative;aspect-ratio:16/11;background:var(--night);border-color:#3a5590;box-shadow:0 6px 0 #050b16}
+.fcv canvas{position:absolute;inset:0;width:100%;height:100%}
+.night .lbl{background:#e7eefb;color:var(--night)}
+.meter{display:grid;gap:6px;font-weight:700;font-size:15px}
+.meter b{font-variant-numeric:tabular-nums}
+.tbar{height:12px;background:#1e2f55;border-radius:12px;overflow:hidden}
+.tbar span{display:block;height:100%;width:40%;background:var(--khaki);border-radius:12px;transition:width .4s}
+.night .facts div,.row3.nt>div{border-color:var(--water)}
+.night .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row3 .deb{border:2px dashed var(--water);border-radius:14px;padding:12px 14px}
+.morn{background:#fff}
+.morn .head p{font-size:19px}
+.dh{font-size:20px;font-weight:900;margin:8px 0 0}
+.dir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;margin-top:10px}
+.dir li{display:grid;grid-template-columns:14px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:baseline;padding:10px 0 8px;border-bottom:1px solid #d9dee3;font-size:16px;line-height:1.3}
+.dir i{width:14px;height:14px;border-radius:4px;background:var(--c);border:2px solid var(--ink);align-self:center}
+.dir span{color:#4a5560}
+.src{background:var(--teal);color:var(--foam);font-size:14px;line-height:1.5}
+.src h2{font-size:24px;color:#fff;margin-bottom:14px}
+.src ol{columns:2 340px;column-gap:40px;list-style:decimal;padding-left:22px}
+.src li{margin-bottom:7px;break-inside:avoid}
+.src a{color:#fff;text-underline-offset:2px}
+.src p{margin-top:18px;color:var(--mut)}
+@media(max-width:900px){.dir{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.dept,.dept.rev,.lab{grid-template-columns:minmax(0,1fr);gap:18px}.dept .side{display:contents}.dept h2{order:1}.dept .pic{order:2}.dept .c{order:3}.dept .b{order:4}}
+@media(max-width:760px){.head,.row3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.dir{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){#map .drop,#map .geo circle,#bsvg .ring .bb,#ndock.hop .mt{animation:none}}
+</style>
+</head>
+<body>
+<header class="hud" id="hud" aria-label="City status">
+ <a class="sign" href="#top">Neuropolis</a>
+ <div class="hs pop"><span>Citizens</span><b>86,000,000,000</b></div>
+ <div class="hs pw"><span>Power</span><b>20 W</b></div>
+ <div class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><g id="sun"><circle cx="12" cy="12" r="5" fill="#ffd43b"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="#ffd43b" stroke-width="2" stroke-linecap="round"/></g><path id="moon" d="M15.5 3.5A8.5 8.5 0 1 0 20.5 15 7 7 0 0 1 15.5 3.5Z" fill="#dfe7ff" style="display:none"/></svg><b id="clk">7:00 am</b></div>
+ <div class="hm" aria-hidden="true"><span><span class="lg">Sleep pressure</span><span class="sm">Sleepy</span></span><i><span class="f" id="mS"></span></i></div>
+ <div class="hm tr" aria-hidden="true"><span><span class="lg">Street trash</span><span class="sm">Trash</span></span><i><span class="f" id="mT"></span></i></div>
+</header>
+<main>
+
+<section class="band hero" id="top" data-clock="0" data-s="6" data-t="10">
+ <div class="wrap hgrid">
+  <div class="ht">
+   <h1>Your brain is a city of 86&nbsp;billion citizens</h1>
+   <p class="lede">Follow one thought across town. You smell the first rain on dry earth, and suddenly you're seven again, floating paper boats.</p>
+  </div>
+  <div class="hc">
+   <div class="row">
+    <button class="btn hot" id="play" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg><span id="playt">Smell the rain</span></button>
+    <button class="btn sq" id="prev" type="button" aria-label="Previous stop"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2 4 8l6.5 6 1.5-1.5L7 8l5-4.5z"/></svg></button>
+    <button class="btn sq" id="next" type="button" aria-label="Next stop"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2 12 8l-6.5 6L4 12.5 9 8 4 3.5z"/></svg></button>
+   </div>
+   <p class="tick" id="tick" aria-live="polite">Seven stops, one sniff. Press play.</p>
+  </div>
+  <div class="mapbox">
+   <svg id="map" viewBox="0 0 1000 640" role="img" aria-label="Map of Neuropolis, a city shaped like a brain seen from the side. A dashed coral route runs from a rain cloud through the nose gate, along a back road under the front of the city, past the Almond Tower and the City Archives, out to three districts and up to City Hall.">
+    <defs>
+     <clipPath id="cc"><path d="M118 332C108 236 178 128 318 98C420 70 560 58 664 84C770 104 862 168 894 262C916 322 906 388 868 424C834 452 762 458 700 452C618 470 520 492 440 472C388 458 362 428 372 396C340 382 296 388 252 398C192 408 128 384 118 332Z"/></clipPath>
+     <radialGradient id="glo"><stop offset="0" stop-color="#ff5a4a" stop-opacity=".7"/><stop offset=".6" stop-color="#ff5a4a" stop-opacity=".25"/><stop offset="1" stop-color="#ff5a4a" stop-opacity="0"/></radialGradient>
+     <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3d8dc"/><stop offset="1" stop-color="#7f9fa6"/></linearGradient>
+    </defs>
+    <g id="waves"></g>
+    <g class="sh" transform="translate(8 10)">
+     <path d="M118 332C108 236 178 128 318 98C420 70 560 58 664 84C770 104 862 168 894 262C916 322 906 388 868 424C834 452 762 458 700 452C618 470 520 492 440 472C388 458 362 428 372 396C340 382 296 388 252 398C192 408 128 384 118 332Z"/>
+     <path d="M640 468C652 430 742 420 826 436C892 450 910 500 872 530C826 566 716 568 668 540C644 526 634 496 640 468Z"/>
+     <path d="M548 448C580 452 622 462 640 492C656 528 650 590 640 640L590 640C594 590 590 540 572 512C556 488 540 470 548 448Z"/>
+    </g>
+    <g class="wall">
+     <path d="M118 332C108 236 178 128 318 98C420 70 560 58 664 84C770 104 862 168 894 262C916 322 906 388 868 424C834 452 762 458 700 452C618 470 520 492 440 472C388 458 362 428 372 396C340 382 296 388 252 398C192 408 128 384 118 332Z"/>
+     <path d="M640 468C652 430 742 420 826 436C892 450 910 500 872 530C826 566 716 568 668 540C644 526 634 496 640 468Z"/>
+     <path d="M548 448C580 452 622 462 640 492C656 528 650 590 640 640L590 640C594 590 590 540 572 512C556 488 540 470 548 448Z"/>
+    </g>
+    <path class="zC" id="cbO" d="M640 468C652 430 742 420 826 436C892 450 910 500 872 530C826 566 716 568 668 540C644 526 634 496 640 468Z"/>
+    <path class="fol" d="M672 500C720 488 800 486 862 500M668 520C720 512 800 512 852 524M690 540C740 536 800 536 834 544"/>
+    <path class="zS" id="bsO" d="M548 448C580 452 622 462 640 492C656 528 650 590 640 640L590 640C594 590 590 540 572 512C556 488 540 470 548 448Z"/>
+    <path class="out" d="M640 468C652 430 742 420 826 436C892 450 910 500 872 530C826 566 716 568 668 540C644 526 634 496 640 468Z"/>
+    <path class="out" d="M548 448C580 452 622 462 640 492C656 528 650 590 640 640L590 640C594 590 590 540 572 512C556 488 540 470 548 448Z"/>
+    <g clip-path="url(#cc)">
+     <rect class="zP" width="1000" height="640"/>
+     <path class="zF" d="M0 0L548 0L548 62C536 150 512 262 484 356C470 360 430 376 372 396L0 640Z"/>
+     <path class="zT" d="M372 396C430 376 470 360 484 356C540 340 610 312 690 300C720 296 750 310 774 330L770 430L770 640L300 640L300 430Z"/>
+     <path class="zO" d="M800 0L800 128C784 232 774 330 770 430L770 640L1000 640L1000 0Z"/>
+     <g id="streets"></g>
+     <g id="blocks"></g>
+     <path class="ave" d="M548 62C536 150 512 262 484 356"/>
+     <path class="ave" d="M800 128C784 232 774 330 770 430"/>
+     <path class="riv" d="M372 396C430 376 470 360 484 356C540 340 610 312 690 300"/>
+     <path class="riv2" d="M372 396C430 376 470 360 484 356C540 340 610 312 690 300"/>
+    </g>
+    <path class="out" id="cerO" d="M118 332C108 236 178 128 318 98C420 70 560 58 664 84C770 104 862 168 894 262C916 322 906 388 868 424C834 452 762 458 700 452C618 470 520 492 440 472C388 458 362 428 372 396C340 382 296 388 252 398C192 408 128 384 118 332Z"/>
+    <g>
+     <circle class="glo" data-k="3" cx="494" cy="418" r="58" fill="url(#glo)"/>
+     <circle class="glo" data-k="4" cx="585" cy="430" r="64" fill="url(#glo)"/>
+     <circle class="glo" data-k="5" cx="850" cy="320" r="90" fill="url(#glo)"/>
+     <circle class="glo" data-k="5" cx="660" cy="345" r="80" fill="url(#glo)"/>
+     <circle class="glo" data-k="5" cx="575" cy="175" r="80" fill="url(#glo)"/>
+     <circle class="glo" data-k="6" cx="230" cy="220" r="100" fill="url(#glo)"/>
+    </g>
+    <path class="main" d="M615 628C612 520 600 380 590 300"/>
+    <path class="main" d="M632 296C720 296 800 304 850 320"/>
+    <ellipse class="thal" cx="590" cy="292" rx="44" ry="27"/>
+    <circle cx="590" cy="292" r="11" fill="#fff" stroke="#17202a" stroke-width="2.5"/>
+    <path d="M590 285V292L595 295" fill="none" stroke="#17202a" stroke-width="2.5" stroke-linecap="round"/>
+    <path class="hip" d="M528 438C566 450 616 440 652 412C668 398 676 380 670 362"/>
+    <path class="hipo" d="M528 438C566 450 616 440 652 412C668 398 676 380 670 362"/>
+    <path class="amy" d="M478 420C482 404 502 400 510 412C516 424 502 434 490 432C482 431 476 428 478 420Z"/>
+    <path class="road" d="M210 414C270 414 340 408 410 402"/>
+    <path class="road2" d="M210 414C270 414 340 408 410 402"/>
+    <ellipse class="bulb" cx="210" cy="414" rx="34" ry="12"/>
+    <g class="route">
+     <path id="r0" d="M150 478C160 452 178 430 205 416"/>
+     <path id="r1" d="M210 414C270 414 340 408 410 402"/>
+     <path id="r2" d="M410 402C440 410 466 416 494 418"/>
+     <path id="r3" d="M494 418C520 428 552 434 585 430"/>
+     <path id="r4a" d="M585 430C680 420 790 380 850 320"/>
+     <path id="r4b" d="M585 430C610 400 636 372 660 345"/>
+     <path id="r4c" d="M585 430C700 380 650 220 575 175"/>
+     <path id="r5a" d="M850 320C760 200 420 130 230 220"/>
+     <path id="r5b" d="M660 345C560 300 360 260 230 220"/>
+     <path id="r5c" d="M575 175C480 150 330 170 230 220"/>
+    </g>
+    <g id="lit"></g>
+    <g id="toks"><circle class="tok" r="8" cx="150" cy="478"/><circle class="tok" r="8" cx="150" cy="478"/><circle class="tok" r="8" cx="150" cy="478"/></g>
+    <ellipse class="earth" cx="62" cy="472" rx="50" ry="11"/>
+    <g class="geo"><circle cx="70" cy="464" r="4"/><circle cx="58" cy="460" r="3" style="animation-delay:-.9s"/><circle cx="82" cy="462" r="3.5" style="animation-delay:-1.7s"/></g>
+    <g id="drops"></g>
+    <path class="cloud" d="M40 96C18 96 14 66 38 62C40 40 70 30 88 44C98 22 140 20 152 46C176 40 200 58 192 80C206 84 206 100 190 100L44 100Z"/>
+   </svg>
+   <div class="pins" aria-hidden="true">
+    <div class="pin" data-i="0" style="left:15%;top:74.7%"><b>1</b><span class="r">Rain Port</span></div>
+    <div class="pin" data-i="1" style="left:21%;top:64.7%"><b>2</b><span class="l">Bulb Junction</span></div>
+    <div class="pin" data-i="2" style="left:41%;top:62.8%"><b>3</b><span class="d">Scent Bureau</span></div>
+    <div class="pin" data-i="3" style="left:49.4%;top:65.3%"><b>4</b><span class="u">Almond Tower</span></div>
+    <div class="pin" data-i="4" style="left:58.5%;top:67.2%"><b>5</b><span class="d">City Archives</span></div>
+    <div class="pin" data-i="5" style="left:85%;top:50%"><b>6</b><span class="d">Picture House</span></div>
+    <div class="pin" data-i="5" style="left:66%;top:53.9%"><b>6</b><span class="r">Sound Hall</span></div>
+    <div class="pin" data-i="5" style="left:57.5%;top:27.3%"><b>6</b><span class="r">Touch Works</span></div>
+    <div class="pin" data-i="6" id="hall" style="left:23%;top:34.4%"><b>7</b><span class="r">City Hall</span><em class="bub">I'm seven. Paper boats!</em></div>
+    <div class="pin cs" style="left:63.6%;top:45.6%"><span class="r">Central Station</span></div>
+    <div class="dist" style="left:37%;top:21%">Frontal Heights</div>
+    <div class="dist" style="left:72%;top:18.8%">Parietal Plaza</div>
+    <div class="dist" style="left:85%;top:38%">Occipital Quarter</div>
+    <div class="dist" style="left:70%;top:66.5%">Temporal Riverside</div>
+    <div class="dist" style="left:79%;top:82%">Cerebellum Park</div>
+    <div class="dist" style="left:73%;top:95%">Highway to the body</div>
+   </div>
+  </div>
+  <ol class="stops" id="stops" aria-label="The seven stops of one thought">
+   <li><button class="stop" type="button" data-i="0"><b class="n">1</b><strong>Rain Port</strong><small>your nose</small><span>Rain kicks geosmin out of dry soil. You catch it at a few parts per trillion.</span></button></li>
+   <li><button class="stop" type="button" data-i="1"><b class="n">2</b><strong>Bulb Junction</strong><small>olfactory bulb</small><span>About 400 kinds of smell-lock. The ones that click spell "wet earth".</span></button></li>
+   <li><button class="stop" type="button" data-i="2"><b class="n">3</b><strong>Scent Bureau</strong><small>piriform cortex</small><span>Smell skips Central Station (the thalamus), where every other sense changes trains.</span></button></li>
+   <li><button class="stop" type="button" data-i="3"><b class="n">4</b><strong>Almond Tower</strong><small>amygdala</small><span>Greek for almond. It stamps the scent: this one mattered.</span></button></li>
+   <li><button class="stop" type="button" data-i="4"><b class="n">5</b><strong>City Archives</strong><small>hippocampus</small><span>Greek for seahorse. It keeps the index card: "first rain, age 7".</span></button></li>
+   <li><button class="stop" type="button" data-i="5"><b class="n">6</b><strong>Three districts</strong><small>visual, auditory, touch cortex</small><span>The pieces live all over town: the gully, rain on a tin roof, cold toes.</span></button></li>
+   <li><button class="stop" type="button" data-i="6"><b class="n">7</b><strong>City Hall</strong><small>prefrontal cortex</small><span>"I remember this." Rebuilt from parts, not replayed like a video.</span><svg viewBox="0 0 80 36" aria-hidden="true"><path d="M4 18H76L64 30H16Z" fill="#fff" stroke="#17202a" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 18L40 3L58 18Z" fill="#fff" stroke="#17202a" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 3V18" stroke="#17202a" stroke-width="2"/><path d="M2 33Q12 29 22 33T42 33T62 33T80 33" fill="none" stroke="#6fd6e8" stroke-width="2.5"/></svg></button></li>
+  </ol>
+  <p class="note">Fun fact: perfumers in Kannauj bottle this exact smell as <i>mitti attar</i>, distilled from baked clay.</p>
+ </div>
+</section>
+
+<section class="band res" id="residents" data-clock="180" data-s="20" data-t="22">
+ <div class="wrap dept">
+  <div class="side">
+   <h2>Every citizen adds up the gossip, then shouts</h2>
+   <div class="b">
+    <p>A neuron rests at about −70 millivolts. Messages from neighbours nudge that charge up or down. Cross about −55 and it fires an all-or-nothing shout (an action potential): roughly a millisecond long, the same size every time.</p>
+    <p><strong>Big news doesn't make a louder shout. It makes more shouts per second.</strong></p>
+    <dl class="facts">
+     <div><dt>86 billion</dt><dd>citizens (neurons)</dd></div>
+     <div><dt>~100 trillion</dt><dd>connections between them (synapses)</dd></div>
+     <div><dt>~1 ms</dt><dd>per shout</dd></div>
+    </dl>
+   </div>
+   <div class="c ctl">
+    <button class="btn" id="exc" type="button">Good news +</button>
+    <button class="btn" id="inh" type="button">Calm down −</button>
+    <button class="btn" id="auto" type="button" aria-pressed="false">Auto-gossip</button>
+   </div>
+  </div>
+  <figure class="pic">
+   <div class="scene panel" style="aspect-ratio:640/400">
+    <svg id="nsvg" viewBox="0 0 640 400" aria-hidden="true">
+     <rect x="0" y="338" width="640" height="62" fill="#f3c43a"/>
+     <path d="M0 338H640" stroke="#17202a" stroke-width="3"/>
+     <g class="nb"><rect x="34" y="70" width="54" height="42" rx="3"/><path class="nr" d="M28 72L61 44L94 72Z"/><rect class="dr" x="55" y="88" width="12" height="24"/></g>
+     <g class="nb"><rect x="12" y="192" width="54" height="42" rx="3"/><path class="nr" d="M6 194L39 166L72 194Z"/><rect class="dr" x="33" y="210" width="12" height="24"/></g>
+     <g class="nb"><rect x="40" y="296" width="54" height="42" rx="3"/><path class="nr" d="M34 298L67 270L100 298Z"/><rect class="dr" x="61" y="314" width="12" height="24"/></g>
+     <path id="d1" class="den" d="M92 96C150 106 196 150 238 214"/>
+     <path id="d2" class="den" d="M70 214C140 218 192 226 238 240"/>
+     <path id="d3" class="den" d="M98 318C160 312 204 290 240 262"/>
+     <path class="den2" d="M150 112L144 84M186 144L206 124M132 218L128 244M168 304L176 328M200 226L210 204"/>
+     <circle class="tip" cx="144" cy="84" r="5"/><circle class="tip" cx="206" cy="124" r="5"/><circle class="tip" cx="128" cy="244" r="5"/><circle class="tip" cx="176" cy="328" r="5"/><circle class="tip" cx="210" cy="204" r="5"/>
+     <rect x="334" y="282" width="252" height="22" rx="4" fill="#3a4048"/>
+     <path d="M344 293H576" stroke="#fbd75b" stroke-width="3" stroke-dasharray="10 10"/>
+     <path id="burst" d="M284 84Z" fill="#fff" stroke="#17202a" stroke-width="3" stroke-linejoin="round"/>
+     <g id="house">
+      <rect x="318" y="140" width="14" height="34" fill="#c9433a" stroke="#17202a" stroke-width="3"/>
+      <rect x="228" y="196" width="112" height="116" rx="4" fill="#fff8e6" stroke="#17202a" stroke-width="4"/>
+      <path d="M214 202L284 144L354 202Z" fill="#ff5a4a" stroke="#17202a" stroke-width="4" stroke-linejoin="round"/>
+      <rect class="win" x="242" y="218" width="26" height="26" rx="2"/>
+      <rect class="win" x="300" y="218" width="26" height="26" rx="2"/>
+      <rect x="271" y="262" width="28" height="50" rx="2" fill="#17202a"/>
+     </g>
+     <rect x="364" y="140" width="24" height="132" rx="12" fill="#fff8e6" stroke="#17202a" stroke-width="3"/>
+     <rect id="gf" x="369" y="250" width="14" height="18" rx="7" fill="#ff5a4a"/>
+     <path d="M358 237H394" stroke="#17202a" stroke-width="3" stroke-dasharray="4 3"/>
+     <g id="ndock">
+      <rect x="584" y="256" width="50" height="60" rx="4" fill="#fff8e6" stroke="#17202a" stroke-width="3"/>
+      <g class="mt"><rect x="592" y="266" width="16" height="11" rx="2" fill="#ff5a4a" stroke="#17202a" stroke-width="2"/><rect x="611" y="282" width="16" height="11" rx="2" fill="#ff5a4a" stroke="#17202a" stroke-width="2"/><rect x="592" y="298" width="16" height="11" rx="2" fill="#ff5a4a" stroke="#17202a" stroke-width="2"/></g>
+     </g>
+     <circle id="ap" cx="340" cy="293" r="10" fill="#ff5a4a" stroke="#fff" stroke-width="3" opacity="0"/>
+     <g id="envs"></g>
+    </svg>
+    <span class="lbl opt" style="left:10%;top:7%">Neighbours</span>
+    <span class="lbl" style="left:28%;top:27%">Ears (dendrites)</span>
+    <span class="lbl" style="left:44.4%;top:91%">The citizen (cell body)</span>
+    <span class="lbl opt" style="left:58.8%;top:30%">Charge</span>
+    <span class="lbl" style="left:72%;top:81%">Axon</span>
+    <span class="lbl opt rt" style="left:98%;top:58%">Dock</span>
+   </div>
+   <div class="scope">
+    <svg id="trace" viewBox="0 0 600 140" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="600" y1="100" y2="100" stroke="#ff5a4a" stroke-width="1.5" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/><polyline id="tr" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="0,113 598,113"/></svg>
+    <span class="y" style="top:24px">+40</span>
+    <span class="y" style="top:89px">−55</span>
+    <p class="cap">Charge over time, slowed about 200×. Dashed line: the shout threshold. Now <b id="vnum">−70</b> mV · shouts <b id="shouts">0</b></p>
+   </div>
+  </figure>
+ </div>
+</section>
+
+<section class="band dock" id="trucks" data-clock="360" data-s="36" data-t="34">
+ <div class="wrap">
+  <div class="head">
+   <h2>The shout becomes a delivery across a 20-nanometre street</h2>
+   <p>At the end of the axon, trucks (vesicles) dump parcels (neurotransmitters) into the gap. A parcel only works in a mailbox (receptor) with the matching lock. Then the street is swept fast, so each message stays short.</p>
+  </div>
+  <div class="fleet" id="fleet" role="radiogroup" aria-label="Choose the parcel">
+   <button class="chip" type="button" role="radio" aria-checked="true" data-i="0" style="--c:#ff5a4a"><i></i>Glutamate <em>Go!</em></button>
+   <button class="chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-i="1" style="--c:#2f7fe0"><i></i>GABA <em>Hush</em></button>
+   <button class="chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-i="2" style="--c:#c2255c"><i></i>Dopamine <em>Worth it</em></button>
+   <button class="chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-i="3" style="--c:#0f8fa3"><i></i>Serotonin <em>Steady</em></button>
+   <button class="chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-i="4" style="--c:#e59a00"><i></i>Acetylcholine <em>Move!</em></button>
+   <button class="chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-i="5" style="--c:#6c4ad8"><i></i>Noradrenaline <em>Heads up</em></button>
+  </div>
+  <figure class="pic">
+   <div class="scene panel" style="aspect-ratio:1000/420">
+    <svg id="dsvg" viewBox="0 0 1000 420" aria-hidden="true">
+     <rect x="392" y="0" width="216" height="420" fill="#39414a"/>
+     <path d="M500 0V420" stroke="#fbd75b" stroke-width="4" stroke-dasharray="18 14"/>
+     <rect x="12" y="30" width="380" height="372" rx="8" fill="#fff0bf" stroke="#17202a" stroke-width="4"/>
+     <rect x="12" y="30" width="380" height="50" rx="8" fill="#fbd75b" stroke="#17202a" stroke-width="4"/>
+     <path d="M14 176H390M14 266H390" stroke="#ead48f" stroke-width="3"/>
+     <rect x="380" y="104" width="14" height="52" fill="#2b3440"/><rect x="380" y="194" width="14" height="52" fill="#2b3440"/><rect x="380" y="284" width="14" height="52" fill="#2b3440"/>
+     <rect x="608" y="30" width="380" height="372" rx="8" fill="#dff3f6" stroke="#17202a" stroke-width="4"/>
+     <rect x="608" y="30" width="380" height="50" rx="8" fill="#9fd9e3" stroke="#17202a" stroke-width="4"/>
+     <g id="rwin"></g>
+     <g id="mbox"></g>
+     <g><path d="M440 354V330H470" fill="none" stroke="#17202a" stroke-width="5" stroke-linecap="round"/><rect x="404" y="352" width="72" height="32" rx="6" fill="#e8f7ee" stroke="#17202a" stroke-width="3"/><path d="M432 368a8 8 0 1 1 8 8" fill="none" stroke="#1f8a5b" stroke-width="3" stroke-linecap="round"/><circle cx="420" cy="386" r="6" fill="#17202a"/><circle cx="462" cy="386" r="6" fill="#17202a"/></g>
+     <g id="trk"></g>
+     <g id="pcl"></g>
+    </svg>
+    <span class="lbl" style="left:20%;top:13%">Sending citizen</span>
+    <span class="lbl opt" style="left:50%;top:5.5%">The gap: 20–40 nm</span>
+    <span class="lbl" style="left:80%;top:13%">Receiving citizen</span>
+    <span class="lbl opt" style="left:59%;top:94%">Mailboxes (receptors)</span>
+    <span class="lbl opt" style="left:44%;top:77%">Recycling van</span>
+   </div>
+  </figure>
+  <div class="dbar"><p id="dmsg" aria-live="polite">Glutamate: the city's main "go" parcel. The receiving citizen edges toward its own shout.</p><button class="btn hot" id="send" type="button">Send a delivery</button></div>
+  <div class="row3">
+   <div><b>Recycling vans</b><p>Most parcels are pulled back in and reused (reuptake). Antidepressants called SSRIs slow down serotonin's vans, so its parcels linger longer.</p></div>
+   <div><b>The mailbox decides</b><p>Acetylcholine makes your leg muscles contract but slows your heart down. Same parcel, different locks.</p></div>
+   <div><b>Smaller than small</b><p>More than 3,000 of these gaps would fit in the thickness of a single sheet of paper.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band hwy" id="expressway" data-clock="540" data-s="50" data-t="44">
+ <div class="wrap">
+  <div class="head">
+   <div><div class="gsign"><span class="gtab">Up to 120 m/s</span><h2>Myelin turns side streets into expressways</h2></div></div>
+   <p>Fatty insulation (myelin) wraps the long roads, so the shout can't leak away. It leaps from interchange to interchange (nodes of Ranvier) instead of crawling the whole way.</p>
+  </div>
+  <figure class="pic">
+   <div class="scene panel" style="aspect-ratio:1000/300">
+    <svg id="hsvg" viewBox="0 0 1000 300" aria-hidden="true">
+     <rect x="28" y="50" width="954" height="72" rx="14" fill="#25302b"/>
+     <path d="M40 54H970M40 118H970" stroke="#e8efe9" stroke-width="2" opacity=".5"/>
+     <path d="M60 86H960" stroke="#cfe9da" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+     <rect x="28" y="190" width="954" height="72" rx="14" fill="#25302b"/>
+     <path d="M40 194H970M40 258H970" stroke="#e8efe9" stroke-width="2" opacity=".5"/>
+     <path d="M60 226H960" stroke="#cfe9da" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+     <g id="holes"></g>
+     <g id="sleeves"></g>
+     <g id="nodes"></g>
+     <g id="flags"></g>
+     <circle id="pa" class="pulse" cx="960" cy="86" r="11"/>
+     <circle id="pb" class="pulse" cx="960" cy="226" r="11"/>
+    </svg>
+    <span class="lbl lf" style="left:5%;top:9.5%">Local road<span class="w"> (no myelin): ~1 m/s</span></span>
+    <span class="lbl lf" style="left:5%;top:56%">Expressway<span class="w"> (myelin): up to ~120 m/s</span></span>
+    <span class="lbl rt" style="left:97%;top:9.5%" id="ta">1 m in 1.0 s</span>
+    <span class="lbl rt" style="left:97%;top:56%" id="tb">1 m in 8 ms</span>
+   </div>
+  </figure>
+  <div class="ctl"><button class="btn hot" id="race" type="button">Race!</button><label class="tog" for="ms"><input type="checkbox" id="ms"> Damage the asphalt (multiple sclerosis)</label></div>
+  <p class="hmsg" id="hmsg" aria-live="polite">Not to scale: in real nerves the expressway can be around 100 times faster.</p>
+  <dl class="facts">
+   <div><dt>0.2–2 mm</dt><dd>between interchanges</dd></div>
+   <div><dt>~50</dt><dd>road segments paved by one road-crew cell (oligodendrocyte)</dd></div>
+   <div><dt>Into your 20s</dt><dd>City Hall's expressways (prefrontal cortex) are paved last</dd></div>
+   <div><dt>14 ms vs 1.7 s</dt><dd>head to toe: expressway vs local road</dd></div>
+  </dl>
+ </div>
+</section>
+
+<section class="band crew" id="crew" data-clock="690" data-s="60" data-t="38">
+ <div class="wrap dept rev">
+  <div class="side">
+   <h2>A crew as big as the city keeps the streets running</h2>
+   <div class="b">
+    <p>About 85 billion glial cells: roughly one per citizen. (The famous "ten glia per neuron" turned out to be a myth.) Tap the street to drop litter, then watch the patrol.</p>
+    <ul class="cards">
+     <li><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 26L8 14M26 26L44 10M26 26L47 30M26 26L36 46M26 26L12 42M26 26L22 5" stroke="#b0306a" stroke-width="3" stroke-linecap="round"/><g fill="#b0306a"><circle cx="8" cy="14" r="3"/><circle cx="44" cy="10" r="3"/><circle cx="47" cy="30" r="3"/><circle cx="36" cy="46" r="3"/><circle cx="12" cy="42" r="3"/><circle cx="22" cy="5" r="3"/><circle cx="26" cy="26" r="9" stroke="#17202a" stroke-width="2.5"/></g></svg><b>Microglia: sanitation and police</b><span>Their arms never stop probing, even "at rest". They swallow debris and prune connections nobody uses.</span></li>
+     <li><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="2" y="2" width="48" height="9" rx="4.5" fill="#d94b5b" stroke="#17202a" stroke-width="2"/><path d="M26 30L26 11M26 30L9 22M26 30L43 22M26 30L12 46M26 30L40 46" stroke="#1598a6" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="30" r="8" fill="#1598a6" stroke="#17202a" stroke-width="2.5"/></svg><b>Astrocytes: utilities</b><span>Star-shaped. They tap blood pipes for fuel, mop up spilled parcels, and one can touch up to 2 million synapses.</span></li>
+     <li><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="2" y="8" width="48" height="8" rx="4" fill="#3a4048"/><rect x="2" y="36" width="48" height="8" rx="4" fill="#3a4048"/><rect x="8" y="6" width="16" height="12" rx="6" fill="#fff" stroke="#17202a" stroke-width="2"/><rect x="28" y="34" width="16" height="12" rx="6" fill="#fff" stroke="#17202a" stroke-width="2"/><path d="M26 26L16 18M26 26L36 34" stroke="#17202a" stroke-width="2.5" stroke-linecap="round"/><circle cx="26" cy="26" r="6.5" fill="#eef4ff" stroke="#17202a" stroke-width="2.5"/></svg><b>Oligodendrocytes: road crew</b><span>Each one paves up to about 50 expressway segments with myelin.</span></li>
+    </ul>
+   </div>
+   <div class="c ctl"><button class="btn" id="mess" type="button">Make a mess</button></div>
+  </div>
+  <figure class="pic">
+   <div class="cv panel"><canvas id="gcan" role="img" aria-label="Street scene: microglia sweeping up litter, astrocytes ferrying fuel from a blood vessel, an oligodendrocyte paving a road. Tap to drop litter."></canvas><span class="gstat">Litter swept: <b id="gcount">0</b></span></div>
+  </figure>
+ </div>
+</section>
+
+<section class="band dusk" id="caffeine" data-clock="930" data-s="84" data-t="56">
+ <div class="wrap">
+  <div class="head">
+   <h2>Tiredness is dust. Caffeine is a con artist sitting on the alarm.</h2>
+   <div class="b">
+    <p>Every busy hour burns fuel (ATP), and the ash is adenosine. It piles up in the streets and rings the closing-time bells (adenosine receptors) on wake-up neurons. That ringing is sleep pressure.</p>
+    <p>Caffeine wears adenosine's double-ring face; three little methyl groups are its whole disguise. It sits in the bells without ringing them while the dust keeps piling up outside. When it leaves, the dust rushes in.</p>
+   </div>
+  </div>
+  <div class="lab">
+   <figure class="pic">
+    <div class="scene panel" style="aspect-ratio:640/380">
+     <svg id="bsvg" viewBox="0 0 640 380" aria-hidden="true">
+      <defs>
+       <symbol id="mAdo" viewBox="-16 -18 52 44"><path d="M10.4 -6L0 -12L-10.4 -6V6L0 12L10.4 6Z" fill="#b3a99c" stroke="#5f574e" stroke-width="2" stroke-linejoin="round"/><path d="M10.4 -6L21.3 -9.6L28 0L21.3 9.6L10.4 6Z" fill="#b3a99c" stroke="#5f574e" stroke-width="2" stroke-linejoin="round"/><path d="M21.3 9.6L19 18L24 24.5L31 21.5L31 13.5Z" fill="#d6cec3" stroke="#5f574e" stroke-width="2" stroke-linejoin="round"/><circle cx="-4" cy="-1" r="1.8" fill="#2b2622"/><circle cx="4" cy="-1" r="1.8" fill="#2b2622"/><path d="M-3 5Q0 7 3 5" fill="none" stroke="#2b2622" stroke-width="1.6" stroke-linecap="round"/></symbol>
+       <symbol id="mCaf" viewBox="-16 -18 52 44"><path d="M10.4 -6L0 -12L-10.4 -6V6L0 12L10.4 6Z" fill="#8a5432" stroke="#3d2414" stroke-width="2" stroke-linejoin="round"/><path d="M10.4 -6L21.3 -9.6L28 0L21.3 9.6L10.4 6Z" fill="#8a5432" stroke="#3d2414" stroke-width="2" stroke-linejoin="round"/><path d="M21.3 9.6L25 15.5" stroke="#3d2414" stroke-width="3" stroke-linecap="round"/><path d="M-12.5 -12.5H11.5" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/><path d="M-7 -12.5V-17.5H6V-12.5Z" fill="#1b1b1b"/><circle cx="-4" cy="-2.5" r="1.8" fill="#fff"/><circle cx="4" cy="-2.5" r="1.8" fill="#fff"/><path d="M-8 5Q-4 1 0 4Q4 1 8 5Q4 8 0 6Q-4 8 -8 5Z" fill="#1b1b1b"/></symbol>
+      </defs>
+      <rect x="20" y="14" width="600" height="262" rx="12" fill="#fff7f1" stroke="#6b3d22" stroke-width="4"/>
+      <rect x="20" y="14" width="600" height="46" rx="12" fill="#6b3d22"/>
+      <path d="M20 60H620" stroke="#6b3d22" stroke-width="4"/>
+      <g id="bellg"></g>
+      <rect x="0" y="286" width="640" height="94" fill="#f2c7b1"/>
+      <path d="M0 286H640" stroke="#6b3d22" stroke-width="3"/>
+      <g id="dust"></g>
+     </svg>
+     <span class="lbl" style="left:50%;top:9.5%">Closing-time bells on a wake-up neuron</span>
+     <span class="lbl opt lf" style="left:3%;top:79.5%">Street dust (adenosine)</span>
+    </div>
+    <div class="bkey"><span><svg viewBox="-16 -18 52 44" aria-hidden="true"><use href="#mAdo" x="-16" y="-18" width="52" height="44"/></svg>Adenosine: rings the bell</span><span><svg viewBox="-16 -18 52 44" aria-hidden="true"><use href="#mCaf" x="-16" y="-18" width="52" height="44"/></svg>Caffeine: sits in it, silent</span></div>
+    <div class="bread"><span>Bells ringing: <b id="ring">8 of 12</b></span><span>You feel: <b id="feel">Drowsy</b></span></div>
+    <p class="warn" id="cwarn" aria-live="polite"></p>
+   </figure>
+   <div class="cc">
+    <div><label class="tl" for="tod">Time of day: <b id="todv">11:00 pm</b></label><input type="range" id="tod" min="0" max="20" step="0.25" value="16" aria-describedby="todhint"><p class="small" id="todhint">7 am on the left, 3 am on the right. New drinks land at this time.</p></div>
+    <div><h3>Add a drink</h3><div class="drinks" id="drinks">
+     <button class="drink" type="button" data-d="0">Masala chai <small>~40 mg</small></button>
+     <button class="drink" type="button" data-d="1">Filter coffee <small>~90 mg</small></button>
+     <button class="drink" type="button" data-d="2">Espresso shot <small>~65 mg</small></button>
+     <button class="drink" type="button" data-d="3">Energy drink <small>~80 mg</small></button>
+     <button class="drink" type="button" data-d="4">Cola <small>~35 mg</small></button>
+    </div></div>
+    <div><h3>Today's drinks</h3><ul class="doses" id="doses"></ul></div>
+    <div><h3>How fast your body clears it (half-life)</h3><div class="hl" id="hl">
+     <button class="chip" type="button" aria-pressed="false" data-h="3">Fast · 3 h</button>
+     <button class="chip" type="button" aria-pressed="true" data-h="5">Typical · 5 h</button>
+     <button class="chip" type="button" aria-pressed="false" data-h="8">Slow · 8 h</button>
+    </div></div>
+   </div>
+  </div>
+  <div class="chartbox">
+   <div class="legend"><span><i style="background:#6b3d22"></i>Caffeine in your body (mg)</span><span><i style="background:repeating-linear-gradient(90deg,#8d8378 0 6px,transparent 6px 10px)"></i>Dust (adenosine) since waking</span><span><i style="background:#ff5a4a"></i>Slider time</span></div>
+   <div class="fig"><svg id="cafchart" role="img" aria-label="Chart of caffeine in your body across the day, with adenosine rising since waking"></svg></div>
+   <p class="cafcap" id="cafcap" aria-live="polite"></p>
+   <p class="small">Typical drink values; real cups vary a lot. Half-life runs about 1.5 to 9.5 hours in healthy adults. Smoking shortens it; pregnancy can stretch it toward 15 hours. Bell counts are illustrative.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band night" id="flood" data-clock="1200" data-s="30" data-t="18" data-night="1">
+ <div class="wrap">
+  <div class="head">
+   <h2>At night, the city floods its own streets</h2>
+   <p>In deep sleep, cells shrink and the streets between them widen. Pulses of cerebrospinal fluid surge in along the blood pipes, wash through, and carry the day's trash (amyloid-β and tau) out to the drains.</p>
+  </div>
+  <div class="dept rev">
+   <div class="side">
+    <div class="c"><div class="seg" id="fmode" role="group" aria-label="Tonight"><button class="chip" type="button" aria-pressed="true" data-m="sleep">Deep sleep</button><button class="chip" type="button" aria-pressed="false" data-m="awake">All-nighter</button></div></div>
+    <div class="b">
+     <div class="meter"><span>Trash in the streets: <b id="ftnum">34</b></span><div class="tbar"><span id="ftbar"></span></div><span>Flushed out tonight: <b id="flushed">0</b></span></div>
+     <dl class="facts">
+      <div><dt>+60%</dt><dd>space between cells in sleeping mice</dd></div>
+      <div><dt>~2×</dt><dd>faster amyloid clearance in sleeping mice</dd></div>
+      <div><dt>~3 a minute</dt><dd>fluid waves in sleeping people</dd></div>
+      <div><dt>½ litre</dt><dd>of this fluid made daily by the brain's water works (choroid plexus)</dd></div>
+     </dl>
+    </div>
+   </div>
+   <figure class="pic"><div class="fcv panel"><canvas id="fcan" role="img" aria-label="Brain tissue at night: cells, the streets between them, and fluid flowing from an artery to a vein, carrying trash away."></canvas><span class="lbl lf" style="left:2%;top:5%">Artery</span><span class="lbl opt lf" style="left:2%;top:95%">Fluid in</span><span class="lbl rt" style="left:98%;top:5%">Vein</span><span class="lbl opt rt" style="left:98%;top:95%">Out to the neck's lymph nodes</span></div></figure>
+  </div>
+  <div class="row3 nt">
+   <div><b>What pumps it?</b><p>In sleeping mice, waves of noradrenaline make blood vessels squeeze and relax about every 50 seconds, pushing fluid in. The sleeping pill zolpidem flattened that rhythm in mice; whether that matters in people isn't known yet.</p></div>
+   <div><b>Seen in people?</b><p>In a 2026 trial of 39 adults, a normal night's sleep left more amyloid-β and tau in morning blood than a sleepless night did: a sign the brain had flushed them out.</p></div>
+   <div class="deb"><b>Still argued over</b><p>A 2024 Imperial College study measured slower clearance in sleeping mice. Glymphatic researchers say its method was flawed, and newer human studies point toward sleep helping.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band morn" id="morning" data-clock="1440" data-s="4" data-t="8">
+ <div class="wrap">
+  <div class="head">
+   <h2>7:00 am. Clean streets, and one memory saved again</h2>
+   <p>Each time the Archives reopen a memory, it has to be saved again, and edits can slip in (reconsolidation). Next monsoon, you'll rebuild the version you saved today.</p>
+  </div>
+  <h3 class="dh">City directory</h3>
+  <ul class="dir">
+   <li><i style="--c:#fbd75b"></i><b>Citizens</b><span>neurons</span></li>
+   <li><i style="--c:#ff5a4a"></i><b>Gossip and shouts</b><span>inputs and action potentials</span></li>
+   <li><i style="--c:#7a4e33"></i><b>Rain Port</b><span>smell lining of the nose</span></li>
+   <li><i style="--c:#ffe9a8"></i><b>Bulb Junction</b><span>olfactory bulb</span></li>
+   <li><i style="--c:#bfe3b4"></i><b>Scent Bureau</b><span>piriform cortex</span></li>
+   <li><i style="--c:#ffffff"></i><b>Central Station</b><span>thalamus</span></li>
+   <li><i style="--c:#ffd0c4"></i><b>Almond Tower</b><span>amygdala</span></li>
+   <li><i style="--c:#fff3c9"></i><b>City Archives</b><span>hippocampus</span></li>
+   <li><i style="--c:#ffb8a6"></i><b>City Hall</b><span>prefrontal cortex</span></li>
+   <li><i style="--c:#9fd9e3"></i><b>Delivery trucks</b><span>synaptic vesicles</span></li>
+   <li><i style="--c:#ffb3a8"></i><b>Parcels</b><span>neurotransmitters</span></li>
+   <li><i style="--c:#dff3f6"></i><b>Mailboxes</b><span>receptors</span></li>
+   <li><i style="--c:#e8f7ee"></i><b>Recycling vans</b><span>reuptake transporters</span></li>
+   <li><i style="--c:#f7f3e8"></i><b>Expressway asphalt</b><span>myelin</span></li>
+   <li><i style="--c:#ffd43b"></i><b>Interchanges</b><span>nodes of Ranvier</span></li>
+   <li><i style="--c:#b0306a"></i><b>Sanitation and police</b><span>microglia</span></li>
+   <li><i style="--c:#1598a6"></i><b>Utilities</b><span>astrocytes</span></li>
+   <li><i style="--c:#eef4ff"></i><b>Road crew</b><span>oligodendrocytes</span></li>
+   <li><i style="--c:#b3a99c"></i><b>Closing-time dust</b><span>adenosine</span></li>
+   <li><i style="--c:#e9b949"></i><b>Closing-time bells</b><span>adenosine receptors</span></li>
+   <li><i style="--c:#8a5432"></i><b>Con artist</b><span>caffeine</span></li>
+   <li><i style="--c:#6fd6e8"></i><b>Night flood</b><span>glymphatic flow of cerebrospinal fluid</span></li>
+   <li><i style="--c:#3557c7"></i><b>Water works</b><span>choroid plexus</span></li>
+   <li><i style="--c:#1d4a53"></i><b>City wall</b><span>skull</span></li>
+  </ul>
+ </div>
+</section>
+</main>
+
+<footer class="band src">
+ <div class="wrap">
+  <h2>Sources</h2>
+  <ol>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/19226510/">Azevedo et al., 2009, J Comp Neurol</a>: 86 billion neurons and about 85 billion other cells.</li>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/27187682/">von Bartheld et al., 2016</a>: why "ten glia per neuron" was wrong.</li>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2816633">Kováč, 2010, EMBO Reports</a>: the 20-watt brain, 2% of body mass and 20% of its energy.</li>
+   <li><a href="https://sciencenotes.org/petrichor-and-geosmin-the-smell-of-rain/">Science Notes</a>: petrichor, geosmin and its ~5 parts-per-trillion threshold.</li>
+   <li><a href="https://www.nationalgeographic.com/travel/destinations/asia/india/how-did-kannauj-become-a-perfume-capital/">National Geographic</a>: Kannauj and mitti attar.</li>
+   <li><a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112608">BioNumbers</a>: about 400 types of human smell receptor.</li>
+   <li><a href="https://www.scientificamerican.com/article/smells-like-old-times">Scientific American, "Smells Like Old Times"</a>: smell skips the thalamus.</li>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/16892988/">Willander &amp; Larsson, 2006</a>: smell-cued memories reach back to the first decade of life.</li>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4588064">Nader, 2015</a>: reconsolidation, or why recalled memories are re-saved.</li>
+   <li><a href="https://dana.org/resource/neurotransmission-the-synapse/">Dana Foundation</a>: the 20–40 nm synaptic gap and synapse counts.</li>
+   <li><a href="https://ncbi.nlm.nih.gov/books/NBK10921">Purves et al., Neuroscience (NCBI)</a>: conduction speeds with and without myelin.</li>
+   <li><a href="https://thebrain.mcgill.ca/flash/i/i_01/i_01_cl/i_01_cl_fon/i_01_cl_fon.html">The Brain from Top to Bottom (McGill)</a>: nodes of Ranvier 0.2–2 mm apart.</li>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3839122/figure/fig1">Oligodendrocyte figure (PMC)</a>: one cell myelinates up to 50 segments.</li>
+   <li><a href="https://www.brainfacts.org/Thinking-Sensing-and-Behaving/Childhood-and-Adolescence/2016/Hormones-and-the-Brain-The-End-of-Adolescence-011416">BrainFacts</a>: the prefrontal cortex matures into the early 20s.</li>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/15831717/">Nimmerjahn et al., 2005, Science</a>: "resting" microglia constantly patrol.</li>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5687890/">Allen &amp; Eroglu, 2017, Neuron</a>: one human astrocyte can touch up to 2 million synapses.</li>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/9157887/">Porkka-Heiskanen et al., 1997, Science</a>: adenosine builds up while awake.</li>
+   <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK223808/">Institute of Medicine (NCBI)</a>: caffeine half-life about 5 hours, range 1.5–9.5.</li>
+   <li><a href="https://www.psychiatrictimes.com/view/caffeine-neurobiological-and-psychiatric-implications">Psychiatric Times</a>: caffeine resembles adenosine and blocks its A1 and A2A receptors.</li>
+   <li><a href="https://www.eufic.org/en/healthy-living/article/caffeine-levels-in-different-foods-and-drinks">EUFIC</a>: caffeine in coffee, tea, energy drinks and cola.</li>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/24136970/">Xie et al., 2013, Science</a>: sleep opens 60% more space between cells in mice.</li>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/31672896">Fultz et al., 2019, Science</a>: fluid waves during human deep sleep.</li>
+   <li><a href="https://www.quantamagazine.org/sleeping-brain-waves-draw-a-healthy-bath-for-neurons-20191216/">Quanta Magazine</a>: those waves repeat about three times a minute.</li>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/39788123/">Hauglund et al., 2025, Cell</a>: noradrenaline-driven vessel pumping, and zolpidem.</li>
+   <li><a href="https://www.nature.com/articles/s41593-024-01638-y">Miao et al., 2024, Nature Neuroscience</a>: the counter-study.</li>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/41593094/">Nature Communications, 2026</a>: human sleep trial, amyloid-β and tau in morning blood.</li>
+   <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK519007/">StatPearls (NCBI)</a>: 400–600 ml of cerebrospinal fluid made per day.</li>
+  </ol>
+  <p>City metaphors simplify. The numbers are real.</p>
+ </div>
+</footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+let seed=7;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+const vis={always:true};
+const mods=[];
+const tws=[];
+const tween=(dur,fn,done)=>{if(RM){fn(1);if(done)done();return;}tws.push({t:0,dur,fn,done});};
+const wait=(ms,f)=>setTimeout(f,RM?Math.min(ms,500):ms);
+let hudTrash=()=>{};
+const io=new IntersectionObserver(es=>{for(const e of es)vis[e.target.id]=e.isIntersecting;},{rootMargin:'120px 0px'});
+$$('main>section').forEach(s=>io.observe(s));
+
+/* status bar: the clock runs with the scroll */
+{
+const secs=$$('main>section'),clk=$('#clk'),mS=$('#mS'),mT=$('#mT'),hud=$('#hud'),sun=$('#sun'),moon=$('#moon');
+let cur=null,cm=0,tm=0,cs=6,ts=6,ct=10,tt=10,shown='';
+const fmt=dm=>{const m=((Math.round(dm/5)*5+420)%1440+1440)%1440;let h=Math.floor(m/60);const mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+':'+String(mm).padStart(2,'0')+' '+ap;};
+const pick=()=>{const y=innerHeight*.45;for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)return s;}return null;};
+const upd=()=>{const s=pick();if(!s||s===cur)return;cur=s;tm=+s.dataset.clock;ts=+s.dataset.s;tt=+s.dataset.t;hud.classList.toggle('night',s.dataset.night==='1');};
+let pend=false;
+addEventListener('scroll',()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;upd();});},{passive:true});
+addEventListener('resize',upd);
+upd();
+hudTrash=v=>{if(cur&&cur.id==='flood')tt=v;};
+mods.push({sec:'always',step(dt){const k=RM?1:Math.min(1,dt*2.5);cm+=(tm-cm)*k;cs+=(ts-cs)*k;ct+=(tt-ct)*k;const f=fmt(cm);if(f!==shown){shown=f;clk.textContent=f;const m=((Math.round(cm)+420)%1440+1440)%1440,day=m>=360&&m<1140;sun.style.display=day?'':'none';moon.style.display=day?'none':'';}mS.style.width=cs.toFixed(1)+'%';mT.style.width=ct.toFixed(1)+'%';}});
+}
+
+/* the map and the thought's route */
+{
+const cer=$('#cerO'),cb=$('#cbO'),bs=$('#bsO');
+const inP=(p,x,y)=>{try{return p.isPointInFill(new DOMPoint(x,y));}catch(e){return false;}};
+const inC=(x,y)=>inP(cer,x,y);
+const land=(x,y)=>inC(x,y)||inP(cb,x,y)||inP(bs,x,y);
+const LM=[[150,478],[210,414],[410,402],[494,418],[585,430],[850,320],[660,345],[575,175],[230,220],[590,292]];
+const blocks=$('#blocks'),streets=$('#streets'),waves=$('#waves'),drops=$('#drops');
+seed=11;
+let n=0,tries=0;
+while(n<44&&tries<3000){tries++;let x=130+rnd()*760,y=80+rnd()*380;if(!inC(x,y))continue;let a=rnd()*6.283,d='M'+x.toFixed(0)+' '+y.toFixed(0);
+ for(let k=0;k<4;k++){a+=(rnd()-.5)*1.5;const l=24+rnd()*28,qx=x+Math.cos(a)*l*.6,qy=y+Math.sin(a)*l*.6;a+=(rnd()-.5)*1.1;x+=Math.cos(a)*l;y+=Math.sin(a)*l;d+=' Q'+qx.toFixed(0)+' '+qy.toFixed(0)+' '+x.toFixed(0)+' '+y.toFixed(0);}
+ mk('path',{d,class:'st'},streets);n++;}
+n=0;tries=0;
+while(n<300&&tries<6000){tries++;const x=120+rnd()*780,y=70+rnd()*410;if(!inC(x,y))continue;if(LM.some(p=>(p[0]-x)**2+(p[1]-y)**2<900))continue;const w=7+rnd()*9,h=6+rnd()*7,X=(x-w/2).toFixed(1),Y=(y-h/2).toFixed(1);
+ mk('rect',{x:X,y:Y,width:w.toFixed(1),height:h.toFixed(1),rx:1.6,class:'bk'},blocks);
+ mk('rect',{x:X,y:Y,width:w.toFixed(1),height:(h*.42).toFixed(1),rx:1.6,class:'rf'},blocks);n++;}
+n=0;tries=0;
+while(n<18&&tries<1500){tries++;const x=30+rnd()*930,y=24+rnd()*596;if((x<230&&y<130)||(x<340&&y>430))continue;if(land(x,y)||land(x+44,y)||land(x-30,y)||land(x+14,y+34)||land(x+14,y-34))continue;mk('path',{d:'M'+x.toFixed(0)+' '+y.toFixed(0)+'q7 -6 14 0t14 0',class:'wv'},waves);n++;}
+for(let i=0;i<16;i++){const x=26+rnd()*62,y=108+rnd()*290;mk('line',{x1:x.toFixed(0),y1:y.toFixed(0),x2:(x-4).toFixed(0),y2:(y+16).toFixed(0),class:'drop',style:'animation-delay:'+(-rnd()*1.1).toFixed(2)+'s'},drops);}
+
+const legs=[['r0'],['r1'],['r2'],['r3'],['r4a','r4b','r4c'],['r5a','r5b','r5c']];
+const lit={},litG=$('#lit');
+legs.flat().forEach(id=>{const q=mk('path',{d:$('#'+id).getAttribute('d'),class:'lp'},litG);const len=q.getTotalLength();q.style.strokeDasharray=len+' '+len;q.style.strokeDashoffset=len;lit[id]={q,len};});
+const toks=$$('#toks .tok');
+const STOP=[[150,478],[210,414],[410,402],[494,418],[585,430],null,[230,220]];
+const D6=[[850,320],[660,345],[575,175]];
+const TK=["Rain hits dry earth. Geosmin drifts in through the Rain Port.","Bulb Junction sorts the smell-locks that clicked: wet earth.","Straight down the back road to the Scent Bureau. No stop at Central Station.","Almond Tower stamps it: this one mattered.","The City Archives pull an old index card: first rain, age 7.","Picture House, Sound Hall and Touch Works light up together.","City Hall: “I'm seven. Paper boats!”"];
+const cards=$$('#stops .stop'),pins=$$('.pin[data-i]'),glows=$$('#map .glo'),tick=$('#tick'),hall=$('#hall'),strip=$('#stops'),playt=$('#playt');
+let at=-1,runId=0,running=false;
+const setPlay=()=>{playt.textContent=running?'Restart':(at===6?'Smell it again':'Smell the rain');};
+const placeToks=i=>{const pts=i===5?D6:(i>=0?[STOP[i]]:[]);toks.forEach((t,j)=>{const p=pts[j];if(p){t.setAttribute('cx',p[0]);t.setAttribute('cy',p[1]);t.style.opacity=1;}else t.style.opacity=0;});};
+const activate=i=>{at=i;
+ cards.forEach(c=>{const on=+c.dataset.i===i;c.classList.toggle('on',on);if(on)c.setAttribute('aria-current','step');else c.removeAttribute('aria-current');});
+ pins.forEach(p=>{const k=+p.dataset.i;p.classList.toggle('on',k===i);p.classList.toggle('done',k<i);});
+ glows.forEach(g=>g.classList.toggle('on',+g.dataset.k<=i));
+ tick.textContent=TK[i];hall.classList.toggle('say',i===6);
+ const li=cards[i].parentElement;strip.scrollTo({left:Math.max(0,li.offsetLeft-12),behavior:RM?'auto':'smooth'});
+ setPlay();};
+const showUpTo=i=>{runId++;running=false;legs.forEach((L,k)=>L.forEach(id=>{const o=lit[id];o.q.style.strokeDashoffset=k<i?0:o.len;}));placeToks(i);activate(i);};
+const play=()=>{const id=++runId;running=true;
+ legs.flat().forEach(k=>{const o=lit[k];o.q.style.strokeDashoffset=o.len;});
+ placeToks(0);activate(0);
+ const run=li=>{if(id!==runId)return;if(li>=legs.length){running=false;placeToks(6);setPlay();return;}
+  const L=legs[li].map(k=>lit[k]);
+  toks.forEach((t,j)=>{t.style.opacity=j<L.length?1:0;});
+  tween(1.2,k=>{if(id!==runId)return;const e=ease(k);L.forEach((o,j)=>{o.q.style.strokeDashoffset=o.len*(1-e);const pt=o.q.getPointAtLength(o.len*e);toks[j].setAttribute('cx',pt.x.toFixed(1));toks[j].setAttribute('cy',pt.y.toFixed(1));});},
+   ()=>{if(id!==runId)return;activate(li+1);wait(li+1>=legs.length?0:1100,()=>run(li+1));});};
+ wait(1000,()=>run(0));};
+$('#play').addEventListener('click',play);
+$('#prev').addEventListener('click',()=>showUpTo(Math.max(0,at-1)));
+$('#next').addEventListener('click',()=>showUpTo(Math.min(6,at+1)));
+cards.forEach(c=>{c.addEventListener('click',()=>showUpTo(+c.dataset.i));c.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const j=clamp(+c.dataset.i+(e.key==='ArrowRight'?1:-1),0,6);cards[j].focus();showUpTo(j);});});
+}
+
+/* residents: a neuron that adds up gossip and shouts */
+{
+const gf=$('#gf'),ap=$('#ap'),envG=$('#envs'),tr=$('#tr'),vnum=$('#vnum'),sh=$('#shouts'),nd=$('#ndock'),house=$('#house'),burst=$('#burst'),autoB=$('#auto');
+const dens=['d1','d2','d3'].map(i=>$('#'+i));
+{let d='';for(let k=0;k<16;k++){const a=-Math.PI/2+k*Math.PI/8,r=k%2?13:28;d+=(k?'L':'M')+(284+Math.cos(a)*r).toFixed(1)+' '+(108+Math.sin(a)*r).toFixed(1);}burst.setAttribute('d',d+'Z');}
+let V=-70,ref=0,sp=-1,shouts=0,auto=false,autoT=0,acc=0,activeUntil=0;
+const buf=new Array(300).fill(-70);
+const poke=()=>{activeUntil=performance.now()+4000;};
+const render=()=>{const h=(V+90)/140*124;gf.setAttribute('y',(268-h).toFixed(1));gf.setAttribute('height',Math.max(4,h).toFixed(1));
+ tr.setAttribute('points',buf.map((v,i)=>(i*2)+','+(130-(v+90)/140*120).toFixed(1)).join(' '));
+ const r=Math.round(V);vnum.textContent=(r<0?'−':'+')+Math.abs(r);};
+const send=sign=>{poke();const p=dens[Math.floor(rnd()*3)],L=p.getTotalLength();
+ const g=mk('g',{class:'env '+(sign>0?'ex':'in')},envG);mk('rect',{x:-11,y:-8,width:22,height:16,rx:2},g);mk('path',{d:'M-11 -8L0 1L11 -8'},g);
+ tween(.5,k=>{const pt=p.getPointAtLength(L*ease(k));g.setAttribute('transform','translate('+pt.x.toFixed(1)+' '+pt.y.toFixed(1)+')');},()=>{g.remove();V=clamp(V+sign*9,-88,-40);if(RM)render();});};
+const fire=()=>{sp=0;shouts++;sh.textContent=shouts;house.classList.add('fire');burst.classList.add('on');ap.style.opacity=1;
+ tween(.7,k=>{ap.setAttribute('cx',(340+242*k).toFixed(1));},()=>wait(RM?450:0,()=>{ap.style.opacity=0;house.classList.remove('fire');burst.classList.remove('on');nd.classList.remove('hop');nd.getBoundingClientRect();nd.classList.add('hop');}));};
+$('#exc').addEventListener('click',()=>send(1));
+$('#inh').addEventListener('click',()=>send(-1));
+autoB.addEventListener('click',()=>{auto=!auto;autoB.setAttribute('aria-pressed',auto?'true':'false');poke();});
+mods.push({sec:'residents',step(dt){
+ if(RM&&!auto&&performance.now()>activeUntil)return;
+ if(auto){autoT-=dt;if(autoT<=0){autoT=.12+rnd()*.3;send(rnd()<.8?1:-1);}}
+ if(sp>=0){sp+=dt;if(sp<.08)V=lerp(-55,40,sp/.08);else if(sp<.22)V=lerp(40,-82,(sp-.08)/.14);else{sp=-1;ref=.3;V=-82;}}
+ else{V+=(-70-V)*Math.min(1,dt/1.4);if(ref>0)ref-=dt;else if(V>=-55)fire();}
+ acc+=dt;while(acc>=.02){acc-=.02;buf.shift();buf.push(V);}
+ render();}});
+render();
+}
+
+/* deliveries: the synapse loading dock */
+{
+const NT=[
+ {n:'Glutamate',c:'#ff5a4a',s:'circle',e:'+',t:`the city's main "go" parcel. The receiving citizen edges toward its own shout.`},
+ {n:'GABA',c:'#2f7fe0',s:'square',e:'-',t:`the main "hush" parcel. It pulls the receiving citizen away from shouting.`},
+ {n:'Dopamine',c:'#c2255c',s:'tri',e:'~',t:`flags what's worth chasing. It changes how strongly the receiver reacts to everything else.`},
+ {n:'Serotonin',c:'#0f8fa3',s:'diamond',e:'~',t:`tunes mood, sleep and appetite. Most of your body's serotonin is actually made in the gut.`},
+ {n:'Acetylcholine',c:'#e59a00',s:'hex',e:'+',t:`tells muscles to contract and helps you pay attention. A shredder enzyme destroys it within milliseconds.`},
+ {n:'Noradrenaline',c:'#6c4ad8',s:'star',e:'~',t:`the alert parcel. It wakes up whole districts at once.`}];
+const shp=(s,r)=>{if(s==='circle')return 'M'+(-r)+' 0a'+r+' '+r+' 0 1 0 '+(2*r)+' 0a'+r+' '+r+' 0 1 0 '+(-2*r)+' 0Z';
+ if(s==='square'){const q=r*.85;return 'M'+(-q)+' '+(-q)+'h'+(2*q)+'v'+(2*q)+'h'+(-2*q)+'Z';}
+ if(s==='tri')return 'M0 '+(-r*1.05)+'L'+(r*.98)+' '+(r*.8)+'H'+(-r*.98)+'Z';
+ if(s==='diamond')return 'M0 '+(-r*1.15)+'L'+r+' 0L0 '+(r*1.15)+'L'+(-r)+' 0Z';
+ const pts=s==='hex'?6:10;let d='';for(let k=0;k<pts;k++){const a=(s==='hex'?0:-Math.PI/2)+Math.PI*2/pts*k,rr=s==='star'?(k%2?r*.45:r*1.08):r;d+=(k?'L':'M')+(rr*Math.cos(a)).toFixed(1)+' '+(rr*Math.sin(a)).toFixed(1);}return d+'Z';};
+const winG=$('#rwin'),mbG=$('#mbox'),trG=$('#trk'),pcG=$('#pcl'),msg=$('#dmsg'),chips=$$('#fleet .chip');
+const wins=[];for(let r=0;r<4;r++)for(let c=0;c<4;c++)wins.push(mk('rect',{x:668+c*76,y:104+r*70,width:50,height:44,rx:4,class:'dw'},winG));
+const mbs=[];for(let i=0;i<6;i++){const g=mk('g',{transform:'translate(590 '+(112+i*46)+')'},mbG);mk('rect',{x:-17,y:-16,width:34,height:32,rx:5,fill:'#fff',stroke:'#17202a','stroke-width':3},g);const fill=mk('path',{class:'mf'},g);const slot=mk('path',{fill:'none',stroke:'#17202a','stroke-width':2.5,'stroke-dasharray':'3 3'},g);mbs.push({fill,slot});}
+const trucks=[];for(let i=0;i<3;i++){const y=100+i*90,g=mk('g',{transform:'translate(40 '+y+')'},trG);const body=mk('rect',{x:0,y:8,width:68,height:40,rx:5,stroke:'#17202a','stroke-width':3},g);mk('path',{d:'M68 18H86L98 32V48H68Z',fill:'#fff',stroke:'#17202a','stroke-width':3,'stroke-linejoin':'round'},g);mk('rect',{x:74,y:22,width:12,height:10,fill:'#bfe3ee'},g);mk('circle',{cx:18,cy:50,r:8,fill:'#17202a'},g);mk('circle',{cx:80,cy:50,r:8,fill:'#17202a'},g);trucks.push({g,body,y});}
+let cur=0,busy=false,pend=null;
+const mark=i=>chips.forEach((c,j)=>{c.setAttribute('aria-checked',j===i?'true':'false');c.tabIndex=j===i?0:-1;});
+const setNT=i=>{cur=i;const n=NT[i];mark(i);
+ mbs.forEach(m=>{m.slot.setAttribute('d',shp(n.s,9));m.fill.setAttribute('d',shp(n.s,9));m.fill.setAttribute('fill',n.c);m.fill.style.opacity=0;});
+ trucks.forEach(t=>t.body.setAttribute('fill',n.c));msg.textContent=n.n+': '+n.t;};
+const moveTrucks=(a,b,d,done)=>tween(d,k=>{const e=ease(k);trucks.forEach(t=>t.g.setAttribute('transform','translate('+lerp(a,b,e).toFixed(1)+' '+t.y+')'));},done);
+const react=n=>{wins.forEach(w=>{let f='';if(n.e==='+')f=rnd()<.8?'#ffd166':'';else if(n.e==='-')f=rnd()<.15?'#7fb2ff':'#141b26';else f=rnd()<.55?n.c:'';w.style.fill=f;});};
+const deliver=()=>{if(busy)return;busy=true;const n=NT[cur];wins.forEach(w=>{w.style.fill='';});
+ moveTrucks(40,280,.6,()=>{
+  const ps=[];for(let j=0;j<12;j++){const t=trucks[j%3],bind=j<6,o={sx:388,sy:t.y+28,tx:bind?590:420+rnd()*150,ty:bind?112+j*46:40+rnd()*290,bind,j};o.p=mk('path',{d:shp(n.s,8),fill:n.c,stroke:'#17202a','stroke-width':2,transform:'translate(388 '+(t.y+28)+')'},pcG);ps.push(o);}
+  tween(.75,k=>{const e=ease(k);ps.forEach(o=>{const x=lerp(o.sx,o.tx,e),y=lerp(o.sy,o.ty,e)-Math.sin(Math.PI*e)*40;o.p.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')');});},()=>{
+   ps.forEach(o=>{if(o.bind){mbs[o.j].fill.style.opacity=1;o.p.remove();}});react(n);
+   wait(900,()=>{const loose=ps.filter(o=>!o.bind);
+    if(n.n==='Acetylcholine')tween(.45,k=>loose.forEach(o=>o.p.setAttribute('transform','translate('+o.tx.toFixed(1)+' '+o.ty.toFixed(1)+') scale('+(1-k).toFixed(2)+')')),()=>loose.forEach(o=>o.p.remove()));
+    else tween(.8,k=>{const e=ease(k);loose.forEach(o=>o.p.setAttribute('transform','translate('+lerp(o.tx,470,e).toFixed(1)+' '+lerp(o.ty,330,e).toFixed(1)+') scale('+(1-e*.7).toFixed(2)+')'));},()=>loose.forEach(o=>o.p.remove()));
+    wait(1200,()=>{mbs.forEach(m=>{m.fill.style.opacity=0;});wins.forEach(w=>{w.style.fill='';});moveTrucks(280,40,.55,()=>{busy=false;if(pend!==null){const q=pend;pend=null;setNT(q);deliver();}});});});});});};
+chips.forEach((c,j)=>{c.addEventListener('click',()=>{if(busy){pend=j;mark(j);return;}setNT(j);deliver();});
+ c.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const k=(j+(e.key==='ArrowRight'?1:5))%6;chips[k].focus();chips[k].click();});});
+$('#send').addEventListener('click',deliver);
+setNT(0);
+}
+
+/* the expressway race */
+{
+const slG=$('#sleeves'),ndG=$('#nodes'),hoG=$('#holes'),fg=$('#flags'),pa=$('#pa'),pb=$('#pb'),ta=$('#ta'),tb=$('#tb'),hmsg=$('#hmsg'),ms=$('#ms');
+const DMG=[3,4,6],sl=[],nodes=[],holes=[];
+DMG.forEach(i=>holes.push(mk('ellipse',{cx:110+i*100,cy:226,rx:40,ry:13,class:'hole'},hoG)));
+for(let i=0;i<9;i++)sl.push(mk('rect',{x:66+i*100,y:208,width:88,height:36,rx:18,class:'sl'},slG));
+for(let i=0;i<10;i++)nodes.push(mk('circle',{cx:60+i*100,cy:226,r:6,class:'nd'},ndG));
+for(const y0 of [58,198])for(let r=0;r<7;r++)for(let c=0;c<2;c++)if((r+c)%2===0)mk('rect',{x:964+c*8,y:y0+r*8,width:8,height:8,fill:'#fff'},fg);
+let dmg=false,t=0,run=false,doneA=false,doneB=false,S=null;
+const TA=9,HOP=.09,CRAWL=1;
+const sched=()=>{const s=[];let tt=0;for(let i=0;i<9;i++){const bad=dmg&&DMG.includes(i),d=bad?CRAWL:HOP;s.push({i,t0:tt,d,bad});tt+=d;}S={s,T:tt};};
+sched();
+const realB=()=>{const b=dmg?DMG.length:0;return (9-b)/9/120+b/9;};
+const fmt=s=>s<1?Math.round(s*1000)+' ms':s.toFixed(1)+' s';
+const setFinal=()=>{pa.setAttribute('cx',960);pb.setAttribute('cx',960);pb.setAttribute('cy',226);nodes.forEach(x=>x.classList.remove('hit'));ta.textContent='1 m in '+fmt(1);tb.textContent='1 m in '+fmt(realB());};
+ms.addEventListener('change',()=>{dmg=ms.checked;sl.forEach((r,i)=>r.classList.toggle('gone',dmg&&DMG.includes(i)));holes.forEach(h=>h.classList.toggle('show',dmg));sched();run=false;setFinal();
+ hmsg.textContent=dmg?'Multiple sclerosis: the immune system strips myelin. On the bare stretches the shout crawls, or stalls.':'Not to scale: in real nerves the expressway can be around 100 times faster.';});
+$('#race').addEventListener('click',()=>{t=RM?TA+S.T:0;run=true;doneA=doneB=false;ta.textContent='…';tb.textContent='…';pa.setAttribute('cx',60);pb.setAttribute('cx',60);});
+mods.push({sec:'expressway',step(dt){if(!run)return;t+=dt;
+ const ka=Math.min(1,t/TA);pa.setAttribute('cx',(60+900*ka).toFixed(1));if(ka>=1&&!doneA){doneA=true;ta.textContent='1 m in '+fmt(1);}
+ if(t>=S.T){if(!doneB){doneB=true;pb.setAttribute('cx',960);pb.setAttribute('cy',226);nodes.forEach(x=>x.classList.remove('hit'));tb.textContent='1 m in '+fmt(realB());}}
+ else{const g=S.s.find(o=>t>=o.t0&&t<o.t0+o.d)||S.s[S.s.length-1],u=clamp((t-g.t0)/g.d,0,1);pb.setAttribute('cx',(60+100*(g.i+u)).toFixed(1));pb.setAttribute('cy',g.bad?226:(226-Math.sin(Math.PI*u)*26).toFixed(1));nodes.forEach((x,j)=>x.classList.toggle('hit',j===g.i&&!g.bad));}
+ if(doneA&&doneB)run=false;}});
+setFinal();
+}
+
+/* the sanitation crew */
+{
+const cv=$('#gcan'),cx=cv.getContext('2d'),cnt=$('#gcount');
+let W=0,H=0,houses=[],trash=[],mg=[],astro=[],fuel=[],eaten=0,spT=2,fuT=0,olT=0,sleeves=0,time=0,activeUntil=0;
+const roadsY=[.38,.7],roadsX=[.25,.5,.75];
+const rr=(x,y,w,h,r)=>{cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();};
+const star=(x,y,r,c)=>{cx.fillStyle=c;cx.strokeStyle='#17202a';cx.lineWidth=2;cx.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.5:r;cx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q);}cx.closePath();cx.fill();cx.stroke();};
+const spawn=(x,y)=>{if(trash.length>70||!houses.length)return;if(x==null){const h=houses[Math.floor(rnd()*houses.length)];x=h.x+(rnd()-.5)*46;y=h.y+(rnd()-.5)*40;}trash.push({x:clamp(x,8,W-8),y:clamp(y,H*.22,H-8),r:rnd()*6.28,d:0});};
+const draw=()=>{if(!W)return;
+ cx.fillStyle='#fff6ec';cx.fillRect(0,0,W,H);
+ cx.fillStyle='#f0dcc4';roadsY.forEach(f=>cx.fillRect(0,f*H-11,W,22));roadsX.forEach(f=>cx.fillRect(f*W-11,H*.2,22,H*.8));
+ cx.strokeStyle='#fff';cx.lineWidth=2;cx.setLineDash([8,8]);cx.beginPath();roadsY.forEach(f=>{cx.moveTo(0,f*H);cx.lineTo(W,f*H);});roadsX.forEach(f=>{cx.moveTo(f*W,H*.2);cx.lineTo(f*W,H);});cx.stroke();cx.setLineDash([]);
+ cx.fillStyle='#d94b5b';cx.fillRect(0,H*.05,W,H*.06);cx.fillStyle='#f28b95';cx.fillRect(0,H*.062,W,H*.012);
+ cx.strokeStyle='#1598a6';cx.lineWidth=4;cx.lineCap='round';
+ for(const a of astro){cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(a.x-14,H*.1);cx.moveTo(a.x,a.y);cx.lineTo(a.x+14,H*.1);for(const h of houses)if(Math.abs(h.x-a.x)<W*.2&&h.y<H*.38){cx.moveTo(a.x,a.y);cx.lineTo(h.x,h.y-h.s*.6);}cx.stroke();}
+ for(const a of astro)star(a.x,a.y,12,'#1598a6');
+ for(const h of houses){const s=h.s;cx.fillStyle='#ffd45c';cx.strokeStyle='#17202a';cx.lineWidth=2;rr(h.x-s,h.y-s*.6,2*s,1.5*s,3);cx.fill();cx.stroke();cx.fillStyle='#e2584a';cx.beginPath();cx.moveTo(h.x-s*1.15,h.y-s*.55);cx.lineTo(h.x,h.y-s*1.35);cx.lineTo(h.x+s*1.15,h.y-s*.55);cx.closePath();cx.fill();cx.stroke();}
+ const oy=H*.7,ox=W*.6,shown=Math.min(6,sleeves);cx.fillStyle='#fff';cx.strokeStyle='#8a97a8';cx.lineWidth=2;
+ for(let i=0;i<shown;i++){rr(W*.66+i*W*.05,oy-8,W*.04,16,8);cx.fill();cx.stroke();}
+ cx.strokeStyle='#17202a';cx.lineWidth=2;cx.beginPath();for(let i=0;i<shown;i++){cx.moveTo(ox,oy-26);cx.lineTo(W*.68+i*W*.05,oy-8);}cx.stroke();
+ cx.fillStyle='#eef4ff';cx.beginPath();cx.arc(ox,oy-28,8,0,6.283);cx.fill();cx.stroke();
+ for(const t of trash){const s=1-t.d;cx.save();cx.translate(t.x,t.y);cx.rotate(t.r);cx.scale(s,s);cx.fillStyle='#7d5a3a';cx.beginPath();cx.moveTo(-6,-4);cx.lineTo(3,-6);cx.lineTo(7,1);cx.lineTo(1,6);cx.lineTo(-7,3);cx.closePath();cx.fill();cx.fillStyle='#a8825a';cx.fillRect(-2,-2,4,3);cx.restore();}
+ cx.fillStyle='#ffe066';cx.strokeStyle='#17202a';cx.lineWidth=1.5;
+ for(const f of fuel){let x,y;if(f.k<.4){x=f.a.x;y=lerp(H*.1,f.a.y,f.k/.4);}else{const u=(f.k-.4)/.6;x=lerp(f.a.x,f.h.x,u);y=lerp(f.a.y,f.h.y-f.h.s*.6,u);}cx.beginPath();cx.arc(x,y,3.5,0,6.283);cx.fill();cx.stroke();}
+ for(const m of mg){cx.strokeStyle='#b0306a';cx.fillStyle='#b0306a';cx.lineWidth=3;cx.lineCap='round';
+  for(let i=0;i<6;i++){let a=m.a+i*1.047+Math.sin(time*1.3+i+m.ph)*.35,l=17+8*Math.sin(time*2.1+i*1.7+m.ph);
+   if(m.tg&&i===0){a=Math.atan2(m.tg.y-m.y,m.tg.x-m.x);l=Math.min(36,Math.hypot(m.tg.x-m.x,m.tg.y-m.y));}
+   const ex=m.x+Math.cos(a)*l,ey=m.y+Math.sin(a)*l;cx.beginPath();cx.moveTo(m.x,m.y);cx.lineTo(ex,ey);cx.stroke();cx.beginPath();cx.arc(ex,ey,2.6,0,6.283);cx.fill();}
+  cx.beginPath();cx.arc(m.x,m.y,9,0,6.283);cx.fill();cx.strokeStyle='#17202a';cx.lineWidth=2.5;cx.stroke();}};
+const update=dt=>{time+=dt;
+ spT-=dt;if(spT<=0){spT=2+rnd()*1.5;spawn();}
+ for(const m of mg){let best=null,bd=170*170;for(const t of trash){if(t.d)continue;const d=(t.x-m.x)**2+(t.y-m.y)**2;if(d<bd){bd=d;best=t;}}
+  m.tg=best;
+  if(best){m.a=Math.atan2(best.y-m.y,best.x-m.x);const v=72*dt;m.x+=Math.cos(m.a)*v;m.y+=Math.sin(m.a)*v;if(bd<225){best.d=.001;eaten++;cnt.textContent=eaten;}}
+  else{m.a+=(rnd()-.5)*3*dt;m.x+=Math.cos(m.a)*18*dt;m.y+=Math.sin(m.a)*18*dt;}
+  if(m.x<14||m.x>W-14){m.a=Math.PI-m.a;m.x=clamp(m.x,14,W-14);}
+  if(m.y<H*.24||m.y>H-14){m.a=-m.a;m.y=clamp(m.y,H*.24,H-14);}}
+ for(const t of trash)if(t.d)t.d+=dt*4;
+ trash=trash.filter(t=>t.d<1);
+ fuT-=dt;if(fuT<=0&&houses.length){fuT=.8;const a=astro[Math.floor(rnd()*3)],near=houses.filter(h=>Math.abs(h.x-a.x)<W*.2&&h.y<H*.38),h=near.length?near[Math.floor(rnd()*near.length)]:houses[0];fuel.push({a,h,k:0});}
+ for(const f of fuel)f.k+=dt*.9;fuel=fuel.filter(f=>f.k<1);
+ olT+=dt;if(olT>1.6){olT=0;sleeves=(sleeves+1)%9;}};
+const layout=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;const dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0);
+ seed=21;houses=[];const xs=[0,.25,.5,.75,1],ys=[.2,.38,.7,1];
+ for(let a=0;a<4;a++)for(let b=0;b<3;b++){const x0=xs[a]*W+16,x1=xs[a+1]*W-16,y0=ys[b]*H+14,y1=ys[b+1]*H-14,k=b===0?2:3;for(let q=0;q<k;q++){const s=Math.min(18,(x1-x0)/k*.32);houses.push({x:lerp(x0,x1,(q+.5)/k),y:lerp(y0+s,y1-s,.35+rnd()*.3),s});}}
+ mg=[0,1,2,3].map(i=>({x:W*(.13+.25*i),y:H*(i%2?.84:.55),a:rnd()*6.28,ph:rnd()*6,tg:null}));
+ astro=[.16,.5,.84].map(f=>({x:W*f,y:H*.155}));
+ trash=[];for(let i=0;i<7;i++)spawn();sleeves=4;draw();};
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(let i=0;i<3;i++)spawn(x+(rnd()-.5)*24,y+(rnd()-.5)*24);activeUntil=performance.now()+7000;draw();});
+$('#mess').addEventListener('click',()=>{for(let i=0;i<14;i++)spawn();activeUntil=performance.now()+9000;draw();});
+const roG=new ResizeObserver(layout);roG.observe(cv);
+mods.push({sec:'crew',step(dt){if(RM&&performance.now()>activeUntil)return;update(dt);draw();}});
+}
+
+/* closing time and the con artist */
+{
+const tod=$('#tod'),todv=$('#todv'),ring=$('#ring'),feel=$('#feel'),doseL=$('#doses'),cap=$('#cafcap'),bg=$('#bellg'),dustG=$('#dust'),chart=$('#cafchart'),warn=$('#cwarn'),hlB=$$('#hl .chip');
+const DR=[{n:'Masala chai',mg:40},{n:'Filter coffee',mg:90},{n:'Espresso shot',mg:65},{n:'Energy drink',mg:80},{n:'Cola',mg:35}];
+let doses=[{d:1,h:2},{d:0,h:9}],hl=5;
+const tstr=h=>{const m=Math.round(h*60+420)%1440;let hh=Math.floor(m/60);const mm=m%60,ap=hh>=12?'pm':'am';hh=hh%12||12;return hh+':'+String(mm).padStart(2,'0')+' '+ap;};
+const caf=h=>doses.reduce((s,o)=>{const d=h-o.h;if(d<0)return s;return s+DR[o.d].mg*Math.min(1,d/.75)*Math.pow(.5,d/hl);},0);
+const ado=h=>clamp(h/16,0,1.3);
+const bells=[];
+for(let i=0;i<12;i++){const x=75+(i%6)*98,y=106+Math.floor(i/6)*92,g=mk('g',{class:'bell'},bg),b=mk('g',{class:'bb'},g);
+ mk('path',{class:'bs',d:'M'+(x-22)+' '+(y+14)+'C'+(x-22)+' '+(y-8)+' '+(x-15)+' '+(y-26)+' '+x+' '+(y-26)+'C'+(x+15)+' '+(y-26)+' '+(x+22)+' '+(y-8)+' '+(x+22)+' '+(y+14)+'L'+(x+29)+' '+(y+20)+'H'+(x-29)+'Z'},b);
+ mk('circle',{cx:x,cy:y+24,r:5,fill:'#6b3d22'},b);
+ const u=mk('use',{href:'#mAdo',x:x-21,y:y+16,width:42,height:36},g);u.style.display='none';bells.push({g,u,occ:''});}
+seed=31;const DP=[];for(let i=0;i<46;i++)DP.push([16+rnd()*586,292+rnd()*56,.8+rnd()*.45]);
+const chaiW=mg=>{const r=mg/40;if(r<.12)return 'next to nothing';if(r>=.9)return r<1.15?'about a whole cup of chai':'about '+r.toFixed(1)+' cups of chai';const F=[[.25,'a quarter of a cup'],[1/3,'a third of a cup'],[.5,'half a cup'],[2/3,'two-thirds of a cup'],[.75,'three-quarters of a cup']];let b=F[0];for(const f of F)if(Math.abs(f[0]-r)<Math.abs(b[0]-r))b=f;return 'like '+b[1]+' of chai';};
+const draw=()=>{const W=chart.clientWidth,H=chart.clientHeight;if(!W||!H)return;const m={l:58,r:16,t:16,b:32},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ let pk=0;const pts=[];for(let i=0;i<=200;i++){const h=i/10,c=caf(h);pk=Math.max(pk,c);pts.push([h,c]);}
+ const ym=Math.max(100,Math.ceil(pk*1.15/50)*50),X=h=>m.l+h/20*iw,Y=c=>m.t+ih-c/ym*ih,YA=a=>m.t+ih-a/1.3*ih;
+ const line=pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
+ const area=line+'L'+X(20).toFixed(1)+' '+Y(0).toFixed(1)+'L'+X(0).toFixed(1)+' '+Y(0).toFixed(1)+'Z';
+ const tk=W<520?[0,8,16]:[0,4,8,12,16,20];let s='';
+ [0,ym/2,ym].forEach(v=>{s+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="#ecd3c6" stroke-width="1"/><text x="'+(m.l-8)+'" y="'+(Y(v)+5).toFixed(1)+'" text-anchor="end">'+v+(v===ym?' mg':'')+'</text>';});
+ tk.forEach(h=>{s+='<text x="'+X(h).toFixed(1)+'" y="'+(H-9)+'" text-anchor="'+(h===0?'start':h===20?'end':'middle')+'">'+tstr(h).replace(':00','')+'</text>';});
+ s+='<path d="'+area+'" fill="#6b3d22" fill-opacity=".18"/><path d="'+line+'" fill="none" stroke="#6b3d22" stroke-width="3" stroke-linejoin="round"/>';
+ s+='<path d="M'+X(0).toFixed(1)+' '+YA(0).toFixed(1)+'L'+X(16).toFixed(1)+' '+YA(1).toFixed(1)+'L'+X(20).toFixed(1)+' '+YA(1.25).toFixed(1)+'" fill="none" stroke="#8d8378" stroke-width="2.5" stroke-dasharray="6 5"/>';
+ s+='<line x1="'+X(16).toFixed(1)+'" x2="'+X(16).toFixed(1)+'" y1="'+m.t+'" y2="'+(m.t+ih)+'" stroke="#17202a" stroke-width="1.5" stroke-dasharray="4 4"/><text x="'+(X(16)-6).toFixed(1)+'" y="'+(m.t+16)+'" text-anchor="end">Bed</text>';
+ const hn=+tod.value;s+='<line x1="'+X(hn).toFixed(1)+'" x2="'+X(hn).toFixed(1)+'" y1="'+m.t+'" y2="'+(m.t+ih)+'" stroke="#ff5a4a" stroke-width="3"/><circle cx="'+X(hn).toFixed(1)+'" cy="'+Y(caf(hn)).toFixed(1)+'" r="6" fill="#ff5a4a" stroke="#fff" stroke-width="2"/>';
+ doses.forEach(o=>{s+='<circle cx="'+X(o.h).toFixed(1)+'" cy="'+Y(0).toFixed(1)+'" r="6" fill="#6b3d22" stroke="#fff" stroke-width="2"/>';});
+ chart.innerHTML=s;};
+const render=()=>{const h=+tod.value;todv.textContent=tstr(h);
+ const C=caf(h),A=ado(h),nc=Math.round(12*C/(C+60)),na=Math.round((12-nc)*Math.min(1,A*1.05));
+ const order=[0,7,2,9,4,11,6,1,8,3,10,5];bells.forEach(b=>{b.occ='';});
+ for(let k=0;k<nc;k++)bells[order[k]].occ='caf';
+ let left=na;for(const k of order){if(left<=0)break;if(!bells[k].occ){bells[k].occ='ado';left--;}}
+ bells.forEach(b=>{b.u.setAttribute('href',b.occ==='caf'?'#mCaf':'#mAdo');b.u.style.display=b.occ?'':'none';b.g.classList.toggle('on',b.occ==='ado');b.g.classList.toggle('ring',b.occ==='ado'&&!RM);});
+ ring.textContent=na+' of 12';
+ feel.textContent=na<=1?'Wide awake':na<=3?'Fresh':na<=6?'Fine':na<=9?'Drowsy':'Ready to drop';
+ const nd=Math.round(A*34);while(dustG.childElementCount<nd){const p=DP[dustG.childElementCount];mk('use',{href:'#mAdo',x:p[0].toFixed(0),y:p[1].toFixed(0),width:(26*p[2]).toFixed(0),height:(22*p[2]).toFixed(0)},dustG);}
+ while(dustG.childElementCount>nd)dustG.lastChild.remove();
+ warn.textContent=nc>=3&&A>.7?'A big dust pile is waiting outside the bells. When the caffeine wears off: crash.':'';
+ const bc=caf(16);cap.textContent=bc<1?'At 11 pm bedtime: no caffeine left on duty.':'At 11 pm bedtime: about '+Math.round(bc)+' mg of caffeine still on duty, '+chaiW(bc)+'.';
+ draw();};
+const renderDoses=()=>{doses.sort((a,b)=>a.h-b.h);doseL.innerHTML=doses.length?doses.map((o,i)=>'<li>'+DR[o.d].n+' · '+tstr(o.h)+'<button class="x" type="button" data-i="'+i+'" aria-label="Remove '+DR[o.d].n+' at '+tstr(o.h)+'"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></li>').join(''):'<li class="empty">No drinks yet. Add one at the slider time.</li>';};
+doseL.addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;doses.splice(+b.dataset.i,1);renderDoses();render();});
+$$('#drinks .drink').forEach(b=>b.addEventListener('click',()=>{if(doses.length>=8)doses.shift();doses.push({d:+b.dataset.d,h:+tod.value});renderDoses();render();}));
+hlB.forEach(b=>b.addEventListener('click',()=>{hl=+b.dataset.h;hlB.forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));render();}));
+tod.addEventListener('input',render);
+const roC=new ResizeObserver(draw);roC.observe(chart);
+renderDoses();render();
+}
+
+/* the night flood */
+{
+const cv=$('#fcan'),cx=cv.getContext('2d'),modeB=$$('#fmode .chip'),tbar=$('#ftbar'),tnum=$('#ftnum'),fl=$('#flushed');
+let W=0,H=0,cells=[],parts=[],junk=[],mode='sleep',ph=0,flushed=0,sf=.8,acc=0,jT=0,activeUntil=0;
+const MAXJ=80;
+const hit=(x,y,s)=>cells.find(c=>(c.x-x)**2+(c.y-y)**2<(c.R*s)**2);
+const addJunk=()=>{for(let k=0;k<25;k++){const x=lerp(W*.18,W*.8,rnd()),y=lerp(H*.06,H*.94,rnd());if(!hit(x,y,1.05)){junk.push({x,y,t:rnd()<.8?0:1,r:rnd()*6.28,o:0});return;}}};
+const pulseNow=()=>mode==='sleep'?.3+.7*(.5+.5*Math.sin(ph))**2:.06;
+const draw=()=>{if(!W)return;const sleep=mode==='sleep',pulse=pulseNow();
+ cx.fillStyle='#0d182c';cx.fillRect(0,0,W,H);
+ cx.fillStyle='rgba(111,214,232,'+(.12+.3*pulse).toFixed(3)+')';cx.fillRect(W*.085,0,W*.03,H);cx.fillRect(W*.885,0,W*.03,H);
+ cx.fillStyle='#c43f55';cx.fillRect(W*.03,0,W*.055,H);cx.fillStyle='#e8798a';cx.fillRect(W*.04,0,W*.01,H);
+ cx.fillStyle='#3557c7';cx.fillRect(W*.915,0,W*.055,H);cx.fillStyle='#6f8ef0';cx.fillRect(W*.925,0,W*.01,H);
+ cx.fillStyle=sleep?'#6fd6e8':'#34507e';for(let y=6;y<H;y+=24)cx.fillRect(W*.113,y,4,12);
+ for(const c of cells){const R=c.R*sf;cx.fillStyle='#22335a';cx.strokeStyle='#3e5690';cx.lineWidth=2;cx.beginPath();cx.arc(c.x,c.y,R,0,6.283);cx.fill();cx.stroke();
+  cx.fillStyle=sleep?'#4a5a86':'#ffd56b';for(const w of c.w)cx.fillRect(c.x+w[0]*R-3,c.y+w[1]*R-3,6,6);}
+ cx.fillStyle='#6fd6e8';cx.globalAlpha=.85;for(const p of parts)cx.fillRect(p.x-1.5,p.y-1.5,3,3);cx.globalAlpha=1;
+ for(const j of junk){cx.globalAlpha=Math.max(0,1-j.o);cx.save();cx.translate(j.x,j.y);cx.rotate(j.r);
+  if(j.t===0){cx.fillStyle='#c9a46a';cx.beginPath();cx.moveTo(-5,-3);cx.lineTo(4,-4);cx.lineTo(6,2);cx.lineTo(-3,4);cx.closePath();cx.fill();}
+  else{cx.strokeStyle='#e0b47a';cx.lineWidth=2;cx.beginPath();cx.moveTo(-6,0);cx.quadraticCurveTo(-3,-6,0,0);cx.quadraticCurveTo(3,6,6,0);cx.stroke();}
+  cx.restore();}
+ cx.globalAlpha=1;};
+const update=dt=>{const sleep=mode==='sleep';sf+=((sleep?.8:1)-sf)*Math.min(1,dt*1.5);
+ ph+=dt*2*Math.PI/3.2;const pulse=pulseNow();
+ acc+=(sleep?110:8)*pulse*dt*(W/700);
+ while(acc>1){acc--;if(parts.length<460)parts.push({x:W*.115,y:H*(.03+rnd()*.94),vy:(rnd()-.5)*20});}
+ const vx=(sleep?150:40)*pulse+8;
+ for(const p of parts){p.x+=vx*dt;p.y+=p.vy*dt+(rnd()-.5)*12*dt;const c=hit(p.x,p.y,sf+.04);if(c){const dx=p.x-c.x,dy=p.y-c.y,d=Math.hypot(dx,dy)||1,R=c.R*(sf+.04);p.x=c.x+dx/d*R;p.y=c.y+dy/d*R;p.vy+=dy/d*300*dt;}p.vy*=.98;}
+ parts=parts.filter(p=>p.x<W*.885&&p.y>0&&p.y<H);
+ for(const j of junk){if(j.o){j.o+=dt*2;continue;}const v=sleep?55*pulse+4:1.5;j.x+=v*dt;j.y+=(rnd()-.5)*8*dt;const c=hit(j.x,j.y,sf+.06);if(c){const dx=j.x-c.x,dy=j.y-c.y,d=Math.hypot(dx,dy)||1,R=c.R*(sf+.06);j.x=c.x+dx/d*R;j.y=c.y+dy/d*R;}if(j.x>W*.875){j.o=.001;flushed++;fl.textContent=flushed;}}
+ junk=junk.filter(j=>j.o<1);
+ jT-=dt;if(jT<=0){jT=sleep?5:1.1;if(junk.length<MAXJ)addJunk();}
+ const lv=junk.length/MAXJ;tbar.style.width=(lv*100).toFixed(0)+'%';tnum.textContent=junk.length;hudTrash(Math.round(lv*100));};
+const layout=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;const dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0);
+ seed=41;cells=[];const cols=6,rows=4,x0=W*.17,x1=W*.83,y0=H*.04,y1=H*.96,cw=(x1-x0)/cols,ch=(y1-y0)/rows;
+ for(let r2=0;r2<rows;r2++)for(let c=0;c<cols;c++)cells.push({x:x0+cw*(c+.5)+(r2%2?cw*.22:-cw*.22)+(rnd()-.5)*cw*.12,y:y0+ch*(r2+.5)+(rnd()-.5)*ch*.12,R:Math.min(cw,ch)*.5*(.9+rnd()*.12),w:[[-.3,-.2],[.25,-.25],[0,.25]]});
+ parts=[];junk=[];for(let i=0;i<34;i++)addJunk();tbar.style.width=(junk.length/MAXJ*100).toFixed(0)+'%';tnum.textContent=junk.length;draw();};
+modeB.forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;modeB.forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));activeUntil=performance.now()+8000;}));
+const roF=new ResizeObserver(layout);roF.observe(cv);
+mods.push({sec:'flood',step(dt){if(RM&&performance.now()>activeUntil)return;update(dt);draw();}});
+}
+
+let last=performance.now();
+const frame=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;
+ for(let i=tws.length-1;i>=0;i--){const w=tws[i];w.t+=dt;const k=Math.min(1,w.t/w.dur);w.fn(k);if(k>=1){tws.splice(i,1);if(w.done)w.done();}}
+ for(const m of mods)if(vis[m.sec])m.step(dt,now/1000);
+ requestAnimationFrame(frame);};
+requestAnimationFrame(frame);
+}
+</script>
+<div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
+</body>
+</html>
