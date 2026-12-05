@@ -151,6 +151,13 @@
           "title": "eBay CLTV Orchard",
           "blurb": "What is a customer worth? Grow an orchard of customers to see lifetime value, and where it breaks.",
           "ask": "What is a customer worth over their whole life?"
+        },
+        {
+          "slug": "robot-kitchen",
+          "title": "The Robot Kitchen: Analytics' Next Wave",
+          "blurb": "AI now cooks the analysis. Which jobs and skills survive over 5, 10 and 20 years, and which forecasts are only guesses?",
+          "artifact": "19a92067-4214-4972-8600-66ee7eb6fe77",
+          "ask": "AI is taking over the cooking. Who runs the analytics kitchen?"
         }
       ]
     },

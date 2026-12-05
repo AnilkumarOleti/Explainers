@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Robot Kitchen: Analytics&#x27; Next Wave | Explainers</title>
+<meta name="description" content="AI now cooks the analysis. Which jobs and skills survive over 5, 10 and 20 years, and which forecasts are only guesses?">
+<link rel="canonical" href="https://anilkumaroleti.github.io/Explainers/robot-kitchen/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Explainers">
+<meta property="og:title" content="The Robot Kitchen: Analytics&#x27; Next Wave">
+<meta property="og:description" content="AI now cooks the analysis. Which jobs and skills survive over 5, 10 and 20 years, and which forecasts are only guesses?">
+<meta property="og:url" content="https://anilkumaroleti.github.io/Explainers/robot-kitchen/">
+<meta property="og:image" content="https://anilkumaroleti.github.io/Explainers/robot-kitchen/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a busy, funny, honest restaurant kitchen; brisk, warm, a little loud.
+   IDEA: analytics as a kitchen. Questions are order tickets, analysts were line cooks, AI agents are the robot line.
+   PICTURE: the pass — a ticket rail that fills and clears live as you switch eras.
+   COLOUR and TYPE: stainless steel ground, charcoal ink, tomato red accent, butter-yellow tickets. Archivo + Courier Prime on tickets only.
+   LAYOUT: full-width bands, one big working figure per section, short words. */
+:root{color-scheme:light dark;--bg:light-dark(#e9ecea,#131617);--panel:light-dark(#ffffff,#1d2123);--ink:light-dark(#17191a,#eceae4);--mute:light-dark(#566064,#a2abae);--steel:light-dark(#c9cfd0,#363d41);--tomato:light-dark(#d23a22,#ff6b4f);--butter:light-dark(#f5cb4c,#e6b93c);--tk:#2a2416;--deep:light-dark(#1d2224,#0c0e0f);--ok:light-dark(#2d6a4f,#73c59b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.05;text-wrap:balance;margin:0 0 .4em;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.4vw,48px)}h3{font-size:21px;font-weight:800}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:19px;color:var(--mute);max-width:62ch}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:10px}
+.note{font-size:13px;color:var(--mute)}
+.btn{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}.btn:focus-visible{outline:3px solid var(--tomato);outline-offset:2px}
+.ticket{font-family:"Courier Prime",monospace;background:var(--butter);color:var(--tk);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- ============ NAV ============ -->
+<style>
+nav.toc{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--deep);color:#eceae4;white-space:nowrap}
+nav.toc a{flex:none;color:#eceae4;text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{background:#ffffff1f}
+@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+</style>
+<nav class="toc scroll" aria-label="Sections">
+<a href="#kitchen">The pass</a><a href="#eras">Five kitchens</a><a href="#recipe">The recipe book</a><a href="#frontier">Jagged edge</a><a href="#risk">What's at risk</a><a href="#jobs">New jobs</a><a href="#skills">Skills pantry</a><a href="#india">India GCC lens</a><a href="#cold">Cold water</a><a href="#horizons">5 / 10 / 20 years</a><a href="#playbook">Playbook</a><a href="#sources">Sources</a>
+</nav>
+
+<!-- ============ HERO: THE PASS ============ -->
+<style>
+.hero{background:var(--deep);color:#eceae4;padding-top:clamp(28px,4vw,56px)}
+.hero h1{font-size:clamp(36px,6vw,68px);max-width:16ch}
+.hero .lede{color:#b9c1c3}
+.pass{margin-top:28px;background:#24292c;border-radius:18px;padding:18px;border:1px solid #3a4246}
+.rail{position:relative;height:150px;border-top:10px solid #8d979b;border-radius:4px;display:flex;gap:10px;padding:8px 6px;overflow:hidden}
+.rail .ticket{flex:none;width:132px;height:118px;padding:8px 10px;font-size:13px;line-height:1.25;border-radius:2px 2px 6px 6px;transform-origin:top;animation:drop .35s ease-out}
+.rail .ticket b{display:block;font-size:11px;opacity:.7;margin-bottom:4px}
+.rail .ticket.auto{background:#9ad1b4}
+@keyframes drop{from{transform:translateY(-40px) rotate(-4deg);opacity:0}}
+.station{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center;margin-top:14px}
+.station svg{width:100%;height:auto;display:block}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.meter{background:#1a1e20;border-radius:12px;padding:12px}
+.meter div{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1}
+.meter span{font-size:13px;color:#a2abae}
+.eraBtns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}
+.eraBtns .btn{border-color:#eceae4;color:#eceae4}.eraBtns .btn[aria-pressed=true]{background:#eceae4;color:#131617}
+#eraCap{color:#d5dadb;min-height:3.2em;margin:8px 0 0}
+.toggle{display:flex;align-items:center;gap:10px;font-size:15px;margin-top:10px;color:#d5dadb}
+.toggle input{width:22px;height:22px;accent-color:#ff6b4f}
+@media(max-width:700px){.station{grid-template-columns:1fr}.meters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<header class="band hero" id="kitchen">
+<div class="wrap">
+<span class="tag" style="color:#a2abae">An explainer on where analytics is going</span>
+<h1>Analytics is getting a robot kitchen.</h1>
+<p class="lede">For twenty years, analysts were line cooks. Questions came in as tickets, and every ticket got cooked by hand in SQL. Now the robots have arrived on the line. So who runs the kitchen?</p>
+
+<style>
+.tldr{margin-top:28px;background:#eceae4;color:#17191a;border-radius:18px;padding:clamp(18px,3vw,32px)}
+.tldr h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:4px}
+.tldr .sub{color:#566064;font-size:15px;margin-bottom:18px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px}
+.tl div{padding:12px 0;border-top:1px solid #c9cfd0;font-size:16px;line-height:1.5}
+.tl b{display:block;font-size:18px;line-height:1.25;margin-bottom:2px}
+.tl a{color:#b02e18;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.tl a:hover{text-decoration:underline}
+.conf{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.c-known{background:#2d6a4f;color:#fff}.c-likely{background:#f5cb4c;color:#2a2416}.c-guess{background:#d23a22;color:#fff}
+.key{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:14px;color:#566064;align-items:center}
+@media(max-width:760px){.tl{grid-template-columns:1fr}}
+</style>
+<div class="tldr" id="tldr">
+<h2>The 60-second version</h2>
+<p class="sub">Each line links to the section that goes deep on the evidence.</p>
+<div class="tl">
+<div><b>AI agents now do the "cooking". <span class="conf c-known">Known</span></b>Writing queries, cleaning data, drafting charts and first-pass analysis are moving to AI. The analyst's job shifts from answering questions to framing them, checking answers and owning decisions. <a href="#eras">Five kitchens →</a></div>
+<div><b>Context, not code, is the bottleneck. <span class="conf c-known">Known</span></b>AI aces tidy benchmarks but drops sharply on real company data. Whoever writes down what metrics mean (the semantic layer) controls answer quality. <a href="#recipe">Recipe book →</a></div>
+<div><b>AI is brilliant and blind at once. <span class="conf c-known">Known</span></b>On some tasks it makes people faster and better; on similar-looking ones it produces polished wrong answers. Knowing which is which is the core new skill. <a href="#frontier">Jagged edge →</a></div>
+<div><b>The bottom rung is breaking first. <span class="conf c-known">Known</span></b>Young workers in AI-exposed jobs are being hired less, not fired. Experienced people are steady so far. Report-making and ad-hoc querying are most exposed. <a href="#risk">What's at risk →</a></div>
+<div><b>New roles are forming around the robots. <span class="conf c-likely">Likely</span></b>Decision scientists, semantic/context engineers, AI-analyst supervisors, insight PMs. Fewer line cooks; more chefs, recipe writers and tasters. <a href="#jobs">New jobs →</a></div>
+<div><b>Skills to buy: causality, framing, domain, evaluation. <span class="conf c-likely">Likely</span></b>Experimentation and causal inference are the fastest-rising asks; single-tool expertise and hand-built dashboards are losing value. <a href="#skills">Skills pantry →</a></div>
+<div><b>In 5 years most routine analysis is automated; in 10, many decisions are. <span class="conf c-likely">Likely</span></b>Analytics turns into decision systems with humans setting rules and signing off. <a href="#horizons">5 / 10 / 20 years →</a></div>
+<div><b>Nobody knows the 20-year picture. <span class="conf c-guess">Unknowable</span></b>Whether "analyst" survives as a job title depends on how far AI judgement improves, and that has no reliable forecast. Plan for skills that stay useful in every scenario. <a href="#horizons">The honest unknowns →</a></div>
+</div>
+<div class="key"><span class="conf c-known" style="margin:0">Known</span> measured in studies or data today <span class="conf c-likely" style="margin:0">Likely</span> strong trend + expert forecasts <span class="conf c-guess" style="margin:0">Unknowable</span> informed guesswork, low confidence</div>
+</div>
+
+<div class="pass" role="group" aria-label="Live kitchen simulation">
+<div class="rail" id="rail" aria-live="off"></div>
+<div class="station">
+<svg id="cook" viewBox="0 0 420 220" role="img" aria-label="The kitchen station"></svg>
+<div>
+<div class="meters">
+<div class="meter"><div id="mQ">0</div><span>tickets waiting</span></div>
+<div class="meter"><div id="mD">0</div><span>served</span></div>
+<div class="meter"><div id="mW" style="color:#ff8a72">0</div><span>served wrong, confidently</span></div>
+</div>
+<div class="eraBtns" role="group" aria-label="Choose a kitchen">
+<button class="btn" data-era="0" aria-pressed="true">2019 kitchen</button>
+<button class="btn" data-era="1" aria-pressed="false">2026 kitchen</button>
+<button class="btn" data-era="2" aria-pressed="false">2030 kitchen</button>
+</div>
+<label class="toggle"><input type="checkbox" id="book"> Give the robots a recipe book (a semantic layer)</label>
+<p id="eraCap"></p>
+</div>
+</div>
+</div>
+<p class="note" style="color:#8f989b;margin-top:10px">Toy simulation. The rates are made up to show the shape of the change, not measured.</p>
+</div>
+</header>
+
+<!-- ============ THE OLD KITCHEN ============ -->
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;border-radius:4px;background:var(--steel);transition:width .6s}
+.bar i.hot{background:var(--tomato)}.bar i.but{background:var(--butter)}.bar i.ok{background:var(--ok)}
+.bar em{font-style:normal;font-weight:800;text-align:right;white-space:nowrap}
+.big{font-size:clamp(48px,8vw,96px);font-weight:900;line-height:.95;color:var(--tomato)}
+.card{background:var(--panel);border-radius:16px;padding:22px;border:1px solid var(--steel)}
+@media(max-width:760px){.split{grid-template-columns:1fr}.bar{grid-template-columns:7.5em minmax(0,1fr) 3.2em}}
+</style>
+<section class="band">
+<div class="wrap split">
+<div>
+<span class="tag">The problem the robots walked into</span>
+<h2>The old kitchen was always behind.</h2>
+<p>Every company has far more questions than analysts. "Why did sales dip in the UK?" "Which sellers churned?" "Did the new checkout work?" Each one waited in a queue for a human to write the query, check it, chart it and explain it.</p>
+<p>And most of the cooking wasn't even cooking. It was washing vegetables. Anaconda's surveys of data people found that loading and cleaning data ate about <b>45%</b> of their time in 2020 and about <b>38%</b> in 2022.</p>
+<p>So the real shortage was never data. It was <b>attention</b>: hours of skilled people translating business questions into database language.</p>
+</div>
+<div class="card">
+<h3>Where a data person's week went (2022)</h3>
+<div class="bars" style="margin-top:14px">
+<div class="bar"><span>Prep &amp; cleaning</span><i class="hot" style="width:76%"></i><em>38%</em></div>
+<div class="bar"><span>Models</span><i style="width:52%"></i><em>26%</em></div>
+<div class="bar"><span>Reporting</span><i style="width:32%"></i><em>16%</em></div>
+<div class="bar"><span>Visualising</span><i style="width:26%"></i><em>13%</em></div>
+</div>
+<p class="note" style="margin-top:12px">Anaconda State of Data Science 2022, self-reported share of time.</p>
+<hr style="border:0;border-top:1px solid var(--steel);margin:18px 0">
+<h3>Then cheap analysis arrives</h3>
+<p style="margin:0">Economists call it <b>Jevons' paradox</b>: when something gets cheaper, people use far more of it. Tom Tunguz's read of Ramp spending data shows AI token volume up <b>85×</b> from January 2025 to November 2026 while spend rose <b>29×</b>. Cheap answers don't end the queue. They unlock the thousand questions nobody bothered asking.</p>
+</div>
+</div>
+</section>
+
+<!-- ============ FIVE KITCHENS ============ -->
+<style>
+#eras{background:var(--panel)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:24px 0}
+.steps button{font:700 15px Archivo,sans-serif;text-align:left;min-height:72px;padding:12px;border-radius:12px;border:2px solid var(--steel);background:var(--bg);color:var(--ink);cursor:pointer}
+.steps button small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.steps button[aria-pressed=true]{border-color:var(--tomato);background:var(--tomato);color:#fff}
+.steps button[aria-pressed=true] small{color:#ffe3dc}
+.steps button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.eraView{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.eraView svg{width:100%;height:auto}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.who span{font-size:14px;font-weight:600;background:var(--bg);border:1px solid var(--steel);border-radius:999px;padding:4px 12px}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.eraView{grid-template-columns:1fr}}
+</style>
+<section class="band" id="eras">
+<div class="wrap">
+<span class="tag">How we got here, and where it goes</span>
+<h2>Five kitchens, one after another.</h2>
+<p class="lede">Each era moved the human one step further from the stove. Tap through.</p>
+<div class="steps" id="steps"></div>
+<div class="eraView">
+<svg id="eraPic" viewBox="0 0 360 240" role="img" aria-label="Illustration of the selected era"></svg>
+<div id="eraTxt"></div>
+</div>
+</div>
+</section>
+
+<!-- ============ RECIPE BOOK ============ -->
+<style>
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:24px}
+.q{font-family:"Courier Prime",monospace;font-size:20px;padding:18px;border-radius:4px 4px 10px 10px}
+.answers{display:grid;gap:10px}
+.ans{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border:1px solid var(--steel);border-radius:14px;padding:14px}
+.ans .bot{width:44px;height:44px;border-radius:10px;background:var(--steel);display:grid;place-items:center;font-weight:900}
+.ans b.num{font-size:26px;font-weight:900;display:block;line-height:1.1}
+.ans code{font-family:"Courier Prime",monospace;font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.ans.good{border:2px solid var(--ok)}.ans.good .bot{background:var(--ok);color:#fff}
+.sql{display:grid;gap:14px;margin-top:28px}
+.sqlrow h3{margin-bottom:8px}
+@media(max-width:760px){.ask{grid-template-columns:1fr}}
+</style>
+<section class="band" id="recipe">
+<div class="wrap">
+<span class="tag">The mechanism that decides who wins</span>
+<h2>A robot cook without a recipe book serves confident nonsense.</h2>
+<p class="lede">The hard part of analytics was never typing SQL. It was knowing what the words mean <i>here</i>. Ask three robots the same question on a marketplace and watch.</p>
+<div class="ask">
+<div>
+<div class="q ticket">"What was our revenue last quarter?"</div>
+<p style="margin-top:16px">"Revenue" at a marketplace could mean the value of everything sold (GMV), or the fees the company keeps, or fees minus refunds. A human who has sat in the finance review knows which one the CFO means. A model sees three tables called <code>orders</code>, <code>fees</code> and <code>txn_fact_v2_final</code>.</p>
+<div class="eraBtns" role="group" aria-label="Recipe book on or off" style="margin-top:6px">
+<button class="btn" id="noBook" aria-pressed="true">No recipe book</button>
+<button class="btn" id="withBook" aria-pressed="false">With a semantic layer</button>
+</div>
+<p class="note">Sample numbers for a made-up marketplace.</p>
+</div>
+<div class="answers" id="answers" aria-live="polite"></div>
+</div>
+
+<div class="split sql">
+<div class="sqlrow card">
+<h3>The benchmark cliff</h3>
+<p class="note">Share of questions answered correctly when an AI turns words into database queries.</p>
+<div class="bars" style="margin-top:10px">
+<div class="bar"><span>Spider 1.0 (tidy, academic)</span><i class="ok" style="width:91.2%"></i><em>91%</em></div>
+<div class="bar"><span>BIRD (messier)</span><i class="but" style="width:73%"></i><em>73%</em></div>
+<div class="bar"><span>Spider 2.0 (real enterprise work)</span><i class="hot" style="width:17%"></i><em>17%</em></div>
+</div>
+<p class="note" style="margin-top:10px">Same o1-preview-based agent in the original Spider 2.0 study. Newer systems score higher, but the cliff remains.</p>
+</div>
+<div class="sqlrow card">
+<h3>Add real company context and it drops again</h3>
+<div class="bars" style="margin-top:10px">
+<div class="bar"><span>BIRD, best LLMs</span><i class="ok" style="width:82%"></i><em>82%</em></div>
+<div class="bar"><span>BIRD-Ent: 4,000+ columns per question, 1.5M tokens of docs</span><i class="hot" style="width:39.1%"></i><em>39%</em></div>
+</div>
+<p style="margin-top:14px;font-size:16px">That's why the whole industry is racing to write down meaning. dbt, Snowflake, Databricks, Tableau and others now ship semantic layers so agents can ask for <i>"net_revenue"</i> by name instead of guessing. Snowflake's AI product head put it simply: the hardest problem is no longer model intelligence, it's <b>context</b>.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ JAGGED FRONTIER ============ -->
+<style>
+#frontier{background:var(--deep);color:#eceae4}
+#frontier .lede,#frontier .note{color:#b9c1c3}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.stat{border-top:3px solid #ff6b4f;padding-top:10px}
+.stat div{font-size:clamp(34px,5vw,54px);font-weight:900;line-height:1}
+.stat span{font-size:15px;color:#b9c1c3}
+.game{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.task{background:#1d2123;border:1px solid #363d41;border-radius:14px;padding:14px;display:grid;gap:10px}
+.task p{margin:0;font-weight:600}
+.task .row{display:flex;gap:8px;flex-wrap:wrap}
+.task .btn{border-color:#5c666a;color:#eceae4;min-height:40px;font-size:14px}
+.task .res{font-size:14px;color:#cfd5d6;display:none}
+.task.done .res{display:block}
+.task.right{border-color:#73c59b}.task.wrong{border-color:#ff6b4f}
+.score{font-weight:800;font-size:20px;margin-top:14px}
+@media(max-width:760px){.game{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+</style>
+<section class="band" id="frontier">
+<div class="wrap">
+<span class="tag" style="color:#a2abae">The most useful mental model for your career</span>
+<h2>The robot's skill has a jagged edge.</h2>
+<p class="lede">In a famous experiment, 758 Boston Consulting Group consultants got GPT-4 or nothing. On tasks <i>inside</i> AI's reach, the AI group flew. On a task that looked just as hard but sat <i>outside</i> it, they produced plausible, polished, wrong answers more often than people working alone.</p>
+<div class="stats">
+<div class="stat"><div>+12%</div><span>more tasks finished (inside the edge)</span></div>
+<div class="stat"><div>25%</div><span>faster</span></div>
+<div class="stat"><div>+40%</div><span>higher quality, with the weakest performers gaining most</span></div>
+</div>
+<p>The researchers called this the <b>jagged technological frontier</b>: two tasks of similar difficulty can sit on opposite sides of it, and the line keeps moving. The analyst of the next wave is the person who can tell which side a task is on.</p>
+<h3 style="margin-top:28px">Your turn: inside or outside the edge?</h3>
+<p class="note">Answers are my judgment for late 2026. The edge moves every few months.</p>
+<div class="game" id="game"></div>
+<div class="score" id="score" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- ============ RISK ============ -->
+<style>
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 36px}
+.facts .card p{margin:0;font-size:16px}
+.risk{display:grid;gap:8px}
+.rrow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.6em;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--steel)}
+.rrow .meterbar{height:14px;background:var(--steel);border-radius:999px;overflow:hidden}
+.rrow .meterbar i{display:block;height:100%;border-radius:999px}
+.rrow strong{display:block;font-size:16px}
+.rrow small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.rrow em{font-style:normal;font-weight:800;font-size:14px;text-align:right;white-space:nowrap}
+@media(max-width:760px){.facts{grid-template-columns:1fr}.rrow{grid-template-columns:1fr 4.6em}.rrow .meterbar{grid-column:1/-1;order:3}}
+</style>
+<section class="band" id="risk">
+<div class="wrap">
+<span class="tag">What's at risk</span>
+<h2>Tasks get eaten before jobs do. And the first bite is at the bottom of the ladder.</h2>
+<div class="facts">
+<div class="card"><div class="big">−19%</div><p>Employment of 22–25 year olds in the most AI-exposed jobs, versus where it would be if it had kept pace with less-exposed peers (Stanford, ADP payroll data to June 2026). Experienced workers: no such drop.</p></div>
+<div class="card"><div class="big" style="color:var(--ink)">Hiring,</div><p>not firing. The gap comes mostly from companies <b>hiring fewer young people</b>, not laying off. And it shows up where AI substitutes for work, not where it complements it.</p></div>
+<div class="card"><div class="big" style="color:var(--ink)">12%</div><p>of firms planning to hire in an IT talent survey aimed at entry level; 70% aimed at seniors, especially with AI skills (Infragistics Reveal 2026).</p></div>
+</div>
+
+<div class="split">
+<div>
+<h3>Which analytics jobs look most exposed</h3>
+<p>Anthropic measured "observed exposure": the share of a job's tasks that people are actually using AI for at work. Top of the list:</p>
+<div class="bars">
+<div class="bar"><span>Programmers</span><i class="hot" style="width:74.5%"></i><em>75%</em></div>
+<div class="bar"><span>Data entry keyers</span><i class="hot" style="width:67.1%"></i><em>67%</em></div>
+<div class="bar"><span>Medical records</span><i class="hot" style="width:66.7%"></i><em>67%</em></div>
+<div class="bar"><span>Financial &amp; investment analysts</span><i class="but" style="width:57.2%"></i><em>57%</em></div>
+</div>
+<p class="note" style="margin-top:10px">Anthropic, March 2026. Same study: no systematic rise in unemployment for exposed workers yet, but suggestive signs of slower hiring of the young.</p>
+</div>
+<div>
+<h3>The task sorter</h3>
+<p>My read of an analytics team's tasks, by how much of each a robot line will absorb by about 2030.</p>
+<div class="eraBtns" role="group" aria-label="Sort tasks">
+<button class="btn" id="sortHi" aria-pressed="true">Most at risk first</button>
+<button class="btn" id="sortLo" aria-pressed="false">Safest first</button>
+</div>
+</div>
+</div>
+<div class="risk" id="riskList" style="margin-top:14px"></div>
+<p class="note" style="margin-top:10px">Risk scores are my synthesis of the research above, not measured data.</p>
+</div>
+</section>
+
+<!-- ============ NEW JOBS ============ -->
+<style>
+#jobs{background:var(--panel)}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.job{border-radius:16px;padding:20px;background:var(--bg);border:1px solid var(--steel);display:flex;flex-direction:column;gap:8px}
+.job .hat{width:54px;height:54px}
+.job h3{margin:0}
+.job .tue{font-family:"Courier Prime",monospace;font-size:14px;background:var(--butter);color:var(--tk);padding:10px 12px;border-radius:2px 2px 8px 8px}
+.job .from{font-size:14px;color:var(--mute);margin-top:auto}
+.evidence{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.evidence div{border-left:4px solid var(--tomato);padding:4px 0 4px 14px;font-size:16px}
+.evidence b{font-size:28px;display:block;line-height:1.1}
+@media(max-width:900px){.jobs,.evidence{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.jobs,.evidence{grid-template-columns:1fr}}
+</style>
+<section class="band" id="jobs">
+<div class="wrap">
+<span class="tag">What people will actually do</span>
+<h2>Fewer line cooks. More chefs, recipe writers and tasters.</h2>
+<p class="lede">The work moves from <i>answering</i> questions to <i>designing the system that answers them</i>, checking it, and turning answers into decisions. Olga Berezovsky sums up the arc: reporting (2015), optimisation (2020), decisions (2026).</p>
+<div class="jobs" id="jobCards"></div>
+<p class="note" style="margin-top:12px">Role sketches and "a Tuesday" notes are my synthesis of where postings and vendors are heading, not official titles.</p>
+<div class="evidence">
+<div><b>45%</b>of US data &amp; analytics job postings mentioned AI by December 2025, the highest of any sector (Indeed Hiring Lab).</div>
+<div><b>95%</b>of 250 data leaders in DataHub's 2026 survey said context engineering matters for running agents at scale; 82% said prompting alone no longer cuts it.</div>
+<div><b>BI analysts</b>sit among the fastest-growing roles to 2030 in the World Economic Forum's employer survey, while data-entry and clerical roles shrink fastest.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ SKILLS PANTRY ============ -->
+<style>
+.shelves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.shelf{border-radius:16px;padding:20px;border:1px solid var(--steel);background:var(--panel)}
+.shelf h3{display:flex;align-items:center;gap:10px}
+.shelf h3 i{width:14px;height:14px;border-radius:50%;flex:none}
+.shelf ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.shelf li{padding-bottom:10px;border-bottom:1px dashed var(--steel);font-size:16px;line-height:1.45}
+.shelf li b{display:block}
+.trend{margin-top:30px}
+.quiz{margin-top:34px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.quiz label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--steel);font-size:16px;cursor:pointer}
+.quiz input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--tomato)}
+.verdict{position:sticky;top:80px}
+.verdict .big{font-size:clamp(38px,6vw,64px)}
+@media(max-width:900px){.shelves{grid-template-columns:1fr}.quiz{grid-template-columns:1fr}.verdict{position:static}}
+</style>
+<section class="band" id="skills">
+<div class="wrap">
+<span class="tag">What to learn</span>
+<h2>Restock the pantry.</h2>
+<p class="lede">Employers still rank <b>analytical thinking</b> as the top core skill (seven in ten in the WEF survey), and <b>AI and big data</b> as the fastest-growing one. The trick is knowing which ingredients the robots now bring for free.</p>
+<div class="shelves">
+<div class="shelf"><h3><i style="background:var(--tomato)"></i>Stock up</h3><ul>
+<li><b>Causal inference &amp; experiments</b>A/B design, power, bias, "did this cause that?" Robots find patterns; someone must decide if they're real.</li>
+<li><b>Problem framing</b>Turning "sales are weird" into a question worth answering, and knowing which decision it feeds.</li>
+<li><b>Semantic modelling</b>Writing down what metrics mean (dbt, LookML, semantic views). This is the recipe book.</li>
+<li><b>Evaluating AI output</b>Building test sets for your analytics agent, catching wrong joins, spotting the plausible lie.</li>
+<li><b>Domain depth</b>Marketplace mechanics, pricing, payments, logistics. The tribal knowledge nobody wrote down.</li>
+</ul></div>
+<div class="shelf"><h3><i style="background:var(--butter)"></i>Keep fresh</h3><ul>
+<li><b>SQL &amp; Python</b>You now read more code than you write. You can't check what you can't read.</li>
+<li><b>Statistics fundamentals</b>Variance, sampling, Simpson's paradox. The robot will happily average averages.</li>
+<li><b>Storytelling with data</b>Walking a VP from number to decision, and handling "I don't believe it".</li>
+<li><b>Data quality instincts</b>Smelling a broken pipeline before the agent builds a strategy on it.</li>
+</ul></div>
+<div class="shelf"><h3><i style="background:var(--steel)"></i>Now a kitchen gadget</h3><ul>
+<li><b>Writing routine SQL from scratch</b>Still useful, no longer the job.</li>
+<li><b>Hand-building dashboards</b>Agents draft them; humans decide which five numbers matter.</li>
+<li><b>Formatting reports and slides</b>The robot plates faster than you.</li>
+<li><b>Single-tool expertise</b>Being "the Tableau person" or "the SAS person" (SAS fell from 15% to 2% of sampled data-science postings).</li>
+</ul></div>
+</div>
+
+<div class="card trend">
+<h3>Fastest-rising asks in data-science job postings, 2026 vs 2025</h3>
+<div class="bars" style="margin-top:12px;max-width:760px">
+<div class="bar"><span>Causal inference</span><i class="hot" style="width:85%"></i><em>+17 pts</em></div>
+<div class="bar"><span>A/B testing</span><i class="hot" style="width:70%"></i><em>+14 pts</em></div>
+<div class="bar"><span>dbt</span><i class="but" style="width:45%"></i><em>+9 pts</em></div>
+</div>
+<p class="note" style="margin-top:10px">Ask Data Dawn's comparison of 101 postings. Small sample, so read it as a direction, not a law.</p>
+</div>
+
+<div class="quiz">
+<div>
+<h3>Which station are you standing at?</h3>
+<p class="note">Tick what's true of your work this month.</p>
+<div id="quiz"></div>
+</div>
+<div class="verdict card" aria-live="polite">
+<span class="tag">Your station</span>
+<div class="big" id="vName">Line cook</div>
+<p id="vTxt"></p>
+<p class="note">A playful mirror, not an assessment.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ INDIA GCC ============ -->
+<style>
+#india{background:var(--tomato);color:#fff}
+#india .tag,#india .note{color:#ffe1d9}
+.gcc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.gcc div{border-top:3px solid #fff;padding-top:10px;font-size:16px}
+.gcc b{display:block;font-size:clamp(34px,4.5vw,52px);line-height:1;font-weight:900}
+@media(max-width:900px){.gcc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.gcc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="india">
+<div class="wrap">
+<span class="tag">Zooming in: India's global capability centres</span>
+<h2>India is hiring cooks who can run the robot line, and can't find enough.</h2>
+<div class="gcc">
+<div><b>64%</b>of new GCC roles created in 2026 need AI, data science or automation skills (foundit).</div>
+<div><b>36–40%</b>supply-demand gap in AI and data analytics talent, the widest of any area (Quess, Q1 FY27).</div>
+<div><b>56%</b>of GCC hiring demand is for people with 4–12 years of experience (Quess).</div>
+<div><b>19.7%</b>AI, data and analytics share of GCC tech hiring demand, up from 16.7% a quarter earlier (Quess, Q2 FY27).</div>
+</div>
+<p style="margin-top:24px;max-width:72ch">Same pattern as the global data: demand pools in the middle and senior ranks, and GCCs are increasingly <b>reskilling people from adjacent roles</b> rather than hiring fresh. The ladder's bottom rung is thinner; the middle rungs are crowded with openings.</p>
+</div>
+</section>
+
+<!-- ============ COLD WATER ============ -->
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px}
+.two .card h3{display:flex;gap:10px;align-items:center}
+.two ul{margin:0;padding-left:1.1em;display:grid;gap:10px;font-size:16px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="cold">
+<div class="wrap">
+<span class="tag">Honest counterweights</span>
+<h2>Don't panic. Don't relax either.</h2>
+<div class="two">
+<div class="card"><h3>Reasons not to panic</h3><ul>
+<li>Stanford's payroll study finds <b>no economy-wide job displacement</b> so far; experienced workers in exposed jobs are steady or growing.</li>
+<li>MIT's NANDA study found about <b>95% of enterprise gen-AI pilots</b> showed no measurable profit impact, mostly because tools didn't fit real workflows or learn context. Kitchens are slow to rebuild.</li>
+<li>Gartner expects <b>60% of self-service users</b> to use general chatbots for quick ad-hoc analysis, while production reporting stays in governed BI. Someone has to own that governed core.</li>
+<li>Jevons: cheap answers create more questions, and more decisions needing a human signature.</li>
+</ul></div>
+<div class="card"><h3>Reasons not to relax</h3><ul>
+<li>Gartner says that by 2027, <b>half of business decisions</b> will be augmented or automated by AI agents, and that by 2030 analytics platforms become <b>autonomous decision systems</b> rather than insight tools.</li>
+<li>The entry rung is shrinking now. If juniors aren't hired, who becomes the senior analyst of 2031? Teams that cut every junior seat will have no chefs in five years.</li>
+<li>Gartner also predicts half of organisations will bring in <b>"AI-free" skills tests</b> because heavy AI use is wearing down critical thinking. Outsourcing your thinking is the real risk.</li>
+<li>Benchmarks climb fast. Today's "outside the edge" task is next year's default.</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<!-- ============ HORIZONS ============ -->
+<style>
+#horizons{background:var(--panel)}
+.ktriad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 34px}
+.ktriad .card{background:var(--bg)}
+.ktriad ul{margin:8px 0 0;padding-left:1.1em;display:grid;gap:8px;font-size:15px}
+.hzBtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.hz{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,3vw,40px);align-items:start}
+.fog{position:relative;border-radius:16px;overflow:hidden;background:var(--deep);aspect-ratio:4/3}
+.fog svg{width:100%;height:100%;display:block}
+.hzList{display:grid;gap:10px}
+.hzItem{background:var(--bg);border:1px solid var(--steel);border-radius:14px;padding:14px 16px}
+.hzItem b{font-size:17px}
+.hzItem p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.confBar{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;margin-bottom:12px}
+.confBar i{flex:1;height:10px;border-radius:999px;background:var(--steel);overflow:hidden;position:relative}
+.confBar i span{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:999px;transition:width .5s}
+.trendrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.trendrow div{border-left:4px solid var(--ink);padding:4px 0 4px 14px;font-size:15px}
+.trendrow b{display:block;font-size:26px;line-height:1.1}
+@media(max-width:860px){.ktriad,.trendrow{grid-template-columns:1fr}.hz{grid-template-columns:1fr}}
+</style>
+<section class="band" id="horizons">
+<div class="wrap">
+<span class="tag">Looking ahead, honestly</span>
+<h2>5, 10 and 20 years out: the fog gets thicker.</h2>
+<p class="lede">Nobody can see 2046. But we can separate what's measured, what the trend lines and forecasters point to, and what is genuinely unknowable. Every claim below wears one of three badges.</p>
+
+<div class="ktriad">
+<div class="card"><h3>What we know <span class="conf c-known">Known</span></h3><ul>
+<li>AI already does a big share of routine analytics tasks, and usage is concentrated in data and code work.</li>
+<li>The length of tasks AI agents can finish on their own keeps doubling every few months on METR's benchmarks.</li>
+<li>Entry-level hiring in exposed jobs has slowed; experienced workers haven't been hit.</li>
+<li>Company context (definitions, rules, tribal knowledge) is where AI analysis breaks.</li>
+</ul></div>
+<div class="card"><h3>What's likely <span class="conf c-likely">Likely</span></h3><ul>
+<li>Routine reporting and querying become mostly automatic within a few years.</li>
+<li>More decisions get made by agents inside human-set guardrails (Gartner: half of business decisions augmented or automated by 2027).</li>
+<li>Demand for decision-making and causal skills keeps rising; demand for pure "SQL hands" keeps falling.</li>
+<li>Data teams shrink at the bottom and grow in the middle and at the top for a while.</li>
+</ul></div>
+<div class="card"><h3>What nobody can predict <span class="conf c-guess">Unknowable</span></h3><ul>
+<li>Whether AI gets good at <i>judgement</i>: framing, taste, knowing what matters. METR's late-2026 update finds models still weak there.</li>
+<li>How fast companies actually rebuild workflows; adoption has lagged capability every time.</li>
+<li>Regulation, liability and trust: who signs off when an agent's decision goes wrong.</li>
+<li>Whether "analyst" stays a job, becomes a skill everyone has, or vanishes into "decision owner".</li>
+</ul></div>
+</div>
+
+<div class="hzBtns" role="group" aria-label="Pick a horizon">
+<button class="btn" data-h="0" aria-pressed="true">2031 · 5 years</button>
+<button class="btn" data-h="1" aria-pressed="false">2036 · 10 years</button>
+<button class="btn" data-h="2" aria-pressed="false">2046 · 20 years</button>
+</div>
+<div class="hz">
+<div>
+<div class="fog"><svg id="fogPic" viewBox="0 0 400 300" role="img" aria-label="The kitchen seen through increasing fog"></svg></div>
+<div class="confBar" style="margin-top:12px">How confident anyone can be <i><span id="confFill"></span></i><em id="confTxt" style="font-style:normal"></em></div>
+</div>
+<div><h3 id="hzTitle"></h3><div class="hzList" id="hzList" aria-live="polite"></div></div>
+</div>
+
+<div class="trendrow">
+<div><b>~3.6 months</b>How often the length of tasks AI agents can complete is doubling on METR's combined benchmark (Nov 2026). If it held, that's roughly 10× every year. Trends like this can bend.</div>
+<div><b>+34%</b>US government projection for data scientist jobs, 2024–2034, among the fastest-growing occupations. These projections only partly price in AI.</div>
+<div><b>10% by 2037</b>Chance that <i>all</i> occupations are fully automatable, in the combined forecast of 2,778 AI researchers (survey run in 2023). Their 50% date was 2116. Experts disagree wildly.</div>
+</div>
+<p class="note" style="margin-top:12px">The year-by-year scenarios are my synthesis of the trends and forecasts on this page, not predictions from any single source.</p>
+</div>
+</section>
+
+<!-- ============ PLAYBOOK ============ -->
+<style>
+#playbook{background:var(--deep);color:#eceae4}
+#playbook .note{color:#a2abae}
+.pb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.pb .col{background:#1d2123;border:1px solid #363d41;border-radius:16px;padding:22px}
+.pb ol{margin:0;padding-left:1.3em;display:grid;gap:12px;font-size:16px}
+.pb ol b{color:#ffb4a5}
+.final{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.final svg{width:100%;height:auto}
+.final p{font-size:clamp(22px,2.8vw,30px);font-weight:800;line-height:1.2;max-width:24ch}
+@media(max-width:760px){.pb,.final{grid-template-columns:1fr}}
+</style>
+<section class="band" id="playbook">
+<div class="wrap">
+<span class="tag" style="color:#a2abae">What to do on Monday</span>
+<h2>The playbook.</h2>
+<div class="pb">
+<div class="col"><h3>If you're an analyst</h3><ol>
+<li><b>Use the robot daily, then grade it.</b> Run every routine query through an AI first and keep a log of where it was wrong. That log is your map of the jagged edge.</li>
+<li><b>Learn experiments properly.</b> One rigorous A/B analysis, power calculation included, beats ten dashboards.</li>
+<li><b>Write the recipe book.</b> Volunteer to define your team's five most disputed metrics in code. Whoever owns meaning owns the kitchen.</li>
+<li><b>Get closer to the decision.</b> Ask "what will you do differently if the number is X?" before you start.</li>
+<li><b>Go deep in one domain.</b> Payments, trust and safety, pricing, seller growth. Context is the moat.</li>
+</ol></div>
+<div class="col"><h3>If you lead a data team</h3><ol>
+<li><b>Measure decisions, not dashboards.</b> Count the decisions your team changed, and how fast.</li>
+<li><b>Fund the semantic layer like product.</b> Start with the 5–20 metrics people fight about.</li>
+<li><b>Build evals for your analytics agents.</b> A golden set of questions with known answers, run every week.</li>
+<li><b>Keep hiring juniors, differently.</b> Train them as reviewers and context-writers from day one; they are your 2031 seniors.</li>
+<li><b>Redesign roles around the loop:</b> frame → context → agent run → verify → decide → learn.</li>
+</ol></div>
+</div>
+<div class="final">
+<svg id="chef" viewBox="0 0 360 220" role="img" aria-label="A chef at the pass tasting a dish while robot arms cook behind"></svg>
+<p>The robots will cook. The next analyst writes the recipes, tastes every plate, and decides what goes on the menu.</p>
+</div>
+</div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<style>
+#sources ul{columns:2 320px;column-gap:32px;padding-left:1.1em;font-size:15px}
+#sources li{break-inside:avoid;margin-bottom:8px}
+#sources a{color:var(--ink)}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--steel)}
+</style>
+<section class="band" id="sources">
+<div class="wrap">
+<h2>Sources</h2>
+<ul>
+<li><a href="https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/">Brynjolfsson, Chandar, Chen — Canaries in the Coal Mine (Stanford, revised Aug 2026)</a></li>
+<li><a href="https://www.anthropic.com/research/labor-market-impacts">Anthropic — Labor market impacts of AI: a new measure (Mar 2026)</a></li>
+<li><a href="https://www.anthropic.com/research/anthropic-economic-index-january-2026-report">Anthropic Economic Index — January 2026 report</a></li>
+<li><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/">World Economic Forum — Future of Jobs Report 2025</a></li>
+<li><a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-17-gartner-announces-top-data-and-analytics-predictions">Gartner — Top data &amp; analytics predictions (2025)</a></li>
+<li><a href="https://www.gartner.com/en/documents/7817417">Gartner — The predicted future of analytics lies in autonomous decision systems (May 2026)</a></li>
+<li><a href="https://redpanda.com/blog/5-predictions-about-agentic-ai-and-analytics-in-2026">Redpanda summary of Gartner's Predicts 2026: AI agents, MCP and governance</a></li>
+<li><a href="https://www.gartner.com/en/articles/strategic-predictions-for-2026">Gartner — Strategic predictions for 2026 ("AI-free" assessments)</a></li>
+<li><a href="https://d3.harvard.edu/?p=18394">Harvard D^3 — Navigating the jagged technological frontier (BCG study)</a></li>
+<li><a href="https://arxiv.org/pdf/2611.00171">Survey of text-to-SQL, incl. Spider 2.0 results</a></li>
+<li><a href="https://aclanthology.org/2026.findings-emnlp.1971/">BIRD-Ent and Spider-Ent enterprise benchmarks (EMNLP Findings 2026)</a></li>
+<li><a href="https://atlan.com/know/best-semantic-layer-tools/">Atlan — Semantic layer tools for BI and AI agents (2026)</a></li>
+<li><a href="https://www.getdbt.com/blog/the-analytics-engineer-in-2026-system-designer-governance-owner-ai-context-provider">dbt Labs — The analytics engineer in 2026</a></li>
+<li><a href="https://datahub.com/blog/context-engineer/">DataHub — What is a context engineer?</a></li>
+<li><a href="https://www.hiringlab.org/2026/01/22/january-labor-market-update-jobs-mentioning-ai-are-growing-amid-broader-hiring-weakness">Indeed Hiring Lab — Jobs mentioning AI (Jan 2026)</a></li>
+<li><a href="https://www.techtarget.com/searchbusinessanalytics/opinion/Will-AI-replace-data-analysts-A-year-and-a-half-later">TechTarget — Will AI replace data analysts? A year and a half later</a></li>
+<li><a href="https://www.interviewquery.com/p/data-scientist-skills-2026">Interview Query on Ask Data Dawn's 2026 posting analysis</a></li>
+<li><a href="https://dataanalysis.substack.com/p/anticipating-2026-top-trends-in-analytics">Olga Berezovsky — Anticipating 2026: top trends in analytics</a></li>
+<li><a href="https://hex.tech/blog/jevons-paradox-demand-for-insight/">Hex — The boundless demand for insight</a></li>
+<li><a href="https://tomtunguz.com/jevons-works-on-tokens-not-on-dollars/">Tomasz Tunguz — Jevons works on tokens, not dollars (Nov 2026)</a></li>
+<li><a href="https://www.fosslife.org/how-data-professionals-spend-their-time">Anaconda State of Data Science 2022 (via FOSSlife)</a></li>
+<li><a href="https://www.anaconda.com/resources/whitepapers/state-of-data-science-2020">Anaconda State of Data Science 2020</a></li>
+<li><a href="https://www.computing.co.uk/news/2025/ai/mit-report-95pc-corporate-generative-ai-pilots-fail">MIT NANDA — The GenAI Divide (via Computing)</a></li>
+<li><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR — November 2026 capability update (time horizons)</a></li>
+<li><a href="https://www.technologyreview.com/2026/11/20/1149399/the-most-misunderstood-graph-in-AI-just-got-a-major-update/">MIT Technology Review — The most misunderstood graph in AI just got a major update</a></li>
+<li><a href="https://www.bls.gov/ooh/math/data-scientists.htm">US BLS — Data scientists outlook, 2024–34</a></li>
+<li><a href="https://arxiv.org/abs/2401.02843">Grace et al. — Thousands of AI authors on the future of AI (2023 expert survey)</a></li>
+<li><a href="https://www.businesstoday.in/jobs/story/indias-gccs-face-a-40-ai-skills-gap-why-theyre-building-talent-from-within-instead-of-just-hiring-543090-2026-07-15">Business Today — India's GCCs face a 40% AI skills gap (Quess Q1 FY27)</a></li>
+<li><a href="https://yourstory.com/enterprise-story/2026/11/gccs-increase-hiring-of-techies-with-ai-data-cybersecurity-skills">YourStory — Quess Q2 FY27 GCC tech talent report</a></li>
+<li><a href="https://www.businesstoday.in/amp/jobs/story/at-5-1-lakh-jobs-indias-global-capability-centre-hiring-boom-scales-new-peak-540328-2026-07-01">Business Today — foundit GCC hiring tracker (2026)</a></li>
+</ul>
+</div>
+</section>
+<footer>Curated by Anil Kumar Oleti · Research as of December 2026 · Risk scores, role sketches and the simulation are illustrative.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ns='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- HERO SIMULATION ---------- */
+const Q=["Why did UK sales dip?","Top 10 sellers by GMV","Did new checkout work?","Churn by cohort","Refund rate trend","Weekly active buyers","Promo ROI, Diwali","Shipping delay vs rating","Search CTR by device","Fraud flags this week","Category mix shift","New seller activation","Price elasticity, phones","Repeat buyer rate","Ads spend vs GMV"];
+const AUTO=["Alert: refunds up 2.1σ in DE","Agent: seller churn risk list","Agent: test result ready","Alert: CTR drop on Android","Agent: promo budget shift"];
+const ERA=[
+ {serve:.33,err:0,auto:0,cap:"One human cook. Every ticket hand-cooked. The rail fills faster than it clears, and most questions quietly never get asked."},
+ {serve:2.2,err:.18,auto:0,cap:"Robot arms on the line. Tickets clear in seconds, but without shared definitions some plates go out wrong, and look perfect."},
+ {serve:2.6,err:.12,auto:.5,cap:"Agents watch the data and print their own tickets (green). The human stands at the pass: framing, tasting, deciding what ships."}
+];
+let era=0,q=[],served=0,wrong=0,id=0,timer;
+const rail=$('#rail');
+function draw(){
+ rail.innerHTML=q.slice(0,12).map(t=>`<div class="ticket${t.a?' auto':''}"><b>#${t.id}${t.a?' · auto':''}</b>${t.t}</div>`).join('');
+ $('#mQ').textContent=q.length;$('#mD').textContent=served;$('#mW').textContent=wrong;
+}
+function tick(){
+ const e=ERA[era],book=$('#book').checked;
+ if(Math.random()<.85){id++;q.push({id,t:Q[id%Q.length],a:false});}
+ if(Math.random()<e.auto){id++;q.push({id,t:AUTO[id%AUTO.length],a:true});}
+ let n=Math.floor(e.serve)+(Math.random()<e.serve%1?1:0);
+ while(n-->0&&q.length){q.shift();served++;const er=book?e.err*.2:e.err;if(Math.random()<er)wrong++;}
+ if(q.length>40)q.length=40;
+ draw();
+}
+function setEra(i){
+ era=i;q=[];served=0;wrong=0;
+ for(let k=0;k<(i===0?7:2);k++){id++;q.push({id,t:Q[id%Q.length],a:false});}
+ document.querySelectorAll('[data-era]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.era==i));
+ $('#eraCap').textContent=ERA[i].cap;drawCook();draw();
+}
+document.querySelectorAll('[data-era]').forEach(b=>b.addEventListener('click',()=>setEra(+b.dataset.era)));
+$('#book').addEventListener('change',()=>{served=0;wrong=0;draw();});
+
+function person(x,y,col,hat){ // simple chef figure
+ return `<g transform="translate(${x} ${y})">
+ <ellipse cx="0" cy="96" rx="34" ry="6" fill="#00000040"/>
+ <rect x="-26" y="30" width="52" height="64" rx="14" fill="${col}"/>
+ <circle cx="0" cy="14" r="17" fill="#d9a77e"/>
+ ${hat?`<path d="M-15 2 q-12 -20 4 -22 q6 -14 22 0 q16 -2 4 22 z" fill="#fff"/><rect x="-15" y="-2" width="30" height="7" fill="#fff"/>`:''}
+ <rect x="-6" y="38" width="12" height="40" fill="#ffffff22"/></g>`;
+}
+function arm(x,y,a,col){
+ return `<g transform="translate(${x} ${y})"><rect x="-14" y="70" width="28" height="22" rx="4" fill="#59646a"/>
+ <g transform="rotate(${a} 0 70)"><rect x="-6" y="20" width="12" height="52" rx="6" fill="${col}"/><circle cx="0" cy="70" r="9" fill="#3a4246"/>
+ <g transform="rotate(${-a*1.6} 0 22)"><rect x="-5" y="-14" width="10" height="38" rx="5" fill="${col}"/><circle cx="0" cy="22" r="7" fill="#3a4246"/><path d="M-9 -16 h18 l-4 -10 h-10z" fill="#ff6b4f"/></g></g></g>`;
+}
+function drawCook(){
+ const s=$('#cook');let g=`<rect x="0" y="150" width="420" height="70" fill="#8d979b"/><rect x="0" y="150" width="420" height="8" fill="#b7c0c3"/>
+ <rect x="20" y="118" width="70" height="34" rx="4" fill="#3a4246"/><ellipse cx="55" cy="118" rx="30" ry="6" fill="#59646a"/>
+ <rect x="320" y="128" width="80" height="22" rx="3" fill="#3a4246"/>`;
+ if(era===0){g+=person(200,54,'#eceae4',false)+`<text x="200" y="40" text-anchor="middle" fill="#ff8a72" font-size="22" font-weight="900">!!</text>`;}
+ if(era===1){g+=arm(120,58,-18,'#d5dadb')+arm(210,58,14,'#d5dadb')+arm(300,58,-10,'#d5dadb');}
+ if(era===2){g+=arm(90,58,-18,'#d5dadb')+arm(170,58,12,'#d5dadb')+person(330,54,'#ff6b4f',true)+`<rect x="262" y="118" width="40" height="6" rx="3" fill="#e6b93c"/><circle cx="262" cy="121" r="7" fill="#e6b93c"/>`;}
+ s.innerHTML=g;
+}
+setEra(0);
+if(!reduce)timer=setInterval(tick,900);else{for(let i=0;i<8;i++)tick();}
+
+/* ---------- ERAS ---------- */
+const ERAS=[
+ {n:"Reports",y:"~2000s",who:["IT","Report writers"],t:"The printed menu. A fixed set of monthly reports. Want something new? File a request and wait weeks.",pic:0},
+ {n:"Self-serve BI",y:"~2010s",who:["Analysts","Power users"],t:"The buffet. Dashboards and drag-and-drop tools let business users help themselves, if the dish they want is already out.",pic:1},
+ {n:"Augmented",y:"~2020–24",who:["Analysts + copilots"],t:"The sous-chef whispers. Tools suggest insights, flag anomalies and draft SQL. The human still drives every step.",pic:2},
+ {n:"Agentic",y:"2025–27",who:["Agents","Analysts as reviewers"],t:"The robot line. Agents plan an investigation, query governed data, check results and explain. Humans review, frame and decide. Gartner's 2026 framing: the end of human-first analytics.",pic:3},
+ {n:"Autonomous decisions",y:"~2030",who:["Decision systems","Humans set guardrails"],t:"The kitchen orders its own ingredients. Gartner expects analytics platforms to stop being insight tools and become systems that generate analysis and execute decisions end-to-end, inside rules people design.",pic:4}
+];
+const steps=$('#steps');
+steps.innerHTML=ERAS.map((e,i)=>`<button data-i="${i}" aria-pressed="${i===3}">${e.n}<small>${e.y}</small></button>`).join('');
+function eraPic(k){
+ const base=`<rect width="360" height="240" rx="16" fill="var(--bg)"/><rect x="0" y="180" width="360" height="60" fill="var(--steel)"/>`;
+ const P=[
+  `<rect x="110" y="40" width="140" height="130" rx="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/>${[0,1,2,3,4].map(i=>`<rect x="128" y="${62+i*20}" width="${100-i*12}" height="8" rx="4" fill="var(--steel)"/>`).join('')}<text x="180" y="58" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">MONTHLY REPORT</text>`,
+  `${[0,1,2].map(i=>`<rect x="${40+i*100}" y="120" width="80" height="60" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><ellipse cx="${80+i*100}" cy="120" rx="34" ry="10" fill="var(--butter)"/>`).join('')}<rect x="40" y="40" width="280" height="50" rx="8" fill="var(--ink)"/>${[0,1,2,3,4,5].map(i=>`<rect x="${60+i*42}" y="${80-i*6}" width="24" height="${8+i*6}" fill="var(--tomato)"/>`).join('')}`,
+  `${person(150,80,'var(--panel)',false)}<g transform="translate(230 70)"><circle r="26" fill="var(--butter)"/><text y="6" text-anchor="middle" font-size="22" font-weight="900" fill="#2a2416">AI</text></g><path d="M200 90 q14 -8 22 -14" stroke="var(--ink)" stroke-width="3" fill="none" stroke-dasharray="4 4"/>`,
+  `${arm(90,80,-16,'var(--steel)')}${arm(180,80,12,'var(--steel)')}${arm(270,80,-8,'var(--steel)')}${[0,1,2,3].map(i=>`<rect x="${40+i*76}" y="20" width="56" height="36" fill="var(--butter)"/>`).join('')}`,
+  `${arm(70,80,-16,'var(--steel)')}${arm(150,80,10,'var(--steel)')}<rect x="230" y="40" width="96" height="130" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><path d="M246 70 h64 M246 92 h64 M246 114 h40" stroke="var(--tomato)" stroke-width="6" stroke-linecap="round"/><text x="278" y="158" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">GUARDRAILS</text>`
+ ];
+ return base+P[k];
+}
+function setStep(i){
+ steps.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+ const e=ERAS[i];$('#eraPic').innerHTML=eraPic(e.pic);
+ $('#eraTxt').innerHTML=`<h3 style="font-size:28px">${e.n} <span style="color:var(--mute);font-weight:600;font-size:18px">${e.y}</span></h3><p>${e.t}</p><div class="who">${e.who.map(w=>`<span>${w}</span>`).join('')}</div>`;
+}
+steps.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setStep(+b.dataset.i);});
+setStep(3);
+
+/* ---------- RECIPE BOOK ---------- */
+const NO=[
+ {b:"A",n:"$1.24 billion",c:"SUM(orders.amount)",w:"Counted everything sold, including cancelled orders. That's GMV, not revenue."},
+ {b:"B",n:"$171 million",c:"SUM(fees.fee_amt)",w:"Closer: the fees the marketplace keeps. But refunds weren't removed."},
+ {b:"C",n:"$212 million",c:"SUM(txn_fact_v2_final.rev)",w:"An abandoned table from 2023 with a different fiscal calendar."}
+];
+const YES=[{b:"✓",n:"$158 million",c:"metric: net_revenue  (fees − refunds − chargebacks, fiscal Q3)",w:"All three robots now return the same number, with the definition finance signed off on.",g:1}];
+function ans(list){$('#answers').innerHTML=list.map(a=>`<div class="ans${a.g?' good':''}"><div class="bot">${a.b}</div><div><b class="num">${a.n}</b><code>${a.c}</code><p style="margin:6px 0 0;font-size:15px">${a.w}</p></div></div>`).join('');}
+$('#noBook').addEventListener('click',()=>{ans(NO);$('#noBook').setAttribute('aria-pressed','true');$('#withBook').setAttribute('aria-pressed','false');});
+$('#withBook').addEventListener('click',()=>{ans(YES);$('#withBook').setAttribute('aria-pressed','true');$('#noBook').setAttribute('aria-pressed','false');});
+ans(NO);
+
+/* ---------- JAGGED FRONTIER GAME ---------- */
+const TASKS=[
+ {t:"Write SQL for 'weekly active buyers' when the metric is already defined",a:"in",w:"Inside. Well-specified, with a definition to lean on: agents do this fast and well."},
+ {t:"Notice the sellers table double-counts merged accounts",a:"out",w:"Outside. That's tribal knowledge nobody wrote down. Agents won't know unless someone puts it in the context."},
+ {t:"Turn a 40-row results table into a clean chart and five bullet points",a:"in",w:"Inside. Formatting, plotting and summarising are squarely in reach."},
+ {t:"Decide whether a +0.3% lift is real when the test overlapped a holiday sale",a:"out",w:"Outside, mostly. AI can run the stats, but judging confounds and business risk still needs a human."},
+ {t:"Clean a messy CSV with mixed date formats and typos in country names",a:"in",w:"Inside. Classic data wrangling, now largely automated."},
+ {t:"Choose which single metric the leadership team should optimise next year",a:"out",w:"Outside. It's a values and strategy call, not a calculation."},
+ {t:"Draft a first-pass root-cause analysis for a drop in conversion",a:"in",w:"Inside for the draft: agents can slice by segment and propose causes. Verifying them is the human's job."},
+ {t:"Explain to a sceptical VP why the number contradicts her gut",a:"out",w:"Outside. Trust, politics and persuasion are human work."}
+];
+const game=$('#game');let got=0,done=0;
+game.innerHTML=TASKS.map((k,i)=>`<div class="task" data-i="${i}"><p>${k.t}</p><div class="row"><button class="btn" data-g="in">Inside the edge</button><button class="btn" data-g="out">Outside</button></div><div class="res"></div></div>`).join('');
+game.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;const card=b.closest('.task');if(card.classList.contains('done'))return;
+ const k=TASKS[+card.dataset.i],ok=b.dataset.g===k.a;
+ card.classList.add('done',ok?'right':'wrong');card.querySelector('.res').textContent=(ok?'Yes. ':'Not quite. ')+k.w;
+ b.setAttribute('aria-pressed','true');done++;if(ok)got++;
+ $('#score').textContent=`${got} of ${done} right`+(done===TASKS.length?(got>=6?' — you can see the edge. That is the job now.':' — the edge is hard to see. That is exactly the point.'):'');
+});
+
+/* ---------- RISK SORTER ---------- */
+const RISK=[
+ {t:"Recurring report production",w:"Scheduled decks, weekly numbers, formatting",r:90},
+ {t:"Ad-hoc 'pull me the data' queries",w:"Well-defined lookups against governed tables",r:85},
+ {t:"Data cleaning & wrangling",w:"Joins, dedupes, type fixes, reshaping",r:78},
+ {t:"Dashboard building",w:"Layouts, standard charts, filters",r:72},
+ {t:"First-draft root-cause analysis",w:"Slice-and-dice to find where a metric moved",r:60},
+ {t:"Forecasting with standard models",w:"Baselines and seasonal forecasts",r:55},
+ {t:"Experiment design & causal reads",w:"Power, guardrails, confounds, launch calls",r:30},
+ {t:"Defining metrics & semantic models",w:"Writing down what words mean, in code",r:22},
+ {t:"Evaluating AI analysis",w:"Golden sets, error audits, trust calls",r:18},
+ {t:"Framing problems with leaders",w:"Which question, which decision, which trade-off",r:12},
+ {t:"Owning a decision and its outcome",w:"Signing your name to 'we should do X'",r:6}
+];
+function col(r){return r>65?'var(--tomato)':r>40?'var(--butter)':'var(--ok)';}
+function renderRisk(desc){
+ const l=[...RISK].sort((a,b)=>desc?b.r-a.r:a.r-b.r);
+ $('#riskList').innerHTML=l.map(k=>`<div class="rrow"><div><strong>${k.t}</strong><small>${k.w}</small></div><div class="meterbar"><i style="width:${k.r}%;background:${col(k.r)}"></i></div><em>${k.r>65?'High':k.r>40?'Medium':'Low'}</em></div>`).join('');
+ $('#sortHi').setAttribute('aria-pressed',desc);$('#sortLo').setAttribute('aria-pressed',!desc);
+}
+$('#sortHi').addEventListener('click',()=>renderRisk(true));$('#sortLo').addEventListener('click',()=>renderRisk(false));
+renderRisk(true);
+
+/* ---------- JOB CARDS ---------- */
+function hat(c){return `<svg class="hat" viewBox="0 0 54 54" aria-hidden="true"><rect width="54" height="54" rx="14" fill="${c}"/><path d="M15 30 q-8 -14 6 -16 q6 -10 12 0 q14 2 6 16 z" fill="#fff"/><rect x="15" y="30" width="24" height="8" rx="2" fill="#fff"/></svg>`;}
+const JOBS=[
+ {n:"Decision scientist",c:"var(--tomato)",d:"Turns questions into decisions with experiments and causal methods; the robots run the queries.",tu:"Reviews 3 agent-drafted test reads, kills one for a holiday confound, presents a launch call.",f:"Product analysts, experimentation folks"},
+ {n:"Semantic / context engineer",c:"var(--ink)",d:"Writes the recipe book: metric definitions, business rules and documentation that agents read.",tu:"Adds 'net_revenue' to the semantic layer, writes tests, fixes a join the agent kept getting wrong.",f:"Analytics engineers, BI developers"},
+ {n:"Analytics agent supervisor",c:"#5b6b70",d:"Owns quality of the AI analyst: golden question sets, evals, failure audits, guardrails.",tu:"Weekly eval run drops from 94% to 88%. Traces it to a renamed column upstream.",f:"Senior analysts, QA-minded data people"},
+ {n:"Insight product manager",c:"#b8860b",d:"Treats analytics as a product: who asks what, which answers ship automatically, which need a human.",tu:"Decides which 20 questions the agent may answer for sellers without review.",f:"Analytics managers, PMs with data depth"},
+ {n:"Domain translator",c:"var(--ok)",d:"The person who knows payments or pricing so well they spot nonsense instantly, and tell executives what it means.",tu:"Flags that the agent's 'churn' includes paused sellers. Rewrites the exec summary.",f:"Analysts embedded in one business area"},
+ {n:"Data quality & trust lead",c:"#7a4fbf",d:"Guards the pantry: lineage, freshness, contracts, so agents don't build strategy on stale data.",tu:"Pipeline broke at 3am; agents auto-paused, she approves the backfill.",f:"Data engineers, governance roles"}
+];
+$('#jobCards').innerHTML=JOBS.map(j=>`<div class="job">${hat(j.c)}<h3>${j.n}</h3><p style="margin:0;font-size:16px">${j.d}</p><div class="tue">A Tuesday: ${j.tu}</div><div class="from">Grows from: ${j.f}</div></div>`).join('');
+
+/* ---------- QUIZ ---------- */
+const QZ=[
+ "I write most of my SQL by hand, from scratch",
+ "I spend more time making reports than discussing what they mean",
+ "I use an AI assistant for analysis at least daily",
+ "I've caught an AI making a wrong join or wrong metric",
+ "I've designed or analysed an A/B test this quarter",
+ "I've written down a metric definition that others now use",
+ "A leader changed a decision because of my work recently",
+ "I know my business domain better than most people in the room"
+];
+const W=[-1,-1,1,1,1,1,1,1];
+$('#quiz').innerHTML=QZ.map((t,i)=>`<label><input type="checkbox" data-i="${i}"> ${t}</label>`).join('');
+const V=[
+ {n:"Line cook",t:"Your day is mostly cooking tickets by hand, the exact work the robots take first. Start by handing routine queries to AI and spending the saved hours on one experiment or one metric definition."},
+ {n:"Sous-chef",t:"You use the robots and you check their work. Next step: own a piece of the recipe book, or a decision, end to end."},
+ {n:"Chef",t:"You frame, verify and steer decisions. Keep deepening domain and causal skills, and teach juniors to taste."},
+ {n:"Head chef",t:"You design how the whole kitchen works, humans and robots. Your risk is drifting from the stove: stay hands-on enough to smell a bad plate."}
+];
+function score(){
+ let s=0;document.querySelectorAll('#quiz input').forEach(c=>{if(c.checked)s+=W[+c.dataset.i];});
+ const v=s<=0?V[0]:s<=2?V[1]:s<=4?V[2]:V[3];$('#vName').textContent=v.n;$('#vTxt').textContent=v.t;
+}
+$('#quiz').addEventListener('change',score);score();
+
+/* ---------- HORIZONS ---------- */
+const HZ=[
+ {t:"2031: the robot line is standard kitchen equipment",c:70,ct:"Fairly confident",fog:.15,items:[
+  ["Most routine reporting, querying and dashboard drafting is done by AI agents.","likely","Today's agents already do much of this; the trend lines and Gartner's 2027–2030 forecasts point the same way."],
+  ["Every serious data team runs a semantic/context layer and weekly evals on its AI analyst.","likely","Vendors are converging on it now because agents fail without it."],
+  ["Analyst teams are smaller at the junior end, with more reviewers, decision scientists and context engineers.","likely","Continues today's hiring pattern: fewer juniors, demand pooled at 4–12 years' experience."],
+  ["Business users ask most questions directly; analysts handle the hard, high-stakes ones.","likely","Gartner already sees most self-service users turning to general LLMs for ad-hoc analysis."],
+  ["Exact job titles and which vendors win.","guess","Titles churn fast; 'context engineer' barely existed two years ago."]
+ ]},
+ {t:"2036: analytics becomes decision infrastructure",c:40,ct:"Low-medium",fog:.45,items:[
+  ["Many operational decisions (pricing tweaks, budget shifts, promo targeting) are made by agents inside human-set guardrails.","likely","Matches Gartner's 'autonomous decision systems by 2030' view, with a few years of adoption lag."],
+  ["The core human job is designing decisions: objectives, constraints, risk limits, audits.","likely","Where judgement, accountability and trade-offs live, humans stay longest."],
+  ["Causal reasoning and experimentation largely run by AI, with humans approving the big calls.","guess","Depends on whether AI improves at judging confounds and business context, which it is weak at today."],
+  ["'Analyst' may be a skill every manager has, more than a separate job.","guess","Like 'typist' became a skill everyone has. Plausible, not proven."],
+  ["Regulation on automated decisions shapes how far this goes.","guess","Liability rules for AI decisions are still being written."]
+ ]},
+ {t:"2046: the fog is thick",c:15,ct:"Very low",fog:.8,items:[
+  ["If AI judgement keeps improving, most analysis and many strategic recommendations could be machine-generated.","guess","Extrapolating capability trends 20 years out has a poor track record in both directions."],
+  ["Humans would still set goals, carry accountability and decide what the organisation values.","likely","Even aggressive forecasts keep humans as owners of purpose and responsibility."],
+  ["Full automation of the analyst occupation.","guess","AI researchers' own median put full automation of all occupations at 50% only by 2116, with huge disagreement."],
+  ["What stays valuable in almost every scenario: domain depth, problem framing, judgement, trust with people.","likely","These hold up whether AI progress is fast, slow or stalls."]
+ ]}
+];
+const LAB={known:["c-known","Known"],likely:["c-likely","Likely"],guess:["c-guess","Unknowable"]};
+function fogPic(f){
+ let g=`<rect width="400" height="300" fill="#24292c"/><rect x="0" y="220" width="400" height="80" fill="#8d979b"/><rect x="0" y="220" width="400" height="8" fill="#b7c0c3"/>`;
+ g+=arm(90,128,-16,'#d5dadb')+arm(180,128,12,'#d5dadb')+person(300,124,'#ff6b4f',true);
+ for(let i=0;i<7;i++)g+=`<ellipse cx="${30+i*60}" cy="${80+(i%3)*60}" rx="${110}" ry="${50}" fill="#eceae4" opacity="${(f*.55).toFixed(2)}"/>`;
+ g+=`<rect width="400" height="300" fill="#eceae4" opacity="${(f*.35).toFixed(2)}"/>`;
+ return g;
+}
+function setHz(i){
+ const h=HZ[i];document.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h==i));
+ $('#hzTitle').textContent=h.t;$('#confFill').style.width=h.c+'%';$('#confTxt').textContent=h.ct;
+ $('#fogPic').innerHTML=fogPic(h.fog);
+ $('#hzList').innerHTML=h.items.map(([a,k,w])=>`<div class="hzItem"><b>${a}</b> <span class="conf ${LAB[k][0]}">${LAB[k][1]}</span><p>${w}</p></div>`).join('');
+}
+document.querySelectorAll('[data-h]').forEach(b=>b.addEventListener('click',()=>setHz(+b.dataset.h)));
+setHz(0);
+
+/* ---------- CSS vars inside SVG attributes ---------- */
+function fixVars(root){root.querySelectorAll('[fill^="var("],[stroke^="var("]').forEach(el=>{['fill','stroke'].forEach(a=>{const v=el.getAttribute(a);if(v&&v.startsWith('var('))el.style[a]=v;});});}
+new MutationObserver(()=>fixVars(document)).observe(document.body,{childList:true,subtree:true});
+fixVars(document);
+
+/* ---------- FINAL CHEF ---------- */
+$('#chef').innerHTML=`<rect x="0" y="160" width="360" height="60" fill="#8d979b"/><rect x="0" y="160" width="360" height="8" fill="#b7c0c3"/>${arm(60,68,-14,'#d5dadb')}${arm(140,68,12,'#d5dadb')}${person(260,64,'#ff6b4f',true)}<ellipse cx="200" cy="158" rx="34" ry="7" fill="#eceae4"/><circle cx="200" cy="150" r="10" fill="#e6b93c"/><rect x="214" y="118" width="40" height="5" rx="2" fill="#eceae4" transform="rotate(-20 214 118)"/>`;
+}
+</script>
+<div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
+</body>
+</html>
