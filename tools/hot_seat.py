@@ -245,6 +245,9 @@ def page(qs):
                        for q in qs], ensure_ascii=False).replace("</", "<\\/")
     chips = "".join(f'<button class="chip" data-theme="{k}" aria-pressed="false">{v[1]} {e(v[0])}</button>' for k, v in THEMES.items())
     pct = round(100 * n_ans / len(qs))
+    left = len(qs) - n_ans
+    status_line = (f"<b>All {len(qs)}</b> takes in. Every seat is hot. Disagree with one? Good, that's the point."
+                   if not left else f"<b>{n_ans}</b> of {len(qs)} takes in · {left} seats still empty")
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -263,7 +266,7 @@ def page(qs):
 <h1>The Hot <em>Seat</em> <span class="flame" aria-hidden="true">🔥</span></h1>
 <p class="lede">Big, arguable questions about who wins, who loses and who we become as AI gets good. No hedging allowed: every take makes a call.</p>
 <ol class="rules"><li><b>1</b>Pick a card</li><li><b>2</b>Make your call first</li><li><b>3</b>Flip it and argue back</li></ol>
-<div class="meter"><div class="track" aria-hidden="true"><div class="fill" style="width:{pct}%"></div></div><span><b>{n_ans}</b> of {len(qs)} takes in · {len(qs) - n_ans} seats still empty</span></div>
+<div class="meter"><div class="track" aria-hidden="true"><div class="fill" style="width:{pct}%"></div></div><span>{status_line}</span></div>
 </header>
 <nav class="bar" aria-label="Filter questions">
 <button class="chip" data-theme="all" aria-pressed="true">All</button>{chips}
