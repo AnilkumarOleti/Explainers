@@ -222,6 +222,13 @@
           "artifact": "75355f17-92b8-426f-887e-dd11e5a1a77a",
           "ask": "What would quantum computing actually change for someone who works with data?",
           "note": "As of November 2026"
+        },
+        {
+          "slug": "the-hot-seat",
+          "title": "The Hot Seat",
+          "blurb": "Who wins as AI gets good, and does asking it make you sharper or duller? Make your call, then flip the card.",
+          "ask": "Who wins, and who quietly loses, as AI gets good?",
+          "starter": "Pick a question about the AI age, write your own call first, then flip the card for a take that doesn't hedge."
         }
       ]
     },
