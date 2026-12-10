@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Everyone at Once | Explainers</title>
+<meta name="description" content="Why the Transformer changed AI: old models read one word at a time and forgot; it lets every word look at every word at once. What was missing, why it took until 2017, and the whole machine, hands on.">
+<link rel="canonical" href="https://anilkumaroleti.github.io/Explainers/everyone-at-once/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Explainers">
+<meta property="og:title" content="Everyone at Once">
+<meta property="og:description" content="Why the Transformer changed AI: old models read one word at a time and forgot; it lets every word look at every word at once. What was missing, why it took until 2017, and the whole machine, hands on.">
+<meta property="og:url" content="https://anilkumaroleti.github.io/Explainers/everyone-at-once/">
+<meta property="og:image" content="https://anilkumaroleti.github.io/Explainers/everyone-at-once/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="claude:search" content="An interactive explainer on why the Transformer changed AI and made large language models possible. It races an old recurrent network against a Transformer, shows the three limits of pre-2017 language models, explains why the idea took until 2017, then goes deep into positions, attention, heads, residuals, parameter counts, training and induction heads. Coloured like the boxes in the 2017 paper's architecture figure, with sliders, draggable vectors and step-through demos. Also: Attention Is All You Need explained, RNN vs transformer, transformer architecture tutorial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning with an expert underneath: curious, exact, a little playful
+   IDEA the 2017 paper's Figure 1, unfolded: each band takes the colour of the box it explains
+   PICTURE a live race: a whisper passed down a line of words against a table where every word reaches every word in one step
+   COLOUR white ground; the paper's box colours: attention orange, feed-forward blue, add-and-norm yellow, embedding pink, softmax green; stone grey for the old recurrent world
+   TYPE STIX Two Text for titles and numbers (the paper's Times voice), Inter for reading, JetBrains Mono for tokens
+   LAYOUT laptop: title and deck across the top, the race full width beneath; phone: title, race with rotated word labels, controls */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111215);--ink:light-dark(#16171b,#ecebe8);--mute:light-dark(#575b65,#a6a9b0);--line:light-dark(#e2e0da,#2d2f35);--card:light-dark(#ffffff,#191a1e);
+--att:light-dark(#e8730c,#ff9a3f);--attF:light-dark(#fde7d1,#31231a);--ffn:light-dark(#1f78c1,#5eaef0);--ffnF:light-dark(#dcecfa,#15253a);
+--nrm:light-dark(#b39200,#f0d24a);--nrmF:light-dark(#fbf4c6,#2a2713);--emb:light-dark(#cf4469,#f2809b);--embF:light-dark(#fbe0e7,#331b24);
+--sft:light-dark(#2d8a4b,#62c584);--sftF:light-dark(#ddf1e2,#15291c);--lin:light-dark(#6f5cc9,#a596f2);--linF:light-dark(#e9e4fa,#221e38);
+--old:light-dark(#77736b,#9d9990);--oldF:light-dark(#efede8,#1c1c1e);--halo:var(--bg);--acc:var(--att)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"STIX Two Text",Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.015em;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,7.4vw,80px)}h2{font-size:clamp(30px,3.9vw,46px);max-width:24ch}h3{font-size:22px;line-height:1.2}
+p{margin:0 0 14px;max-width:70ch}.lead{font-size:19px;margin-top:16px;max-width:64ch}.small{font-size:14px;color:var(--mute)}
+b,strong{font-weight:650}a{color:inherit;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px}
+.tok,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.band{padding:clamp(44px,5.6vw,88px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.b-old{background:var(--oldF);--halo:var(--oldF)}.b-att{background:var(--attF);--halo:var(--attF)}.b-ffn{background:var(--ffnF);--halo:var(--ffnF);--acc:var(--ffn)}.b-nrm{background:var(--nrmF);--halo:var(--nrmF);--acc:var(--nrm)}.b-emb{background:var(--embF);--halo:var(--embF);--acc:var(--emb)}.b-sft{background:var(--sftF);--halo:var(--sftF);--acc:var(--sft)}.b-lin{background:var(--linF);--halo:var(--linF);--acc:var(--lin)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.2vw,28px);--halo:var(--card)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,26px)}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,26px)}
+.fig{position:relative;min-height:120px}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}pre{overflow-x:auto}code{overflow-wrap:anywhere}
+.btn{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}.btn.primary{background:var(--ink);color:var(--bg)}.btn.primary:hover{background:color-mix(in srgb,var(--ink) 85%,var(--bg))}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:24px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.seg button{font:500 14px/1.25 Inter,sans-serif;min-height:44px;padding:6px 14px;border:0;border-radius:20px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgb(0 0 0/.18);font-weight:650}
+.btn:focus-visible,.seg button:focus-visible,input:focus-visible,a:focus-visible,.chip:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px}
+.rng{display:block;font-size:14px;margin-top:8px;color:var(--mute)}.rng>span{display:flex;justify-content:space-between;gap:10px}.rng b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--acc);border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--acc);margin-top:-9px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--acc);border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--acc)}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font:500 14px/1.2 Inter,sans-serif;cursor:pointer;user-select:none}
+.chip input{width:18px;height:18px;margin:0;accent-color:var(--acc)}
+.readout{font-size:16px;margin:12px 0 0;min-height:3.2em}.big{font:700 clamp(30px,3.9vw,46px)/1.05 "STIX Two Text",Georgia,serif;letter-spacing:-.01em;font-variant-numeric:lining-nums}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+svg text{paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:round}
+.t-tok{font:500 13.5px "JetBrains Mono",ui-monospace,monospace;fill:var(--ink)}.t-h{font:600 15px Inter,sans-serif;fill:var(--ink)}.t-s{font:500 13px Inter,sans-serif;fill:var(--mute)}.t-b{font-weight:700;fill:var(--ink)}.t-dim{opacity:.45}
+.f-att{fill:var(--att)}.f-ffn{fill:var(--ffn)}.f-emb{fill:var(--emb)}.f-nrm{fill:var(--nrm)}.f-sft{fill:var(--sft)}.f-lin{fill:var(--lin)}.f-old{fill:var(--old)}.f-card{fill:var(--card)}.f-ink{fill:var(--ink)}
+.s-ink{stroke:var(--ink)}.s-line{stroke:var(--line)}.s-att{stroke:var(--att)}.s-ffn{stroke:var(--ffn)}.s-old{stroke:var(--old)}.s-emb{stroke:var(--emb)}.s-sft{stroke:var(--sft)}.s-nrm{stroke:var(--nrm)}.s-lin{stroke:var(--lin)}
+.bx-emb{fill:var(--embF);stroke:var(--emb)}.bx-att{fill:var(--attF);stroke:var(--att)}.bx-nrm{fill:var(--nrmF);stroke:var(--nrm)}.bx-ffn{fill:var(--ffnF);stroke:var(--ffn)}.bx-lin{fill:var(--linF);stroke:var(--lin)}.bx-sft{fill:var(--sftF);stroke:var(--sft)}
+.f-cell{fill:color-mix(in srgb,var(--ink) 8%,var(--card))}.nohalo{stroke:none!important}
+@media(max-width:980px){.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px);position:relative;z-index:30}
+@media(min-width:900px){.top{position:sticky;top:0}}
+.navrow{display:flex;align-items:center;gap:18px;min-height:54px}
+.brand{font:700 19px "STIX Two Text",Georgia,serif;text-decoration:none;white-space:nowrap;flex:none}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}.links::-webkit-scrollbar{display:none}
+.links a{flex:none;font:500 14px Inter,sans-serif;text-decoration:none;padding:15px 10px;color:var(--mute)}.links a:hover{color:var(--ink)}
+.hero{padding-top:clamp(28px,4vw,56px)}
+.hero-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end;margin-bottom:26px}
+.hero h1{white-space:nowrap;font-size:clamp(44px,6.2vw,78px)}
+.deck{font-size:clamp(18px,1.6vw,20px);max-width:58ch;margin:0}
+@media(max-width:900px){.hero-top{grid-template-columns:minmax(0,1fr);gap:16px}.hero h1{white-space:normal}}
+.race{padding:clamp(12px,1.8vw,22px)}
+#raceFig{height:410px}
+@media(max-width:700px){#raceFig{height:520px}.navrow{gap:10px}.brand{font-size:17px}}
+.arc-faint{fill:none;stroke:var(--ink);stroke-width:1;opacity:.1}
+.arc-att{fill:none;stroke:var(--att);stroke-linecap:round}
+.chip-on{fill:var(--card);stroke:var(--ink);stroke-width:1.2}.chip-off{fill:var(--card);stroke:var(--line);stroke-width:1}.chip-key{stroke:var(--att);stroke-width:2.4}
+.ghost{fill:none;stroke:var(--old);stroke-width:1.2;stroke-dasharray:3 3;opacity:.7}.arrow{stroke:var(--old);stroke-width:1.6;fill:none}
+.cap{fill:var(--card)}.cap-edge{fill:none;stroke:var(--ink);stroke-width:1.6}.f-oldA{fill:color-mix(in srgb,var(--old) 62%,var(--card))}.f-oldB{fill:color-mix(in srgb,var(--old) 32%,var(--card))}
+</style>
+<nav class="top" aria-label="Sections">
+ <div class="navrow wrap">
+  <a class="brand" href="#top">Everyone at Once</a>
+  <div class="links">
+   <a href="#walls">What was missing</a><a href="#idea">The idea</a><a href="#unlocked">What it unlocked</a><a href="#why">Why 2017</a><a href="#weeds">Into the weeds</a>
+  </div>
+ </div>
+</nav>
+
+<header class="band hero" id="top">
+ <div class="wrap">
+  <div class="hero-top">
+   <h1>Everyone at once</h1>
+   <p class="deck">Before 2017, the best language AI read the way a whisper travels down a line: one word at a time, through one small memory. The Transformer let every word look at every other word in the same instant. That one change is the root of every LLM you use today.</p>
+  </div>
+  <div class="card race">
+   <div class="fig" id="raceFig" role="img" aria-label="Race between two machines reading the same sentence. The recurrent network passes one memory from word to word over eleven steps, and the early word animal fades from it. The Transformer links every word to every other word in a single step."><svg id="raceSvg"></svg></div>
+   <div class="ctrl">
+    <button class="btn primary" id="raceGo" type="button"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Run the race</button>
+    <div class="seg" id="raceEnd" role="group" aria-label="How the sentence ends">
+     <button type="button" data-end="tired" aria-pressed="true">…because it was too tired</button>
+     <button type="button" data-end="wide" aria-pressed="false">…because it was too wide</button>
+    </div>
+   </div>
+   <p class="readout" id="raceOut" aria-live="polite">The recurrent network needed 11 steps in a row. When it reached “it”, “animal” was down to 5% of its memory. The Transformer took one step, and “it” puts 62% of its attention straight on “animal”.</p>
+   <p class="note">Illustrative: the memory keeps 75% of what it held at each step, and the attention weights are hand-set to show the idea.</p>
+  </div>
+ </div>
+</header>
+
+<section class="band b-old" id="walls">
+ <style>
+ .walls{margin-top:30px}.wall h3{margin-bottom:8px}
+ #suitFig{height:280px}#whFig{height:150px}#gpuFig{height:250px}
+ .wall .big{margin:6px 0 2px}
+ </style>
+ <div class="wrap">
+  <h2>Before 2017, three walls boxed language AI in</h2>
+  <p class="lead">In 2016 Google Translate switched to a neural network built from 8 stacked LSTM layers on each side. It read text the way the top lane of the race does, and it ran into the same three walls as every recurrent model.</p>
+  <div class="grid3 walls">
+   <article class="card wall">
+    <h3>One suitcase for every sentence</h3>
+    <div class="fig" id="suitFig" role="img" aria-label="A fixed-size suitcase packed with one square per word, above a chart of translation quality falling for long sentences without attention."><svg id="suitSvg"></svg></div>
+    <label class="rng"><span>Sentence length <b id="suitNv">20 words</b></span><input type="range" id="suitN" min="4" max="60" value="20"></label>
+    <p>The encoder had to squeeze the whole sentence into one fixed list of numbers before the decoder wrote a single word. Short sentences fit. Long ones got crushed: quality fell fast once sentences passed about 30 words.</p>
+    <p class="note">Schematic, after the shape in Bahdanau, Cho and Bengio (2014), fig. 2.</p>
+   </article>
+   <article class="card wall">
+    <h3>A whisper that fades</h3>
+    <div class="fig" id="whFig" role="img" aria-label="A chain of circles from the first word to a later word; each circle is fainter, showing the learning signal shrinking at every step."><svg id="whSvg"></svg></div>
+    <div class="big" id="whBig">0.5%</div>
+    <p class="small" id="whTxt" style="margin-top:0">of the learning signal survives the trip</p>
+    <label class="rng"><span>Words apart <b id="whDv">50</b></span><input type="range" id="whD" min="1" max="100" value="50"></label>
+    <label class="rng"><span>Kept at each step <b id="whKv">0.90</b></span><input type="range" id="whK" min="0.8" max="1.1" step="0.01" value="0.9"></label>
+    <p>To learn that a late word depends on an early one, the training signal travels back through every step between them and gets multiplied at each. Below 1 it fades to nothing; above 1 it explodes. LSTMs (1997) added a protected lane that helped, yet an LSTM language model still used only about 200 tokens of context, and ignored word order beyond about 50.</p>
+    <p class="note">Context figures: Khandelwal et al. (2018).</p>
+   </article>
+   <article class="card wall">
+    <h3>A queue on a machine built for crowds</h3>
+    <div class="fig" id="gpuFig" role="img" aria-label="Two grids of 256 processor cores. The recurrent network lights four cores at a time, one word after another; the Transformer lights all of them at once."><svg id="gpuSvg"></svg></div>
+    <label class="rng"><span>Words in the sentence <b id="gpuNv">32</b></span><input type="range" id="gpuN" min="4" max="64" step="4" value="32"></label>
+    <div class="ctrl" style="margin-top:4px"><button class="btn" id="gpuGo" type="button"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Run both</button></div>
+    <p style="margin-top:12px">A recurrent network can't start word 10 until word 9 is done. A GPU has thousands of small cores that want to work at the same time, so most of them sat idle. Slow training capped how much text a model could ever see.</p>
+    <p class="note">Illustrative: each word's work fills 4 of 256 cores.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band b-att" id="idea">
+ <style>
+ #tblFig{height:430px}#mapFig{height:430px}
+ .idea2{margin-top:30px;align-items:start}
+ .qkv3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+ .qkv3 div{background:var(--card);border-radius:14px;padding:14px 16px;border:1px solid var(--line);font-size:15.5px}
+ .qkv3 b{display:block;font:700 20px "STIX Two Text",Georgia,serif;margin-bottom:2px}
+ #mapBank{transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+ #tblSvg g[data-i]{cursor:pointer;outline:none}#tblSvg g[data-i]:focus-visible circle:nth-child(2){stroke:var(--att);stroke-width:3}
+ @media(max-width:700px){#tblFig,#mapFig{height:360px}.qkv3{grid-template-columns:minmax(0,1fr)}}
+ </style>
+ <div class="wrap">
+  <h2>The fix: seat every word at one table</h2>
+  <p class="lead">Drop the line of whispers. Let each word ask the whole sentence at once: which of you helps me make sense of myself? It weighs every word, takes most from the best matches, and nothing is ever more than one step away.</p>
+  <div class="grid2 idea2">
+   <div class="card">
+    <h3>Who does “it” mean?</h3>
+    <div class="fig" id="tblFig" role="img" aria-label="The sentence's words arranged around a circle. Lines from the selected word to every other word are thicker where it pays more attention."><svg id="tblSvg"></svg></div>
+    <div class="ctrl"><div class="seg" id="tblEnd" role="group" aria-label="How the sentence ends"><button type="button" data-end="tired" aria-pressed="true">…too tired</button><button type="button" data-end="wide" aria-pressed="false">…too wide</button></div></div>
+    <p class="readout" id="tblOut" aria-live="polite"></p>
+    <p class="note">Tap any word to see where it looks. Weights are illustrative, of the kind researchers find in real models.</p>
+   </div>
+   <div class="card">
+    <h3>Meaning moves with context</h3>
+    <div class="fig" id="mapFig" role="img" aria-label="A map of meaning with a river group and a money group. The word bank starts in between and slides toward the group its sentence supports."><svg id="mapSvg"></svg></div>
+    <div class="ctrl"><div class="seg" id="mapSeg" role="group" aria-label="Sentence"><button type="button" data-k="0" aria-pressed="true">…bank of the river</button><button type="button" data-k="1" aria-pressed="false">…bank for a loan</button><button type="button" data-k="2" aria-pressed="false">…walked to the bank</button></div></div>
+    <p class="readout" id="mapOut" aria-live="polite"></p>
+    <p class="note">Illustrative two-dimensional map. Real models use thousands of dimensions, but the move is the same. Word vectors from 2013 (word2vec) gave “bank” one fixed point.</p>
+   </div>
+  </div>
+  <div class="qkv3">
+   <div><b>Query</b>What each word is looking for. “it” asks: which earlier noun could I be?</div>
+   <div><b>Key</b>What each word offers, so it can be found. “animal” answers: a living thing, a noun.</div>
+   <div><b>Value</b>What each word hands over once it's picked. “animal” passes along its meaning.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="unlocked">
+ <style>
+ .doors{margin-top:30px}.door h3{margin-bottom:10px}
+ #d1Fig{height:220px}#ctxFig{height:220px}
+ .bars{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:8px 12px;align-items:center;font-size:14.5px;margin:8px 0 6px}
+ .bars .lab{white-space:nowrap}.bars .lab span{color:var(--mute)}
+ .bars i{display:block;height:18px;border-radius:4px;background:var(--att)}.bars i.t17{background:var(--old)}
+ .bars .val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:650}
+ .anyin{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 14px;align-items:center;margin:6px 0 10px}
+ .anyin .lab{font-size:14px;font-weight:650}
+ .toks{display:flex;gap:4px;flex-wrap:wrap}.toks i{font-style:normal;display:inline-block;min-width:24px;height:26px;border-radius:5px;background:var(--attF);border:1px solid color-mix(in srgb,var(--att) 45%,transparent);font:13px/24px "JetBrains Mono",monospace;text-align:center;padding:0 5px;color:var(--ink)}
+ .same{margin-top:8px;padding:11px 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:650;font-size:15px;text-align:center}
+ @media(max-width:420px){.bars{font-size:13.5px;gap:8px}}
+ </style>
+ <div class="wrap">
+  <h2>Why that one change made LLMs possible</h2>
+  <p class="lead">Reading in parallel and linking words directly sound like engineering details. They opened four doors, and LLMs walked through all of them.</p>
+  <div class="grid2 doors">
+   <article class="card door">
+    <h3>Train on a slice of the whole internet</h3>
+    <div class="fig" id="d1Fig" role="img" aria-label="A triangle of cells: each row is one position in the text predicting the next word, and every row is graded in the same pass."><svg id="d1Svg"></svg></div>
+    <p>Every position is computed at once, so a page of 1,000 tokens becomes 1,000 next-word quizzes graded in one pass, and the work splits cleanly across thousands of chips. That is how GPT-3 could train on 300 billion tokens.</p>
+   </article>
+   <article class="card door">
+    <h3>Bigger kept getting better</h3>
+    <div class="bars" id="sizeBars"></div>
+    <p class="note" style="margin-top:0">Parameters on a log scale: every quarter of the track is 10× more.</p>
+    <p>Error fell along a smooth power law as models, data and compute grew, over many orders of magnitude (Kaplan et al., 2020). Gains you can forecast make a bigger training run a safer bet, so labs kept scaling: about 800× in three years.</p>
+   </article>
+   <article class="card door">
+    <h3>Long context that keeps paying</h3>
+    <div class="fig" id="ctxFig" role="img" aria-label="Schematic chart: prediction error by position in a passage. The LSTM line flattens after about a hundred words; the Transformer line keeps falling."><svg id="ctxSvg"></svg></div>
+    <p>LSTMs matched Transformers on the first words of a passage but couldn't keep up on later ones (Kaplan et al., 2020). Direct links let a model use everything in a long prompt, including examples of a task it was never trained on.</p>
+    <p class="note">Schematic, after Kaplan et al. (2020), fig. 7.</p>
+   </article>
+   <article class="card door">
+    <h3>One engine for every kind of data</h3>
+    <div class="anyin">
+     <span class="lab">Text</span><span class="toks"><i>The</i><i>cat</i><i>sat</i><i>on</i><i>the</i><i>mat</i></span>
+     <span class="lab">Image</span><span class="toks"><i style="background:#c9a77d"></i><i style="background:#8fb3d9"></i><i style="background:#8fb3d9"></i><i style="background:#6d8f4e"></i><i style="background:#c9a77d"></i><i style="background:#6d8f4e"></i><i style="background:#8fb3d9"></i><i style="background:#c9a77d"></i></span>
+     <span class="lab">Speech</span><span class="toks"><i>▁▃</i><i>▅▇</i><i>▆▃</i><i>▂▁</i><i>▃▆</i><i>▇▅</i></span>
+     <span class="lab">Protein</span><span class="toks"><i>M</i><i>K</i><i>T</i><i>A</i><i>Y</i><i>I</i><i>A</i><i>K</i></span>
+    </div>
+    <div class="same">all become tokens → the same Transformer block</div>
+    <p style="margin-top:14px">Cut anything into tokens and the same block works: images as 16×16-pixel patches (ViT, 2020), speech (Whisper, 2022), protein structure (AlphaFold 2, 2021, built around attention).</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band b-nrm" id="why">
+ <style>
+ #tlFig{height:140px;margin-top:26px}
+ .tl2{margin-top:18px;align-items:start}.tl2 h3{font-size:20px;margin-bottom:10px}
+ .evs{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+ .evs li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;font-size:15px;line-height:1.45}
+ .evs li b{font:700 17px "STIX Two Text",Georgia,serif;font-variant-numeric:lining-nums}
+ .reasons{margin-top:34px;display:grid;gap:clamp(16px,2vw,26px)}
+ .rs h3{margin-bottom:8px}.rs .num{font:650 14px Inter,sans-serif;color:var(--mute);display:block;margin-bottom:4px}
+ #recFig{height:280px}#hwFig{height:250px}#dataFig{height:250px}
+ .recipe{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+ .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+ .recnotes{margin:0;padding-left:18px;font-size:15px}.recnotes li{margin-bottom:6px}
+ .ordrow{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:10px 14px;align-items:center;margin:8px 0}
+ .sent{display:flex;gap:5px;flex-wrap:wrap}.sent span{font:13.5px/1 "JetBrains Mono",monospace;padding:7px 8px;border-radius:7px;border:1px solid var(--line);background:var(--card)}
+ .sent sub{font-size:11px;color:var(--mute);margin-left:2px;font-family:Inter,sans-serif}
+ .strip{display:flex;gap:2px}.strip i{width:22px;height:28px;border-radius:3px;display:block}
+ .verdict{font:700 19px/1.3 "STIX Two Text",Georgia,serif;margin-top:8px}
+ .chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+ .chain div{border-radius:12px;padding:12px;background:var(--nrmF);border:1px solid color-mix(in srgb,var(--nrm) 45%,transparent);font-size:14px;line-height:1.4}
+ .chain b{display:block;font:700 20px "STIX Two Text",Georgia,serif}
+ .who{columns:2 260px;column-gap:26px;font-size:15px}.who p{break-inside:avoid;margin-bottom:10px}
+ details summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:32px}
+ @media(max-width:860px){.recipe{grid-template-columns:minmax(0,1fr)}.chain{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ </style>
+ <div class="wrap">
+  <h2>If it's so simple, why did it take until 2017?</h2>
+  <p class="lead">It is simple in hindsight. In 2014 it was five problems away. Almost every ingredient arrived in the four years before the paper, and it took five more years for anyone to point it at a chatbot.</p>
+  <div class="fig" id="tlFig" role="img" aria-label="Timeline band from 1986 to 2023. It is thin for decades, swells after 2012 as ingredients arrive, and turns orange after the Transformer in June 2017."><svg id="tlSvg"></svg></div>
+  <div class="grid2 tl2">
+   <div><h3>The ingredients</h3><ul class="evs" id="evBefore"></ul></div>
+   <div><h3>What followed</h3><ul class="evs" id="evAfter"></ul></div>
+  </div>
+
+  <div class="reasons">
+   <article class="card rs">
+    <span class="num">Reason 1</span>
+    <h3>The parts arrived one by one</h3>
+    <div class="recipe">
+     <div>
+      <div class="fig" id="recFig" role="img" aria-label="Schematic training curves. Removing an ingredient changes the curve: it stalls, levels off higher, blows up or overfits."><svg id="recSvg"></svg></div>
+      <p class="note">Schematic: what typically goes wrong, not measured runs. Solid orange is training loss; dashed blue is loss on text held out from training.</p>
+     </div>
+     <div>
+      <p>A Transformer is a recipe, and it needed every ingredient. Take one out and watch the training run.</p>
+      <div class="chips" id="recChips"></div>
+      <ul class="recnotes" id="recNotes" aria-live="polite"></ul>
+     </div>
+    </div>
+   </article>
+
+   <div class="grid2" style="align-items:start">
+    <article class="card rs">
+     <span class="num">Reason 2</span>
+     <h3>Everyone “knew” text must be read in order</h3>
+     <p>From 2014 to 2017, attention was a helper bolted onto a recurrent network, never the engine. Remove the recurrence and the model loses word order entirely. The fix that made it safe: stamp each word with its position.</p>
+     <div class="ordrow"><div class="sent" id="ordA"></div><div class="strip" id="ordAs"></div></div>
+     <div class="ordrow"><div class="sent" id="ordB"></div><div class="strip" id="ordBs"></div></div>
+     <p class="small" style="margin:0">Each strip is what attention hands back for “dog”, computed live from toy vectors.</p>
+     <div class="verdict" id="ordV" aria-live="polite"></div>
+     <label class="chip" style="margin-top:12px"><input type="checkbox" id="ordPos"> Add position stamps</label>
+     <p style="margin-top:14px">The idea was in the air. In 2016 a Google team including Jakob Uszkoreit matched pairs of sentences with attention alone, using no word order at all, and reached the state of the art with about a tenth of the parameters. A year later he proposed replacing recurrence with self-attention outright.</p>
+    </article>
+    <article class="card rs">
+     <span class="num">Reason 3</span>
+     <h3>It needed hardware shaped like it</h3>
+     <div class="fig" id="hwFig" role="img" aria-label="Chart of time to process one layer against the number of processor cores. The recurrent network stops improving after about a thousand cores; the Transformer keeps getting faster."><svg id="hwSvg"></svg></div>
+     <label class="rng"><span>Processor cores <b id="hwPv">3,548</b></span><input type="range" id="hwP" min="0" max="5" step="0.05" value="3.55"></label>
+     <p class="readout" id="hwOut" aria-live="polite"></p>
+     <p>Comparing every word with every word is more total arithmetic than reading once. On a chip with a few cores the Transformer is the slower choice. With the thousands of cores in a 2016 GPU it wins easily, because the recurrent network is stuck waiting on itself. Ideas win when the hardware suits them.</p>
+     <details class="small"><summary>The cost model</summary><p style="margin-top:8px">One layer, 512 tokens, vectors 512 wide. Each recurrent step does 512×512 multiply-adds and pays a fixed wait of 2,000 cycles before the next can start. The Transformer layer does its projections and all-pairs scores spread perfectly across the cores, plus six fixed waits. Real numbers differ; the shape doesn't.</p></details>
+    </article>
+   </div>
+
+   <div class="grid2" style="align-items:start">
+    <article class="card rs">
+     <span class="num">Reason 4</span>
+     <h3>It needs oceans of data</h3>
+     <div class="fig" id="dataFig" role="img" aria-label="Schematic chart of quality against amount of training data. A model with built-in assumptions leads on small data; the Transformer overtakes it on large data."><svg id="dataSvg"></svg></div>
+     <label class="rng"><span>Training examples <b id="dataNv">1.3 million</b></span><input type="range" id="dataN" min="3" max="10" step="0.05" value="6.1"></label>
+     <p class="readout" id="dataOut" aria-live="polite"></p>
+     <p>A Transformer assumes almost nothing about its input, so it must learn from data what other designs had built in. On small datasets that loses. When Google tried it on images, the Vision Transformer trailed standard image networks by a few points on ImageNet's 1.3 million photos, and pulled ahead only when trained on 14 to 300 million.</p>
+     <p class="note">Schematic curves; the image result is from Dosovitskiy et al. (2020).</p>
+    </article>
+    <article class="card rs">
+     <span class="num">Reason 5</span>
+     <h3>Nobody was aiming at chatbots</h3>
+     <p>The paper was about translating English into German and French. The road to ChatGPT needed three more ideas, each added by someone else:</p>
+     <div class="chain">
+      <div><b>2017</b>Transformer: built to translate</div>
+      <div><b>2018</b>GPT: pretrain on raw text by predicting the next word</div>
+      <div><b>2020</b>GPT-3: 175B parameters learn tasks from examples in the prompt</div>
+      <div><b>2022</b>ChatGPT: tuned with human feedback to follow instructions</div>
+     </div>
+     <p>Five and a half years from paper to ChatGPT. The Transformer was the engine; the LLM is what happened when people connected that engine to the internet and kept making it bigger.</p>
+     <h3 style="font-size:20px;margin:18px 0 8px">Who did what</h3>
+     <div class="who">
+      <p>The eight authors are listed as equal contributors, in random order. The title nods to the Beatles' “All You Need Is Love”, and Uszkoreit chose the name Transformer because he liked the sound of it.</p>
+      <p>The paper's footnote says Uszkoreit proposed replacing RNNs with self-attention; Noam Shazeer proposed scaled dot-product attention, multi-head attention and the parameter-free position representation; Ashish Vaswani, with Illia Polosukhin, designed and built the first models.</p>
+     </div>
+    </article>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="weeds">
+ <style>
+ .archgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;margin-top:26px}
+ #archFig{height:640px}
+ .legend{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ .legend a{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;text-decoration:none;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+ .legend a:hover{border-color:var(--ink)}
+ .legend i{width:20px;height:20px;border-radius:5px;display:block;margin-top:2px}
+ .legend b{display:block;font-size:16px}.legend span span{font-size:14.5px;color:var(--mute)}
+ #archSvg a{cursor:pointer}#archSvg a:hover rect{stroke-width:3}
+ @media(max-width:860px){.archgrid{grid-template-columns:minmax(0,1fr)}#archFig{height:600px}}
+ </style>
+ <div class="wrap">
+  <h2>Into the weeds: the machine, part by part</h2>
+  <p class="lead">Here is the whole thing, drawn the way the 2017 paper drew it, in the paper's own colours. The original had two towers: an encoder that read the source sentence and a decoder that wrote the translation. GPT-style LLMs kept only the decoder, shown here. Tap a box to jump to it.</p>
+  <div class="archgrid">
+   <div class="fig" id="archFig" role="img" aria-label="Decoder-only Transformer: tokens, token embedding plus position, then a block repeated N times of masked multi-head attention, add and norm, feed-forward, add and norm, then linear and softmax giving next-token probabilities."><svg id="archSvg"></svg></div>
+   <ul class="legend">
+    <li><a href="#w-pos"><i style="background:var(--emb)"></i><span><b>Embedding and position</b><span>Each token becomes a vector and gets stamped with where it sits.</span></span></a></li>
+    <li><a href="#w-attn"><i style="background:var(--att)"></i><span><b>Masked multi-head attention</b><span>Every token pulls in what it needs from the tokens before it.</span></span></a></li>
+    <li><a href="#w-res"><i style="background:var(--nrm)"></i><span><b>Add and norm</b><span>Keep a running total and keep its scale steady, so deep stacks can train.</span></span></a></li>
+    <li><a href="#w-ffn"><i style="background:var(--ffn)"></i><span><b>Feed-forward</b><span>Each token thinks on its own. About two thirds of the weights live here.</span></span></a></li>
+    <li><a href="#w-train"><i style="background:var(--sft)"></i><span><b>Linear and softmax</b><span>Turn the last vector into a probability for every possible next token.</span></span></a></li>
+    <li><a href="#w-ind"><i style="background:var(--lin)"></i><span><b>Circuits</b><span>How heads in different layers team up to learn from your prompt.</span></span></a></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band b-emb" id="w-pos">
+ <style>
+ #peFig{height:230px}#simFig{height:130px}#ropeFig{height:320px}
+ .pe2{margin-top:28px;align-items:start}
+ .eq{font:500 18px/1.5 "STIX Two Text",Georgia,serif;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;overflow-x:auto;white-space:nowrap}
+ </style>
+ <div class="wrap">
+  <h2>Words become vectors, stamped with their place</h2>
+  <p class="lead">Each token is looked up in a table that holds one row of numbers per token; GPT-3's has 50,257 rows of 12,288 numbers. Attention on its own is blind to order, so every vector also gets a position pattern before anything else happens.</p>
+  <div class="grid2 pe2">
+   <div class="card">
+    <h3>The 2017 stamp: waves at many speeds</h3>
+    <p class="small" style="margin-top:6px">Rows are the sine half of 64 dimensions; columns are positions 0 to 99. Fast waves at the top tell neighbours apart, slow waves at the bottom tell distant positions apart, like the hands of a clock.</p>
+    <div class="fig" id="peFig" role="img" aria-label="Heatmap of sinusoidal position encodings: 32 sine dimensions by 100 positions, with waves getting slower down the rows."><canvas id="peCan"></canvas></div>
+    <label class="rng"><span>Position <b id="pePv">20</b></span><input type="range" id="peP" min="0" max="99" value="20"></label>
+    <div class="fig" id="simFig" role="img" aria-label="How similar the chosen position's stamp is to every other position: highest at itself and falling with distance."><svg id="simSvg"></svg></div>
+    <div class="eq" style="margin-top:10px"><i>PE</i>(<i>pos</i>, 2<i>i</i>) = sin(<i>pos</i> / 10000<sup>2<i>i</i>/<i>d</i></sup>) &nbsp;&nbsp; <i>PE</i>(<i>pos</i>, 2<i>i</i>+1) = cos(<i>pos</i> / 10000<sup>2<i>i</i>/<i>d</i></sup>)</div>
+   </div>
+   <div class="card">
+    <h3>Today's stamp: rotate, don't add</h3>
+    <p class="small" style="margin-top:6px">Most modern LLMs use rotary positions (RoPE, 2021): each query and key is turned by an angle set by its position. Their dot product then depends only on how far apart they are.</p>
+    <div class="fig" id="ropeFig" role="img" aria-label="A query arrow and a key arrow, each rotated by its position; the angle between them depends only on the distance between the positions."><svg id="ropeSvg"></svg></div>
+    <label class="rng"><span>Query position <b id="ropeMv">6</b></span><input type="range" id="ropeM" min="0" max="20" value="6"></label>
+    <label class="rng"><span>Key position <b id="ropeNv">2</b></span><input type="range" id="ropeN" min="0" max="20" value="2"></label>
+    <div class="ctrl"><button class="btn" id="ropeShift" type="button">Slide both by one</button></div>
+    <p class="readout" id="ropeOut" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band b-att" id="w-attn">
+ <style>
+ .qk{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:24px;align-items:start;margin-top:18px}
+ #qkFig{height:380px}#qkSvg{touch-action:none;cursor:crosshair;outline:none;border-radius:12px}#qkSvg:focus-visible{box-shadow:0 0 0 3px var(--att)}
+ table.qt{width:100%;border-collapse:collapse;font-size:15px}
+ .qt th{font:600 13px Inter,sans-serif;color:var(--mute);text-align:right;padding:6px;border-bottom:1px solid var(--line)}
+ .qt th:first-child,.qt td:first-child{text-align:left}
+ .qt td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .qt td.w{width:44%}.qt tr.top td{font-weight:700}
+ .qt .wb{display:grid;grid-template-columns:minmax(0,1fr) 2.8em;gap:8px;align-items:center}
+ .qt .tr{display:block;height:12px;border-radius:3px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}.qt .tr i{display:block;height:100%;background:var(--att)}
+ .blend{display:flex;height:36px;border-radius:8px;overflow:hidden;margin:10px 0 6px;border:1px solid var(--line)}
+ .blend span{display:flex;align-items:center;justify-content:center;font:600 13px "JetBrains Mono",monospace;color:#16171b;overflow:hidden;white-space:nowrap}
+ #shpFig{height:230px;min-width:820px}#matFig{height:380px}
+ .formula{font:500 clamp(21px,2.4vw,28px)/1.4 "STIX Two Text",Georgia,serif;display:flex;flex-wrap:wrap;gap:2px;align-items:baseline;margin:16px 0}
+ .formula span{padding:2px 6px;border-radius:6px}
+ .formula span[data-p].on{background:var(--card);box-shadow:0 0 0 2px var(--att)}
+ .fparts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .fparts div{font-size:14.5px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:default}
+ .fparts div.on{border-color:var(--att);box-shadow:0 0 0 1px var(--att)}
+ .fparts b{display:block;font:700 18px "STIX Two Text",Georgia,serif}
+ #sdFig{height:240px}#hsFig{height:96px}
+ .heads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+ .heads .fig{height:200px}.heads h4{margin:0;font:650 15px Inter,sans-serif}
+ @media(max-width:860px){.qk{grid-template-columns:minmax(0,1fr)}#qkFig{height:330px}.heads{grid-template-columns:minmax(0,1fr)}}
+ </style>
+ <div class="wrap">
+  <h2>Attention, one multiplication at a time</h2>
+  <p class="lead">Every token turns its vector into three smaller ones using three learned weight matrices: a query, a key and a value. Then three steps: score each query against every key, turn the scores into percentages, and blend the values by those percentages.</p>
+
+  <div class="card" style="margin-top:26px">
+   <h3>Drag the query</h3>
+   <p class="small" style="margin-top:6px">The orange arrow is the query of “it”. The blue arrows are every word's key. A score is a dot product: big when two arrows point the same way. Drag anywhere in the plane, or focus it and use the arrow keys.</p>
+   <div class="qk">
+    <div class="fig" id="qkFig" role="img" aria-label="Two-dimensional plane with blue key arrows for seven words and an orange query arrow you can drag."><svg id="qkSvg"></svg></div>
+    <div>
+     <table class="qt"><thead><tr><th>Word</th><th>q·k</th><th>÷√2</th><th>Weight</th></tr></thead><tbody id="qkRows"></tbody></table>
+     <p class="small" style="margin:14px 0 0">What “it” carries away: a blend of everyone's values.</p>
+     <div class="blend" id="qkBlend"></div>
+     <p class="small" id="qkSum" style="margin:0"></p>
+     <div class="ctrl"><button class="btn" id="qkReset" type="button">Reset the query</button></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="grid2" style="margin-top:22px;align-items:start">
+   <div class="card">
+    <h3>All the rows at once</h3>
+    <p class="small" style="margin-top:6px">Every word does the same thing in parallel, which fills a table of weights. The row for “it” follows your drag. Switch on the mask to see what a GPT-style model may use: only the words to its left.</p>
+    <div class="fig" id="matFig" role="img" aria-label="Seven by seven table of attention weights; rows are the word doing the looking, columns the word being looked at."><svg id="matSvg"></svg></div>
+    <label class="chip" style="margin-top:10px"><input type="checkbox" id="matMask"> Causal mask: no peeking ahead</label>
+   </div>
+   <div class="card">
+    <h3>The whole thing in one line</h3>
+    <div class="formula" id="formula" aria-label="Attention of Q, K and V equals softmax of Q times K transpose divided by root d k, times V">
+     <span>Attention(<i>Q</i>, <i>K</i>, <i>V</i>) =</span><span data-p="0">softmax(</span><span data-p="1"><i>QK</i><sup>T</sup></span><span data-p="2">/ √<i>d</i><sub>k</sub></span><span data-p="0">)</span><span data-p="3"><i>V</i></span>
+    </div>
+    <div class="fparts" id="fparts">
+     <div data-p="1"><b>QKᵀ</b>Every query against every key: an n×n table of scores.</div>
+     <div data-p="2"><b>÷ √dₖ</b>Shrink the scores so the softmax doesn't saturate.</div>
+     <div data-p="0"><b>softmax</b>Turn each row into percentages that add up to 100.</div>
+     <div data-p="3"><b>× V</b>Blend the values by those percentages.</div>
+    </div>
+    <p style="margin-top:16px">Two matrix multiplications and a softmax. That is the whole trick, and multiplying matrices is exactly what GPUs do fastest. Hover or tap a part to find it in the formula.</p>
+   </div>
+  </div>
+
+  <div class="card" style="margin-top:22px">
+   <h3>Watch the n×n table appear</h3>
+   <p class="small" style="margin-top:6px">Shapes for one head of the 2017 base model, with vectors 512 wide and heads 64 wide. Everything is a matrix product, and only the score table grows with the square of the text length.</p>
+   <div class="scroll"><div class="fig" id="shpFig" role="img" aria-label="Matrix shapes: X times W Q gives Q; Q times K transpose gives an n by n score table; softmax of that times V gives the head's output."><svg id="shpSvg"></svg></div></div>
+   <label class="rng" style="max-width:520px"><span>Tokens in the text, n <b id="shpNv">8</b></span><input type="range" id="shpN" min="2" max="24" value="8"></label>
+   <p class="readout" id="shpOut" aria-live="polite"></p>
+  </div>
+
+  <div class="grid2" style="margin-top:22px;align-items:start">
+   <div class="card">
+    <h3>Why divide by √d?</h3>
+    <p class="small" style="margin-top:6px">A random query and eight random keys, each with d numbers. Dot products grow like √d, so in wide models the raw softmax snaps onto a single winner and its gradients vanish.</p>
+    <div class="fig" id="sdFig" role="img" aria-label="Two groups of eight bars: attention weights without scaling and with scaling by root d."><svg id="sdSvg"></svg></div>
+    <label class="rng"><span>Vector width, d <b id="sdDv">64</b></span><input type="range" id="sdD" min="1" max="10" value="6"></label>
+    <div class="ctrl"><button class="btn" id="sdNew" type="button">New random vectors</button></div>
+    <p class="readout" id="sdOut" aria-live="polite"></p>
+   </div>
+   <div class="card">
+    <h3>Many heads, many questions</h3>
+    <p class="small" style="margin-top:6px">One head asks one question. The base model splits its 512 numbers into 8 heads of 64, each with its own query, key and value weights, then glues the answers back together and mixes them with one more matrix.</p>
+    <div class="fig" id="hsFig" role="img" aria-label="A bar of 512 numbers split into equal segments, one per head."><svg id="hsSvg"></svg></div>
+    <label class="rng"><span>Heads <b id="hsHv">8</b></span><input type="range" id="hsH" min="0" max="5" value="3"></label>
+    <p class="readout" id="hsOut" aria-live="polite"></p>
+   </div>
+  </div>
+  <div class="card" style="margin-top:22px">
+   <h3>What four heads might look for in one sentence</h3>
+   <div class="heads" id="heads"></div>
+   <p class="note">Illustrative patterns, of kinds researchers have found in trained models. The dot marks the word doing the looking.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band b-nrm" id="w-res">
+ <style>
+ .res2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px;align-items:start;margin-top:26px}
+ #strFig{height:400px}#resFig{height:250px}#lnFig{height:170px}
+ @media(max-width:860px){.res2{grid-template-columns:minmax(0,1fr)}#strFig{height:340px}}
+ </style>
+ <div class="wrap">
+  <h2>Add and norm: the plus sign that lets the stack go deep</h2>
+  <p class="lead">Each sublayer reads a running vector, computes something and adds the result back: x + f(x). That running total is called the residual stream. Every layer leaves a note on it, and none erases what is already there.</p>
+  <div class="res2">
+   <div class="card"><div class="fig" id="strFig" role="img" aria-label="A vertical stream with attention and feed-forward boxes beside it; each reads from the stream and adds its result back."><svg id="strSvg"></svg></div></div>
+   <div class="card">
+    <h3>Why the plus sign matters</h3>
+    <p class="small" style="margin-top:6px">How much of the training signal reaches each layer, from layer 1 at the left to the top of the stack.</p>
+    <div class="fig" id="resFig" role="img" aria-label="Bars of training signal reaching each layer; without residual connections it vanishes in the lower layers."><svg id="resSvg"></svg></div>
+    <label class="rng"><span>Layers <b id="resLv">48</b></span><input type="range" id="resL" min="4" max="96" step="4" value="48"></label>
+    <label class="chip"><input type="checkbox" id="resOn" checked> Residual connections</label>
+    <p class="readout" id="resOut" aria-live="polite"></p>
+    <p>It is the whisper chain again, this time across layers instead of words. Without the plus sign, the signal is multiplied by something below 1 at every layer. With it, the signal gets an express lane straight down. Residual connections arrived in 2015, two years before the Transformer.</p>
+   </div>
+  </div>
+  <div class="card" style="margin-top:22px">
+   <div class="grid2" style="align-items:center">
+    <div>
+     <h3>Layer norm keeps the numbers in range</h3>
+     <p style="margin-top:10px">After each addition the vector is re-centred to mean 0 and rescaled to spread 1, then given a learned stretch and shift. Without it, values drift as layers pile up, and training spikes or blows up. The 2017 paper normalised after each addition; most LLMs now normalise before each sublayer, which trains more stably.</p>
+    </div>
+    <div class="fig" id="lnFig" role="img" aria-label="Eight bars before normalisation, uneven and large, and after, centred on zero with a small even spread."><svg id="lnSvg"></svg></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band b-ffn" id="w-ffn">
+ <style>
+ #ffnFig{height:260px}
+ .pm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+ .pmbar{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:12px 0 8px}.pmbar span{display:block}
+ .pmkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}.pmkey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+ .pmout{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:7px 14px;font-size:15px;margin-top:14px}
+ .pmout span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+ #pmPre .btn{min-height:40px}
+ @media(max-width:860px){.pm{grid-template-columns:minmax(0,1fr)}}
+ </style>
+ <div class="wrap">
+  <h2>Feed-forward: each token thinks alone</h2>
+  <p class="lead">Attention moves information between tokens. Then every token goes through the same small two-layer network on its own: widen 512 numbers to 2,048, apply a simple bend (ReLU in 2017, GELU in GPTs), and squeeze back to 512. About two thirds of the weights live here, and research suggests these layers store much of what a model knows, acting like lookup tables of patterns (Geva et al., 2021).</p>
+  <div class="card" style="margin-top:24px"><div class="fig" id="ffnFig" role="img" aria-label="Three tokens, each passing through an identical network that fans out from 512 to 2,048 numbers and back to 512."><svg id="ffnSvg"></svg></div></div>
+  <div class="card" style="margin-top:22px" id="w-params">
+   <h3>Count the weights yourself</h3>
+   <p class="small" style="margin-top:6px">Per layer, attention has 4 matrices of d×d (query, key, value, output) and feed-forward has 2 of d×4d. That's 12d² per layer, plus the token and position tables. Two numbers set almost everything.</p>
+   <div class="pm" style="margin-top:12px">
+    <div>
+     <div class="ctrl" id="pmPre" style="margin-top:0"><button class="btn" type="button" data-l="12" data-d="768" data-c="1024" data-t="0">GPT-2 small</button><button class="btn" type="button" data-l="48" data-d="1600" data-c="1024" data-t="0">GPT-2 XL</button><button class="btn" type="button" data-l="96" data-d="12288" data-c="2048" data-t="300">GPT-3</button></div>
+     <label class="rng"><span>Layers, L <b id="pmLv">96</b></span><input type="range" id="pmL" min="1" max="128" value="96"></label>
+     <label class="rng"><span>Width, d <b id="pmDv">12,288</b></span><input type="range" id="pmD" min="0" max="15" value="14"></label>
+     <label class="rng"><span>Training tokens <b id="pmTv">300 billion</b></span><input type="range" id="pmT" min="0" max="8" value="4"></label>
+    </div>
+    <div>
+     <div class="big" id="pmTotal">174.6 billion</div>
+     <p class="small" id="pmPub" style="margin:4px 0 0">weights</p>
+     <div class="pmbar" id="pmBar"></div>
+     <div class="pmkey"><span><i style="background:var(--att)"></i>Attention</span><span><i style="background:var(--ffn)"></i>Feed-forward</span><span><i style="background:var(--emb)"></i>Token and position tables</span></div>
+     <div class="pmout" id="pmOut"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band b-sft" id="w-train">
+ <style>#csFig{height:330px}#kvFig{height:230px}</style>
+ <div class="wrap">
+  <h2>Training: one pass, every position graded</h2>
+  <p class="lead">At the top, a final linear layer and a softmax turn each position's vector into a probability for every token in the vocabulary. Training is a fill-in-the-next-word quiz. The causal mask makes it parallel: position 3 sees only positions 1 to 3, so it can't cheat, and every position's quiz is graded in the same pass.</p>
+  <div class="grid2" style="margin-top:26px;align-items:start">
+   <div class="card">
+    <h3>Six quizzes from one sentence</h3>
+    <div class="fig" id="csFig" role="img" aria-label="Six rows, one per position. Each row sees only the words up to itself and predicts the next word, shown with its probability."><svg id="csSvg"></svg></div>
+    <div class="ctrl"><div class="seg" id="csMode" role="group" aria-label="Reader"><button type="button" data-m="tf" aria-pressed="true">Transformer</button><button type="button" data-m="rnn" aria-pressed="false">Recurrent</button></div><button class="btn" id="csGo" type="button">Grade them</button></div>
+    <p class="readout" id="csOut" aria-live="polite"></p>
+    <p class="note">Probabilities are illustrative. Loss is −ln(probability of the right word), averaged over positions.</p>
+   </div>
+   <div class="card">
+    <h3>Writing is still one token at a time</h3>
+    <p class="small" style="margin-top:6px">The irony: training is parallel, but generating text is not, because each new token needs the ones before it. A cache keeps every earlier token's key and value, so each step compares one new query with the stored keys instead of redoing everything.</p>
+    <div class="fig" id="kvFig" role="img" aria-label="Tokens written so far, each with a cached key and value; the newest token's query compares against all cached keys."><svg id="kvSvg"></svg></div>
+    <div class="ctrl"><button class="btn primary" id="kvNext" type="button">Write the next token</button><button class="btn" id="kvReset" type="button">Start over</button></div>
+    <p class="readout" id="kvOut" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band b-lin" id="w-ind">
+ <style>#indFig{height:270px}</style>
+ <div class="wrap">
+  <h2>How a Transformer learns from your prompt</h2>
+  <p class="lead">Show a model a pattern once in the prompt and it can continue it. Part of that comes from a two-layer team of attention heads that Anthropic researchers named induction heads (Olsson et al., 2022). It only works because any token can look straight back at any other.</p>
+  <div class="card" style="margin-top:26px">
+   <div class="fig" id="indFig" role="img" aria-label="A sequence of tokens. First every token notes which token came before it. Then the last token searches for a token whose note matches it, and copies that token forward."><svg id="indSvg"></svg></div>
+   <div class="ctrl"><div class="seg" id="indSeq" role="group" aria-label="Sequence"><button type="button" data-s="0" aria-pressed="true">Mr Dursley…</button><button type="button" data-s="1" aria-pressed="false">Random tokens</button></div><button class="btn primary" id="indStep" type="button">Next step</button><button class="btn" id="indReset" type="button">Start over</button></div>
+   <p class="readout" id="indOut" aria-live="polite"></p>
+   <p>It works on random tokens it has never seen together, so it is a mechanism, not a memory. These heads tend to form in a sudden jump during training, at the same moment the model gets much better at using its prompt, and the authors argue they may account for much of in-context learning. A recurrent network would have had to keep “Dursley” in its one memory, just in case.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="w-score">
+ <style>
+ table.sc{width:100%;min-width:560px;border-collapse:collapse;font-size:15px}
+ .sc th,.sc td{padding:10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+ .sc th{font:600 13.5px Inter,sans-serif;color:var(--mute)}
+ .sc th:first-child,.sc td:first-child{text-align:left}
+ .sc td b{display:block;font:700 20px "STIX Two Text",Georgia,serif;font-variant-numeric:lining-nums;white-space:nowrap}
+ .sc td small{color:var(--mute);font-size:13px;white-space:nowrap}
+ .sc td.best{background:var(--sftF)}
+ </style>
+ <div class="wrap">
+  <h2>The scorecard the paper used to make its case</h2>
+  <p class="lead">The 2017 paper compared three kinds of layer on three costs. Slide the text length and watch the trade: attention does more arithmetic on very long texts, but needs one step instead of n, and every pair of words is one hop apart.</p>
+  <div class="card" style="margin-top:24px">
+   <label class="rng" style="max-width:560px;margin-top:0"><span>Tokens in the text, n <b id="scNv">512</b></span><input type="range" id="scN" min="0" max="7" value="3"></label>
+   <div class="scroll" style="margin-top:8px"><table class="sc">
+    <thead><tr><th>Layer type</th><th>Arithmetic per layer</th><th>Steps that wait in line</th><th>Hops between two far words</th></tr></thead>
+    <tbody id="scBody"></tbody>
+   </table></div>
+   <p class="readout" id="scNote" aria-live="polite"></p>
+   <p class="note">Width d = 512 as in the base model; convolution kernel k = 3. Counts follow the paper's Table 1, without constant factors. Shaded cells are the best in their column.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band b-old" id="w-price">
+ <style>
+ #prFig{height:320px}
+ .fixes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .fixes div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+ .fixes b{display:block;font:700 19px "STIX Two Text",Georgia,serif;margin-bottom:2px}
+ @media(max-width:700px){.fixes{grid-template-columns:minmax(0,1fr)}}
+ </style>
+ <div class="wrap">
+  <h2>The price: every word with every word</h2>
+  <p class="lead">The score table grows with the square of the text. Double the context and the table quadruples. That is the one bill the Transformer never stopped paying, and most research on long context is about paying less of it.</p>
+  <div class="grid2" style="margin-top:26px;align-items:start">
+   <div class="card">
+    <div class="fig" id="prFig" role="img" aria-label="A square whose area is the number of word pairs, growing with the square of the context length, inside an outline for one million tokens."><svg id="prSvg"></svg></div>
+    <label class="rng"><span>Context length <b id="prNv">128,000 tokens</b></span><input type="range" id="prN" min="0" max="6" value="4"></label>
+    <p class="readout" id="prOut" aria-live="polite"></p>
+   </div>
+   <div>
+    <div class="fixes">
+     <div><b>Compute it in tiles</b>FlashAttention (2022) computes exact attention in small blocks that never store the whole table, so memory grows with n instead of n².</div>
+     <div><b>Look nearby</b>Sliding windows and sparse patterns let many layers attend to a few thousand neighbours instead of everything.</div>
+     <div><b>Bring back a memory</b>State-space models such as Mamba (2023) keep a running state like an RNN, but train in parallel. Recurrence, returned.</div>
+     <div><b>Mix both</b>Hybrid models interleave a few full-attention layers with cheaper ones, keeping direct links where they matter most.</div>
+    </div>
+    <p style="margin-top:16px">Even the inventors expect a successor: at a 2024 panel, the paper's authors said the world needs something better. Whatever replaces it has to clear the bar this page is about: read everything at once, link anything to anything, and keep improving as it grows.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="end">
+ <style>
+ .sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;margin-top:24px}
+ .sum div{position:relative;border-radius:14px;padding:14px;font-size:14.5px;line-height:1.42}
+ .sum b{display:block;font:700 18px/1.15 "STIX Two Text",Georgia,serif;margin-bottom:6px}
+ .sum div:not(:last-child)::after{content:"→";position:absolute;right:-20px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--mute)}
+ .sum .x0{background:var(--oldF)}.sum .x1{background:var(--attF)}.sum .x2{background:var(--ffnF)}.sum .x3{background:var(--nrmF)}.sum .x4{background:var(--linF)}.sum .x5{background:var(--sftF)}
+ .links2{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+ .links2 li{font-size:15px;line-height:1.4;padding:9px 0;border-bottom:1px solid var(--line)}
+ .links2 span{display:block;color:var(--mute);font-size:14px}
+ .next{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 36px}
+ .next a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+ .next a:hover{border-color:var(--ink)}
+ .next b{display:block;font:700 19px "STIX Two Text",Georgia,serif;margin-bottom:4px}.next span{font-size:14px;color:var(--mute)}
+ @media(max-width:1000px){.sum{grid-template-columns:minmax(0,1fr);gap:26px}.sum div:not(:last-child)::after{content:"↓";right:auto;left:22px;top:auto;bottom:-24px;transform:none}}
+ @media(max-width:860px){.next{grid-template-columns:repeat(2,minmax(0,1fr))}.links2{grid-template-columns:minmax(0,1fr)}}
+ </style>
+ <div class="wrap">
+  <h2>The whole story in one picture</h2>
+  <div class="sum">
+   <div class="x0"><b>A whisper chain</b>One word at a time, through one small memory. Slow, and it forgets.</div>
+   <div class="x1"><b>Everyone at once</b>Every word reaches every word in a single step.</div>
+   <div class="x2"><b>Parallel training</b>Whole pages graded in one pass, across thousands of chips.</div>
+   <div class="x3"><b>Scale that pays</b>Bigger models and more data, predictably better.</div>
+   <div class="x4"><b>Learning from the prompt</b>Direct links let it use the examples you give it.</div>
+   <div class="x5"><b>LLMs</b>Chat, code, translation and the rest.</div>
+  </div>
+  <p class="lead" style="margin-top:30px">“Without transformers I don't think we'd be here now,” Geoffrey Hinton told Wired in 2024. The idea fits in one line: let every word look at every other word, all at once. Everything else on this page is what that line made possible, and what it took for anyone to see it.</p>
+  <h3 style="margin-top:34px">Keep going</h3>
+  <div class="next">
+   <a href="https://anilkumaroleti.github.io/Explainers/how-llms-work/"><b>How LLMs Work</b><span>The full forecast machine, from tokens to training.</span></a>
+   <a href="https://anilkumaroleti.github.io/Explainers/who-looks-where/"><b>Who Looks Where</b><span>Self-attention on its own, slowly.</span></a>
+   <a href="https://anilkumaroleti.github.io/Explainers/roll-downhill/"><b>Roll Downhill</b><span>How the weights get learned: backpropagation.</span></a>
+   <a href="https://anilkumaroleti.github.io/Explainers/turn-up-the-heat/"><b>Turn Up the Heat</b><span>Why the same prompt gives different answers.</span></a>
+  </div>
+  <h3>Sources</h3>
+  <ul class="links2">
+   <li><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a><span>Vaswani et al., 2017: architecture, scorecard, results, author footnote</span></li>
+   <li><a href="https://arxiv.org/abs/1409.0473">Neural Machine Translation by Jointly Learning to Align and Translate</a><span>Bahdanau, Cho, Bengio, 2014: attention and the fixed-vector bottleneck</span></li>
+   <li><a href="https://arxiv.org/abs/1609.08144">Google's Neural Machine Translation System</a><span>Wu et al., 2016: 8 + 8 LSTM layers</span></li>
+   <li><a href="https://arxiv.org/abs/1805.04623">Sharp Nearby, Fuzzy Far Away</a><span>Khandelwal et al., 2018: how much context an LSTM uses</span></li>
+   <li><a href="https://arxiv.org/abs/1606.01933">A Decomposable Attention Model for Natural Language Inference</a><span>Parikh et al., 2016: attention with no word order</span></li>
+   <li><a href="https://arxiv.org/abs/1512.03385">Deep Residual Learning for Image Recognition</a><span>He et al., 2015: residual connections</span></li>
+   <li><a href="https://arxiv.org/abs/2001.08361">Scaling Laws for Neural Language Models</a><span>Kaplan et al., 2020: power laws and the LSTM comparison</span></li>
+   <li><a href="https://arxiv.org/abs/2005.14165">Language Models are Few-Shot Learners</a><span>Brown et al., 2020: GPT-3, 175B parameters, 300B tokens</span></li>
+   <li><a href="https://arxiv.org/abs/2010.11929">An Image is Worth 16x16 Words</a><span>Dosovitskiy et al., 2020: the Vision Transformer and its data needs</span></li>
+   <li><a href="https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html">In-context Learning and Induction Heads</a><span>Olsson et al., Anthropic, 2022</span></li>
+   <li><a href="https://arxiv.org/abs/2012.14913">Transformer Feed-Forward Layers Are Key-Value Memories</a><span>Geva et al., 2021</span></li>
+   <li><a href="https://arxiv.org/abs/2104.09864">RoFormer: Enhanced Transformer with Rotary Position Embedding</a><span>Su et al., 2021: RoPE</span></li>
+   <li><a href="https://arxiv.org/abs/2205.14135">FlashAttention</a><span>Dao et al., 2022</span></li>
+   <li><a href="https://arxiv.org/abs/2312.00752">Mamba</a><span>Gu and Dao, 2023: selective state-space models</span></li>
+   <li><a href="https://arxiv.org/abs/2205.01068">OPT: Open Pre-trained Transformer Language Models</a><span>Zhang et al., 2022: about 147 TFLOP/s per A100 GPU</span></li>
+   <li>8 Google Employees Invented Modern AI. Here's the Inside Story<span>Steven Levy, Wired, 20 March 2024: the Hinton quote and the naming story</span></li>
+  </ul>
+  <p class="note" style="margin-top:22px">Model sizes, dates and training figures come from the papers above. Attention patterns, toy vectors, curves marked schematic and the hardware cost model are hand-made to show mechanisms, not measured from a model.</p>
+ </div>
+</section>
+
+<script>
+window.U=(()=>{
+const $=(s,r=document)=>r.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const box=el=>{const r=el.getBoundingClientRect();return[r.width,r.height]};
+function fig(id,render){const s=document.getElementById(id);if(!s)return()=>{};const draw=()=>{const[W,H]=box(s);if(W<20||H<20)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);try{s.innerHTML=render(W,H)}catch(e){console.error(id,e)}};const ro=new ResizeObserver(()=>draw());ro.observe(s);draw();return draw}
+function seen(el,cb){if(!('IntersectionObserver' in window)){cb();return}const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.disconnect();cb();break}},{threshold:.3});io.observe(el)}
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+function rgb(v){probe.style.color=`var(${v})`;return(getComputedStyle(probe).color.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number)}
+function seg(g,cb){if(!g)return;g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!g.contains(b))return;for(const x of g.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b?'true':'false');cb(b.dataset)})}
+const softmax=a=>{const f=a.filter(Number.isFinite),m=Math.max(...f),e=a.map(v=>Number.isFinite(v)?Math.exp(v-m):0),s=e.reduce((p,c)=>p+c,0);return e.map(v=>v/s)};
+function sci(x,d=1){if(!x)return'0';let e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;if(+m.toFixed(d)>=10){m/=10;e+=1}return `${m.toFixed(d)} × 10<sup>${String(e).replace('-','−')}</sup>`}
+function big(n){const a=Math.abs(n),f=(v,u)=>(v>=100?v.toFixed(0):v>=10?String(+v.toFixed(1)):String(+v.toFixed(2)))+' '+u;if(a>=1e12)return f(n/1e12,'trillion');if(a>=1e9)return f(n/1e9,'billion');if(a>=1e6)return f(n/1e6,'million');return Math.round(n).toLocaleString('en-US')}
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const theme=[];const fire=()=>theme.forEach(f=>{try{f()}catch(e){console.error(e)}});
+new MutationObserver(fire).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',fire)}catch(e){}
+return{$,reduce,esc,box,fig,seen,rgb,seg,softmax,sci,big,rng,theme};
+})();
+</script>
+
+<script>
+/* hero: the race */
+(()=>{try{
+const sv=U.$('#raceSvg'),out=U.$('#raceOut');
+const base=['The','animal',"didn't",'cross','the','street','because','it','was','too'];
+const ATT={tired:[.02,.62,.03,.04,.02,.12,.03,.05,.02,.02,.03],wide:[.02,.14,.02,.04,.03,.58,.03,.05,.02,.03,.04]};
+const N=11,IT=7,KEEP=.75;let end='tired',a=N,b=true,timer=0;
+const shares=t=>{const w=[];let s=0;for(let j=0;j<t;j++){const v=KEEP**(t-1-j);w.push(v);s+=v}return w.map(v=>v/s)};
+function draw(){
+ const[W,H]=U.box(sv);if(W<60||H<60)return;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const tk=base.concat([end]),m=10,sp=(W-2*m)/N,cw=8.2,need=Math.max(...tk.map(t=>t.length))*cw+14,rot=need>sp-4,half=H/2,narrow=W<560,X=i=>m+sp*(i+.5),tgt=end==='tired'?1:5;
+ let s='<defs><marker id="ahR" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="f-old"/></marker></defs>';
+ s+=`<line x1="0" x2="${W}" y1="${half}" y2="${half}" class="s-line" stroke-dasharray="4 6"/>`;
+ for(const L of[0,1]){
+  const y0=L*half,isA=!L,baseY=y0+half-(rot?70:26),dynTop=y0+52,dynBot=baseY-(rot?14:24);
+  const head=isA?(narrow?'Recurrent network':'Before: a recurrent network, one word per step'):(narrow?'Transformer':'After: a Transformer, every word in one step');
+  s+=`<text x="${m}" y="${y0+26}" class="t-h">${head}</text><text x="${W-m}" y="${y0+26}" text-anchor="end" class="t-s">step <tspan class="t-b">${isA?a:(b?1:0)}</tspan> of ${isA?N:1}</text>`;
+  if(isA&&a>0){
+   const capH=Math.max(30,Math.min(92,dynBot-dynTop)),capW=Math.max(22,Math.min(62,sp*.78)),y=dynBot-capH;
+   for(let i=0;i<a;i++){const cx=X(i),x=cx-capW/2,cur=i===a-1,sh=shares(i+1);let yy=y+capH;
+    s+=`<g opacity="${cur?1:.45}"><clipPath id="cc${i}"><rect x="${x}" y="${y}" width="${capW}" height="${capH}" rx="9"/></clipPath><rect x="${x}" y="${y}" width="${capW}" height="${capH}" rx="9" class="cap"/><g clip-path="url(#cc${i})">`;
+    for(let j=i;j>=0;j--){const hh=sh[j]*capH;yy-=hh;s+=`<rect x="${x}" y="${yy.toFixed(1)}" width="${capW}" height="${(hh+.5).toFixed(1)}" class="${j===1?'f-att':(j%2?'f-oldA':'f-oldB')}"/>`}
+    s+=`</g><rect x="${x}" y="${y}" width="${capW}" height="${capH}" rx="9" class="cap-edge"/></g>`;
+    if(!cur){const x1=cx+capW/2+3,x2=X(i+1)-capW/2-5;if(x2-x1>5)s+=`<path d="M${x1} ${y+capH/2}H${x2}" class="arrow" marker-end="url(#ahR)"/>`}}
+   const cx=X(a-1),sh=shares(a),lab=a>=2?`memory: <tspan class="t-b">animal ${Math.round(sh[1]*100)}%</tspan>`:'memory',anc=cx+70>W?'end':cx-70<0?'start':'middle',lx=anc==='end'?cx+capW/2:anc==='start'?cx-capW/2:cx;
+   s+=`<text x="${lx}" y="${y-9}" text-anchor="${anc}" class="t-s">${lab}</text>`;
+  }
+  if(!isA&&b){
+   const maxR=dynBot-dynTop;
+   for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const rx=(X(j)-X(i))/2;s+=`<path d="M${X(i)} ${dynBot}A${rx} ${Math.min(maxR,rx*.85)} 0 0 1 ${X(j)} ${dynBot}" class="arc-faint"/>`}
+   const w=ATT[end],mx=Math.max(...w);
+   w.forEach((v,j)=>{if(j===IT)return;const i1=Math.min(IT,j),i2=Math.max(IT,j),rx=(X(i2)-X(i1))/2;s+=`<path d="M${X(i1)} ${dynBot}A${rx} ${Math.min(maxR,rx*.85)} 0 0 1 ${X(i2)} ${dynBot}" class="arc-att" style="stroke-width:${(1+v*13).toFixed(1)}px;opacity:${(.22+.78*v/mx).toFixed(2)}"/>`});
+   const rx=(X(IT)-X(tgt))/2,ry=Math.min(maxR,rx*.85);
+   s+=`<text x="${(X(IT)+X(tgt))/2}" y="${dynBot-ry-9}" text-anchor="middle" class="t-s"><tspan class="t-b">${Math.round(mx*100)}%</tspan> of “it” lands here</text>`;
+  }
+  tk.forEach((t,i)=>{const lit=isA?i<a:b,key=(isA&&i===1)||(!isA&&b&&(i===IT||i===tgt)),cls=(lit?'chip-on':'chip-off')+(key?' chip-key':'');
+   if(!rot){const w=Math.min(sp-6,t.length*cw+16);s+=`<rect x="${X(i)-w/2}" y="${baseY-15}" width="${w}" height="30" rx="8" class="${cls}"/><text x="${X(i)}" y="${baseY+5}" text-anchor="middle" class="t-tok nohalo${lit?'':' t-dim'}">${U.esc(t)}</text>`}
+   else{s+=`<circle cx="${X(i)}" cy="${baseY}" r="6.5" class="${cls}"/><text x="${X(i)+4}" y="${baseY+19}" text-anchor="end" transform="rotate(-42 ${X(i)+4} ${baseY+19})" class="t-tok${lit?'':' t-dim'}">${U.esc(t)}</text>`}});
+ }
+ sv.innerHTML=s}
+function say(run){if(run){out.textContent='Racing…';return}const pct=Math.round(Math.max(...ATT[end])*100),t=end==='tired'?'animal':'street';out.innerHTML=`The recurrent network needed <b>11 steps in a row</b>. When it reached “it”, “animal” was down to <b>5% of its memory</b>. The Transformer took <b>one step</b>, and “it” puts <b>${pct}% of its attention</b> straight on “${t}”.`}
+function run(){clearInterval(timer);if(U.reduce){a=N;b=true;draw();say();return}a=0;b=false;draw();say(1);let k=0;timer=setInterval(()=>{k++;b=true;a=Math.min(N,k);draw();if(a>=N){clearInterval(timer);say()}},430)}
+U.$('#raceGo').addEventListener('click',run);
+U.seg(U.$('#raceEnd'),d=>{end=d.end;draw();if(a>=N)say()});
+new ResizeObserver(()=>draw()).observe(sv);draw();say();
+U.seen(sv,()=>setTimeout(run,450));
+}catch(e){console.error('race',e)}})();
+</script>
+
+<script>
+/* wall 1: the suitcase */
+(()=>{try{
+const inp=U.$('#suitN'),lab=U.$('#suitNv');const qN=n=>.9-.75/(1+Math.exp(-(n-28)/7)),qA=n=>.88-.004*n;
+const draw=U.fig('suitSvg',(W,H)=>{const n=+inp.value,sw=Math.min(W-30,250),sh=92,sx=(W-sw)/2,sy=24;let s='';
+ s+=`<path d="M${W/2-30} ${sy}v-10a7 7 0 0 1 7-7h46a7 7 0 0 1 7 7v10" fill="none" class="s-ink" stroke-width="3"/><rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="12" class="f-card s-ink" stroke-width="2"/>`;
+ const iw=sw-16,ih=sh-16,cols=Math.ceil(Math.sqrt(n*iw/ih)),rows=Math.ceil(n/cols),c=Math.min(iw/cols,ih/rows),gx=sx+8+(iw-cols*c)/2,gy=sy+8+(ih-rows*c)/2;
+ for(let i=0;i<n;i++){const r=Math.floor(i/cols),q=i%cols;s+=`<rect x="${(gx+q*c+c*.1).toFixed(1)}" y="${(gy+r*c+c*.1).toFixed(1)}" width="${(c*.8).toFixed(1)}" height="${(c*.8).toFixed(1)}" rx="${Math.min(4,c*.15).toFixed(1)}" class="${i%2?'f-oldA':'f-oldB'}"/>`}
+ s+=`<text x="${W/2}" y="${sy+sh+20}" text-anchor="middle" class="t-s">${n} words, one fixed-size vector</text>`;
+ const l=34,r=W-12,t=sy+sh+56,b=H-22,X=v=>l+(r-l)*(v-1)/59,Y=v=>b-(b-t)*v;
+ s+=`<text x="${l}" y="${t-12}" class="t-s t-b">translation quality</text><line x1="${l}" x2="${r}" y1="${b}" y2="${b}" class="s-line"/>`;
+ s+=`<text x="${l}" y="${b+16}" class="t-s">1</text><text x="${X(30)}" y="${b+16}" text-anchor="middle" class="t-s">30</text><text x="${r}" y="${b+16}" text-anchor="end" class="t-s">60 words</text>`;
+ let pN='',pA='';for(let v=1;v<=60;v++){pN+=(v>1?'L':'M')+X(v).toFixed(1)+' '+Y(qN(v)).toFixed(1);pA+=(v>1?'L':'M')+X(v).toFixed(1)+' '+Y(qA(v)).toFixed(1)}
+ s+=`<path d="${pA}" fill="none" class="s-att" stroke-width="2.5" stroke-dasharray="6 4"/><path d="${pN}" fill="none" class="s-old" stroke-width="3"/><circle cx="${X(n)}" cy="${Y(qN(n))}" r="6" class="f-ink"/>`;
+ s+=`<text x="${r}" y="${Y(qA(60))-9}" text-anchor="end" class="t-s">with attention (2014)</text><text x="${r}" y="${Y(qN(60))-9}" text-anchor="end" class="t-s">without</text>`;
+ return s});
+inp.addEventListener('input',()=>{lab.textContent=inp.value+' words';draw()});
+}catch(e){console.error('suit',e)}})();
+</script>
+
+<script>
+/* wall 2: the fading whisper */
+(()=>{try{
+const D=U.$('#whD'),K=U.$('#whK'),Dv=U.$('#whDv'),Kv=U.$('#whKv'),bigE=U.$('#whBig'),txt=U.$('#whTxt');
+const draw=U.fig('whSvg',(W,H)=>{const d=+D.value,k=+K.value,idx=[];if(d<=11){for(let i=0;i<=d;i++)idx.push(i)}else{for(let i=0;i<6;i++)idx.push(i);idx.push(-1);for(let i=d-4;i<=d;i++)idx.push(i)}
+ const n=idx.length,m=24,sp=(W-2*m)/Math.max(1,n-1),r=Math.max(5,Math.min(13,sp*.38)),cy=H*.46;let s=`<line x1="${m}" x2="${W-m}" y1="${cy}" y2="${cy}" class="s-line" stroke-width="2"/>`;
+ idx.forEach((i,p)=>{const x=m+p*sp;if(i<0){s+=`<text x="${x}" y="${cy+5}" text-anchor="middle" class="t-s t-b">…</text>`;return}const v=k**i;
+  if(k<=1)s+=`<circle cx="${x.toFixed(1)}" cy="${cy}" r="${r.toFixed(1)}" class="f-att" style="opacity:${Math.max(.05,v).toFixed(3)}"/>`;else s+=`<circle cx="${x.toFixed(1)}" cy="${cy}" r="${(r*Math.min(2.3,1+Math.log10(v)*.5)).toFixed(1)}" class="f-emb" style="opacity:.9"/>`});
+ s+=`<text x="${m-r}" y="${cy+44}" class="t-s">word 1</text><text x="${W-m+r}" y="${cy+44}" text-anchor="end" class="t-s">word ${d+1}</text><text x="${m-r}" y="18" class="t-s">learning signal, step by step</text>`;
+ return s});
+function upd(){const d=+D.value,k=+K.value,v=k**d;Dv.textContent=d;Kv.textContent=k.toFixed(2);
+ if(Math.abs(k-1)<1e-9){bigE.textContent='100%';txt.textContent='survives: a perfect carry, which is what LSTM gates aim for'}
+ else if(v<1){const p=v*100;bigE.innerHTML=p>=10?p.toFixed(0)+'%':p>=.1?p.toFixed(1)+'%':p>=.01?p.toFixed(2)+'%':U.sci(p,1)+'%';txt.textContent='of the learning signal survives the trip'}
+ else{bigE.innerHTML=(v<1000?v.toFixed(v<10?1:0):U.sci(v,1))+'×';txt.textContent='too big: the signal explodes and training blows up'}
+ draw()}
+D.addEventListener('input',upd);K.addEventListener('input',upd);upd();
+}catch(e){console.error('whisper',e)}})();
+</script>
+
+<script>
+/* wall 3: cores */
+(()=>{try{
+const R=U.$('#gpuN'),Rv=U.$('#gpuNv'),sv=U.$('#gpuSvg');let n=32,t=32,tf=1,timer=0;
+function draw(){const[W,H]=U.box(sv);if(W<40)return;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);const g=16,gap=Math.max(16,W*.07),cell=Math.min(11,(W-gap)/2/g,(H-74)/g),gw=cell*g,x0=(W-2*gw-gap)/2,y0=28;let s='';
+ [[0,'Recurrent'],[1,'Transformer']].forEach(([L,name])=>{const ox=x0+L*(gw+gap);s+=`<text x="${ox}" y="${y0-10}" class="t-h">${name}</text>`;
+  for(let i=0;i<g*g;i++){const r=Math.floor(i/g),c=i%g,on=L?(tf>0&&i<4*n):(t>0&&i>=4*(t-1)&&i<4*t);s+=`<rect x="${(ox+c*cell+.6).toFixed(1)}" y="${(y0+r*cell+.6).toFixed(1)}" width="${(cell-1.2).toFixed(1)}" height="${(cell-1.2).toFixed(1)}" rx="1.5" class="${on?(L?'f-att':'f-old'):'f-cell'}"/>`}
+  const busy=L?(tf?4*n/256:0):(t?4/256:0);
+  s+=`<text x="${ox}" y="${y0+gw+20}" class="t-s">step <tspan class="t-b">${L?tf:t}</tspan> of ${L?1:n}</text><text x="${ox}" y="${y0+gw+38}" class="t-s">${Math.round(busy*1000)/10}% of cores busy</text>`});
+ sv.innerHTML=s}
+function run(){clearInterval(timer);if(U.reduce){t=n;tf=1;draw();return}t=0;tf=0;draw();let k=0;timer=setInterval(()=>{k++;tf=1;t=Math.min(n,k);draw();if(t>=n)clearInterval(timer)},Math.max(45,1800/n))}
+R.addEventListener('input',()=>{n=+R.value;Rv.textContent=n;clearInterval(timer);t=n;tf=1;draw()});
+U.$('#gpuGo').addEventListener('click',run);new ResizeObserver(()=>draw()).observe(sv);draw();
+}catch(e){console.error('gpu',e)}})();
+</script>
+
+<script>
+/* the idea: round table */
+(()=>{try{
+const sv=U.$('#tblSvg'),out=U.$('#tblOut');
+const base=['The','animal',"didn't",'cross','the','street','because','it','was','too'];
+const ATT={tired:[.02,.62,.03,.04,.02,.12,.03,.05,.02,.02,.03],wide:[.02,.14,.02,.04,.03,.58,.03,.05,.02,.03,.04]};
+const B={'0,1':2.4,'4,5':2.4,'1,0':1.2,'1,2':1,'1,3':1.6,'2,3':2.4,'2,1':1.4,'3,1':2,'3,5':2,'3,2':1.4,'5,3':2,'5,4':1.2,'6,3':1.4,'6,10':1.6,'6,2':.9,'8,7':2,'8,10':2,'9,10':2.6,'10,7':2,'10,9':1.4};
+let end='tired',sel=7;const toks=()=>base.concat([end]);
+function row(i){if(i===7)return ATT[end];const T=end==='tired';return U.softmax(toks().map((_,j)=>{let v=i===j?1:(Math.abs(i-j)===1?.7:0);v+=B[i+','+j]||0;if(i===10&&j===(T?1:5))v+=2.2;if(T&&i===1&&j===10)v+=1.4;if(!T&&i===5&&j===10)v+=1.4;return v}))}
+function draw(){const[W,H]=U.box(sv);if(W<60)return;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const tk=toks(),n=tk.length,cx=W/2,cy=H/2,R=Math.max(60,Math.min(W/2-84,H/2-44)),w=row(sel),mx=Math.max(...w.filter((_,j)=>j!==sel));
+ const P=i=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+R*Math.cos(a),cy+R*Math.sin(a),a]};
+ let s=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" class="s-line" stroke-width="1.5"/>`;const[sx,sy]=P(sel);
+ w.forEach((v,j)=>{if(j===sel)return;const[x,y]=P(j);s+=`<path d="M${sx} ${sy}Q${cx} ${cy} ${x} ${y}" class="arc-att" style="stroke-width:${(1+v*18).toFixed(1)}px;opacity:${(.16+.84*v/mx).toFixed(2)}"/>`});
+ tk.forEach((t,i)=>{const[x,y,a]=P(i),c=Math.cos(a),sn=Math.sin(a),lx=cx+(R+15)*c,ly=cy+(R+15)*sn+4+(sn>.6?7:0),anc=Math.abs(c)<.3?'middle':(c>0?'start':'end');
+  s+=`<g data-i="${i}" tabindex="0" role="button" aria-label="Show where ${U.esc(t)} looks"><circle cx="${x}" cy="${y}" r="22" fill="transparent"/><circle cx="${x}" cy="${y}" r="${i===sel?9:6}" class="${i===sel?'f-att':'f-card s-ink'}" stroke-width="1.5"/><text x="${lx}" y="${ly}" text-anchor="${anc}" class="t-tok"${i===sel?' font-weight="700"':''}>${U.esc(t)}</text>`;
+  if(i!==sel&&w[i]>=.04){const px=cx+(R-26)*c,py=cy+(R-26)*sn+4;s+=`<text x="${px}" y="${py}" text-anchor="middle" class="t-s t-b">${Math.round(w[i]*100)}%</text>`}
+  s+='</g>'});
+ sv.innerHTML=s;
+ const ord=w.map((v,j)=>[v,j]).filter(p=>p[1]!==sel).sort((p,q)=>q[0]-p[0]);
+ out.innerHTML=`“${U.esc(tk[sel])}” takes <b>${Math.round(ord[0][0]*100)}%</b> from “${U.esc(tk[ord[0][1]])}” and ${Math.round(ord[1][0]*100)}% from “${U.esc(tk[ord[1][1]])}”.`+(sel===7?(end==='tired'?' Animals get tired, so “it” is the animal.':' Streets are wide, so “it” is the street.'):'')}
+const pick=e=>{const g=e.target.closest('[data-i]');if(!g)return;sel=+g.dataset.i;draw();if(e.type==='keydown'){const ng=sv.querySelector(`[data-i="${sel}"]`);if(ng)ng.focus()}};
+sv.addEventListener('click',pick);sv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
+U.seg(U.$('#tblEnd'),d=>{end=d.end;draw()});new ResizeObserver(()=>draw()).observe(sv);draw();
+}catch(e){console.error('table',e)}})();
+</script>
+
+<script>
+/* the idea: meaning moves */
+(()=>{try{
+const sv=U.$('#mapSvg'),out=U.$('#mapOut');
+const PTS={river:[-.8,-.5],water:[-.88,-.12],shore:[-.58,-.78],boat:[-.95,-.72],fish:[-.5,-.12],picnic:[-.24,-.88],money:[.66,.46],loan:[.84,.18],cash:[.52,.74],account:[.88,.62],deposit:[.42,.28],walked:[.36,-.88]};
+const B0=[.02,.04];
+const S=[{s:'We had a picnic on the bank of the river.',w:{river:.52,picnic:.12},t:'Pulled toward the river words: this “bank” is a riverbank.'},{s:'She went to the bank to ask for a loan.',w:{loan:.55},t:'Pulled toward the money words: this “bank” lends money.'},{s:'I walked to the bank.',w:{walked:.18},t:'No strong clue, so “bank” stays in between, just as a reader would.'}];
+let k=0,M=null,tm=0;
+const pos=i=>{let[x,y]=B0;for(const[key,v]of Object.entries(S[i].w)){x+=1.25*v*(PTS[key][0]-B0[0]);y+=1.25*v*(PTS[key][1]-B0[1])}return[x,y]};
+function arrows(i){if(!M)return'';const{sx,sy}=M,[bx,by]=pos(i);let s='';for(const[key,v]of Object.entries(S[i].w)){const[x,y]=PTS[key];s+=`<line x1="${sx(x)}" y1="${sy(y)}" x2="${sx(bx)}" y2="${sy(by)}" class="s-att" stroke-width="${(1.5+v*10).toFixed(1)}" stroke-linecap="round" opacity=".5"/>`}return s}
+function say(){out.innerHTML=`<i>${S[k].s}</i> ${S[k].t}`}
+function draw(){const[W,H]=U.box(sv);if(W<60)return;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);const pad=36,sx=v=>W/2+v*(W/2-pad),sy=v=>H/2-v*(H/2-pad);M={sx,sy};
+ const ex=W/2-pad,ey=H/2-pad,w=S[k].w;let s='';
+ s+=`<ellipse cx="${sx(-.66)}" cy="${sy(-.44)}" rx="${ex*.36}" ry="${ey*.5}" class="f-ffn" opacity=".14"/><ellipse cx="${sx(.68)}" cy="${sy(.46)}" rx="${ex*.34}" ry="${ey*.42}" class="f-sft" opacity=".16"/>`;
+ s+=`<text x="${sx(-.66)}" y="${sy(.13)}" text-anchor="middle" class="t-s t-b">river sense</text><text x="${sx(.68)}" y="${sy(.95)}" text-anchor="middle" class="t-s t-b">money sense</text>`;
+ for(const[key,[x,y]]of Object.entries(PTS)){const used=key in w,r=x>.3||x<-.75;s+=`<circle cx="${sx(x)}" cy="${sy(y)}" r="${used?6:4}" class="${used?'f-ink':'f-old'}"/><text x="${sx(x)+(r?-8:8)}" y="${sy(y)+4}" text-anchor="${r?'end':'start'}" class="t-s${used?' t-b':''}">${key}</text>`}
+ s+=`<g id="mapArr">${arrows(k)}</g>`;
+ s+=`<circle cx="${sx(B0[0])}" cy="${sy(B0[1])}" r="9" fill="none" class="s-att" stroke-width="2" stroke-dasharray="3 3"/><text x="${sx(B0[0])}" y="${sy(B0[1])-16}" text-anchor="middle" class="t-s">“bank” alone</text>`;
+ const[bx,by]=pos(k);s+=`<g id="mapBank" style="transform:translate(${sx(bx)}px,${sy(by)}px)"><circle r="11" class="f-att"/><text y="-17" text-anchor="middle" class="t-tok" font-weight="700">bank</text></g>`;
+ sv.innerHTML=s;say()}
+U.seg(U.$('#mapSeg'),d=>{k=+d.k;const g=U.$('#mapBank'),a=U.$('#mapArr');if(!g||!M){draw();return}const[bx,by]=pos(k);g.style.transform=`translate(${M.sx(bx)}px,${M.sy(by)}px)`;a.innerHTML=arrows(k);say();clearTimeout(tm);tm=setTimeout(draw,800)});
+new ResizeObserver(()=>draw()).observe(sv);draw();
+}catch(e){console.error('map',e)}})();
+</script>
+
+<script>
+/* what it unlocked */
+(()=>{try{
+U.fig('d1Svg',(W,H)=>{const n=8,cs=Math.min((H-48)/n,(W-150)/n,22),x0=Math.max(8,(W-n*cs-120)/2),y0=4;let s='<defs><marker id="d1a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" class="f-ink"/></marker></defs>';
+ for(let r=0;r<n;r++){for(let c=0;c<=r;c++)s+=`<rect x="${(x0+c*cs+1).toFixed(1)}" y="${(y0+r*cs+1).toFixed(1)}" width="${(cs-2).toFixed(1)}" height="${(cs-2).toFixed(1)}" rx="2.5" class="f-sft" style="opacity:${c===r?1:.45}"/>`;
+  s+=`<path d="M${x0+n*cs+8} ${y0+r*cs+cs/2}h24" class="s-ink" stroke-width="1.3" marker-end="url(#d1a)"/><rect x="${x0+n*cs+38}" y="${y0+r*cs+3}" width="${Math.min(70,cs*3)}" height="${cs-6}" rx="3" class="f-att"/>`}
+ s+=`<text x="${x0}" y="${y0+n*cs+20}" class="t-s">each row sees only the words before it</text><text x="${x0}" y="${y0+n*cs+38}" class="t-s t-b">8 guesses, graded in 1 pass</text>`;
+ return s});
+const D=[['Transformer (big)','2017',213e6],['GPT-1','2018',117e6],['BERT-Large','2018',340e6],['GPT-2','2019',1.5e9],['GPT-3','2020',175e9],['PaLM','2022',540e9]];
+U.$('#sizeBars').innerHTML=D.map(([n,y,p],i)=>`<span class="lab">${n} <span>${y}</span></span><span><i class="${i?'':'t17'}" style="width:${Math.max(2,(Math.log10(p)-8)/4*100).toFixed(1)}%"></i></span><span class="val">${p>=1e9?(p/1e9)+'B':(p/1e6)+'M'}</span>`).join('');
+U.fig('ctxSvg',(W,H)=>{const l=12,r=W-92,t=26,b=H-36,X=p=>l+(r-l)*Math.log10(p)/3,Lt=p=>2.2+3.3*p**-.35,Ll=p=>Lt(p<=60?p:60*(p/60)**.15),Y=v=>t+(b-t)*(5.5-v)/3.3;
+ let s=`<line x1="${l}" x2="${r}" y1="${b}" y2="${b}" class="s-line"/>`;
+ [1,10,100,1000].forEach(p=>s+=`<text x="${X(p)}" y="${b+18}" text-anchor="${p===1?'start':'middle'}" class="t-s">${p.toLocaleString('en-US')}</text>`);
+ let a='',c='';for(let i=0;i<=60;i++){const p=10**(i/20);a+=(i?'L':'M')+X(p).toFixed(1)+' '+Y(Lt(p)).toFixed(1);c+=(i?'L':'M')+X(p).toFixed(1)+' '+Y(Ll(p)).toFixed(1)}
+ s+=`<path d="${c}" fill="none" class="s-old" stroke-width="3"/><path d="${a}" fill="none" class="s-att" stroke-width="3"/>`;
+ s+=`<text x="${r+6}" y="${Y(Ll(1000))+4}" class="t-s t-b">LSTM</text><text x="${r+6}" y="${Y(Lt(1000))+4}" class="t-s t-b">Transformer</text>`;
+ s+=`<text x="${r}" y="14" text-anchor="end" class="t-s">prediction error, lower is better</text><text x="${r}" y="${b+34}" text-anchor="end" class="t-s">position of the word in the passage</text>`;
+ return s});
+}catch(e){console.error('doors',e)}})();
+</script>
+
+<script>
+/* why 2017: timeline */
+(()=>{try{
+const BEF=[[1986,'Backpropagation popularised for training neural networks (Rumelhart, Hinton, Williams)'],[1990,'Simple recurrent networks read text one word at a time (Elman)'],[1991,'Why recurrent networks forget: vanishing gradients (Hochreiter; Bengio et al., 1994)'],[1997,'LSTM adds a protected memory lane (Hochreiter, Schmidhuber)'],[2007,'CUDA makes GPUs programmable for general maths'],[2012,'AlexNet, trained on two GPUs, wins ImageNet'],[2013,'word2vec turns words into vectors'],[2014,'Sequence-to-sequence translation; attention (Bahdanau, Cho, Bengio); the Adam optimiser'],[2015,'Residual connections let very deep networks train (He et al.)'],[2016,'Layer normalisation; Google Translate goes neural with 8 + 8 LSTM layers; attention-only sentence matching (Parikh, Uszkoreit et al.)'],[2017,'June: “Attention Is All You Need”']];
+const AFT=[[2018,'GPT-1 (117M) and BERT (340M): pretrain on raw text, then adapt'],[2019,'GPT-2 (1.5B) writes coherent paragraphs'],[2020,'Scaling laws (Jan); GPT-3, 175B, learns tasks from examples in the prompt (May); Vision Transformer (Oct)'],[2022,'InstructGPT, tuned with human feedback (Mar); ChatGPT (30 Nov)']];
+const li=a=>a.map(([y,t])=>`<li><b>${y}</b><span>${t}</span></li>`).join('');
+U.$('#evBefore').innerHTML=li(BEF);U.$('#evAfter').innerHTML=li(AFT);
+const ev=[[1986,1],[1990,1],[1991,1],[1994,1],[1997,1],[2007,1],[2012,1],[2013,1],[2014,3],[2015,1],[2016,3],[2017.45,1],[2018,2],[2019,1],[2020,3],[2022,2]];
+U.fig('tlSvg',(W,H)=>{const l=12,r=W-12,y0=1985,y1=2023.5,X=y=>l+(r-l)*(y-y0)/(y1-y0),mid=H*.48;
+ const dens=y=>ev.reduce((s,[e,c])=>s+c*Math.exp(-((y-e)**2)/(2*.9**2)),0),pts=[];for(let i=0;i<=260;i++){const y=y0+(y1-y0)*i/260;pts.push([X(y),2+dens(y)*7,y])}
+ const pre=pts.filter(p=>p[2]<=2017.5),post=pts.filter(p=>p[2]>=2017.4);
+ const area=a=>'M'+a.map(p=>`${p[0].toFixed(1)} ${(mid-p[1]).toFixed(1)}`).join('L')+'L'+a.slice().reverse().map(p=>`${p[0].toFixed(1)} ${(mid+p[1]).toFixed(1)}`).join('L')+'Z';
+ const xt=X(2017.45);let s=`<path d="${area(pre)}" class="f-old" opacity=".8"/><path d="${area(post)}" class="f-att"/>`;
+ s+=`<line x1="${xt}" x2="${xt}" y1="8" y2="${H-28}" class="s-ink" stroke-width="1.5"/><text x="${xt-6}" y="16" text-anchor="end" class="t-s t-b">Transformer, June 2017</text>`;
+ [1990,2000,2010,2020].forEach(y=>s+=`<text x="${X(y)}" y="${H-8}" text-anchor="middle" class="t-s">${y}</text>`);
+ s+=`<text x="${X(1987)}" y="${mid-14}" class="t-s">${W>520?'thin for decades':''}</text>`;
+ return s});
+}catch(e){console.error('timeline',e)}})();
+</script>
+
+<script>
+/* reason 1: the recipe */
+(()=>{try{
+const ING=[['att','Attention (2014)'],['pos','Position stamps'],['res','Residual connections (2015)'],['norm','Layer normalisation (2016)'],['scale','Scaling by √d'],['gpu','Thousands of GPU cores'],['data','Billions of words of text']];
+const NOTE={att:'No attention: you are back to a recurrent network. It learns more slowly and gets stuck higher.',pos:'No position stamps: word order is invisible, so it levels off higher.',res:'No residual connections: a deep stack barely learns, because the signal can’t reach the lower layers.',norm:'No layer normalisation: numbers drift, the loss spikes, then the run blows up.',scale:'No √d scaling: the softmax saturates and learning starts slowly.',gpu:'No GPUs: the same run takes about 50 times longer. This window shows only its first 2%.',data:'Too little text: training loss keeps falling, but the dashed held-out loss turns up. It memorises instead of learning.'};
+const on=Object.fromEntries(ING.map(([k])=>[k,true]));
+U.$('#recChips').innerHTML=ING.map(([k,t])=>`<label class="chip"><input type="checkbox" data-k="${k}" checked> ${t}</label>`).join('');
+const notes=U.$('#recNotes');
+function curve(){const tr=[],va=[];let dead=-1;for(let i=0;i<=160;i++){const t=i/160,tt=on.gpu?t:t*.02;let fl=2,tau=.16;if(!on.att){fl=2.8;tau=.34}if(!on.pos)fl+=.75;if(!on.scale)tau*=2.4;let L=fl+6*Math.exp(-tt/tau);if(!on.res)L=8-(8-L)*.12;if(!on.norm){if(tt>.06)L+=.45*Math.sin(tt*95)*Math.min(1,(tt-.06)*5);if(tt>.36)L+=(tt-.36)*28}if(L>=8.6&&dead<0)dead=t;L=Math.min(8.6,L);tr.push([t,L]);const V=on.data?L+.18:(tt>.2?L+.18+3.4*(tt-.2)**1.25:L+.18);va.push([t,Math.min(8.6,V)])}return{tr,va,dead}}
+const draw=U.fig('recSvg',(W,H)=>{const l=44,r=W-10,t=12,b=H-30,X=v=>l+(r-l)*v,Y=v=>t+(b-t)*(8.6-v)/7.1,{tr,va,dead}=curve();
+ let s=`<line x1="${l}" x2="${r}" y1="${b}" y2="${b}" class="s-line"/><line x1="${l}" x2="${l}" y1="${t}" y2="${b}" class="s-line"/>`;
+ s+=`<text x="${l}" y="${b+20}" class="t-s">start</text><text x="${r}" y="${b+20}" text-anchor="end" class="t-s">${on.gpu?'end of the run':'2% of the run'}</text><text x="${l-6}" y="${t+10}" text-anchor="end" class="t-s">high</text><text x="${l-6}" y="${b}" text-anchor="end" class="t-s">low</text>`;
+ const P=a=>'M'+a.map(p=>`${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('L');
+ s+=`<path d="${P(va)}" fill="none" class="s-ffn" stroke-width="2" stroke-dasharray="6 5"/><path d="${P(tr)}" fill="none" class="s-att" stroke-width="3.2"/>`;
+ if(dead>=0)s+=`<text x="${Math.min(X(dead)+6,r-60)}" y="${t+16}" class="t-s t-b">blew up</text>`;
+ s+=`<text x="${l+8}" y="${t+10}" class="t-s">loss</text>`;
+ return s});
+function upd(){const off=ING.filter(([k])=>!on[k]).map(([k])=>k);notes.innerHTML=off.length?off.map(k=>`<li>${NOTE[k]}</li>`).join(''):'<li>All seven in place: a smooth fall. Most of these ingredients were less than four years old in 2017.</li>';draw()}
+U.$('#recChips').addEventListener('change',e=>{const k=e.target.dataset.k;if(k){on[k]=e.target.checked;upd()}});upd();
+}catch(e){console.error('recipe',e)}})();
+</script>
+
+<script>
+/* reason 2: word order */
+(()=>{try{
+const E={dog:[.9,-.2,.4,.1,-.5,.3],bites:[-.3,.8,.1,-.6,.2,.5],man:[.2,.1,-.7,.6,.4,-.3]};
+const PE=p=>[0,1,2].flatMap(i=>{const f=1/10**(i/1.5);return[Math.sin(p*f),Math.cos(p*f)]}).map(v=>v*.8);
+const A=['dog','bites','man'],Bs=['man','bites','dog'],cb=U.$('#ordPos');
+function outFor(seq,usePos){const X=seq.map((w,p)=>E[w].map((v,i)=>v+(usePos?PE(p)[i]:0))),q=X[seq.indexOf('dog')],w=U.softmax(X.map(x=>x.reduce((s,v,i)=>s+v*q[i],0)/Math.sqrt(6)));return q.map((_,i)=>X.reduce((s,x,j)=>s+w[j]*x[i],0))}
+const strip=o=>o.map(v=>{const p=Math.min(1,Math.abs(v)/1.1);return`<i style="background:color-mix(in srgb,${v>=0?'var(--att)':'var(--ffn)'} ${(12+p*88).toFixed(0)}%,var(--card))"></i>`}).join('');
+const sent=(seq,usePos)=>seq.map((w,p)=>`<span>${w}${usePos?`<sub>${p+1}</sub>`:''}</span>`).join('');
+function upd(){const p=cb.checked,a=outFor(A,p),b=outFor(Bs,p),d=Math.sqrt(a.reduce((s,v,i)=>s+(v-b[i])**2,0));
+ U.$('#ordA').innerHTML=sent(A,p);U.$('#ordB').innerHTML=sent(Bs,p);U.$('#ordAs').innerHTML=strip(a);U.$('#ordBs').innerHTML=strip(b);
+ U.$('#ordV').textContent=d<1e-9?'Identical. Without positions, “dog bites man” and “man bites dog” look exactly the same.':`Different (distance ${d.toFixed(2)}). Now the order shows up in the numbers.`}
+cb.addEventListener('change',upd);upd();
+}catch(e){console.error('order',e)}})();
+</script>
+
+<script>
+/* reason 3: hardware */
+(()=>{try{
+const P=U.$('#hwP'),Pv=U.$('#hwPv'),out=U.$('#hwOut');const n=512,d=512,L=2000;
+const Tr=p=>n*(Math.ceil(d*d/p)+L),Tt=p=>Math.ceil((4*n*d*d+2*n*n*d)/p)+6*L;
+const draw=U.fig('hwSvg',(W,H)=>{const l=46,r=W-96,t=14,b=H-38,X=e=>l+(r-l)*e/5,Y=v=>t+(b-t)*(9.1-Math.log10(v))/5.1;
+ let s=`<line x1="${l}" x2="${r}" y1="${b}" y2="${b}" class="s-line"/>`;
+ ['1','10','100','1k','10k','100k'].forEach((lb,e)=>s+=`<text x="${X(e)}" y="${b+18}" text-anchor="middle" class="t-s">${lb}</text>`);
+ s+=`<text x="${l-6}" y="${t+10}" text-anchor="end" class="t-s">slow</text><text x="${l-6}" y="${b}" text-anchor="end" class="t-s">fast</text>`;
+ let a='',c='';for(let i=0;i<=100;i++){const e=i/20,p=10**e;a+=(i?'L':'M')+X(e).toFixed(1)+' '+Y(Tr(p)).toFixed(1);c+=(i?'L':'M')+X(e).toFixed(1)+' '+Y(Tt(p)).toFixed(1)}
+ s+=`<path d="${a}" fill="none" class="s-old" stroke-width="3"/><path d="${c}" fill="none" class="s-att" stroke-width="3"/>`;
+ s+=`<text x="${r+6}" y="${Y(Tr(1e5))+4}" class="t-s t-b">Recurrent</text><text x="${r+6}" y="${Y(Tt(1e5))+4}" class="t-s t-b">Transformer</text>`;
+ const e=+P.value,p=10**e;s+=`<line x1="${X(e)}" x2="${X(e)}" y1="${t}" y2="${b}" class="s-ink" stroke-dasharray="3 4"/><circle cx="${X(e)}" cy="${Y(Tr(p))}" r="5.5" class="f-old"/><circle cx="${X(e)}" cy="${Y(Tt(p))}" r="5.5" class="f-att"/>`;
+ s+=`<text x="${r}" y="${b+34}" text-anchor="end" class="t-s">processor cores, log scale</text>`;
+ return s});
+function upd(){const p=Math.max(1,Math.round(10**+P.value)),r=Tr(p)/Tt(p),ps=p.toLocaleString('en-US');Pv.textContent=ps;
+ out.innerHTML=r>=1?`With ${ps} cores the Transformer layer finishes <b>${r.toFixed(r<10?1:0)}× sooner</b>.`:`With ${ps} ${p===1?'core':'cores'} the Transformer layer is <b>${(1/r).toFixed(1)}× slower</b>.`;draw()}
+P.addEventListener('input',upd);upd();
+}catch(e){console.error('hw',e)}})();
+</script>
+
+<script>
+/* reason 4: data */
+(()=>{try{
+const R=U.$('#dataN'),Rv=U.$('#dataNv'),out=U.$('#dataOut');
+const qb=e=>.8*(1-Math.exp(-Math.max(0,e-2)/1.6)),qt=e=>.97*(1-Math.exp(-Math.max(0,e-3.4)/2));
+const draw=U.fig('dataSvg',(W,H)=>{const l=46,r=W-104,t=14,b=H-38,X=e=>l+(r-l)*(e-3)/7,Y=v=>b-(b-t)*v;
+ let s=`<line x1="${l}" x2="${r}" y1="${b}" y2="${b}" class="s-line"/>`;
+ [[3,'1k'],[6,'1M'],[9,'1B']].forEach(([e,lb])=>s+=`<text x="${X(e)}" y="${b+18}" text-anchor="middle" class="t-s">${lb}</text>`);
+ s+=`<text x="${l-6}" y="${t+10}" text-anchor="end" class="t-s">good</text><text x="${l-6}" y="${b}" text-anchor="end" class="t-s">poor</text>`;
+ [[Math.log10(1.3e6),'ImageNet'],[Math.log10(3e8),'JFT-300M']].forEach(([e,lb])=>s+=`<line x1="${X(e)}" x2="${X(e)}" y1="${t}" y2="${b}" class="s-line" stroke-dasharray="2 4"/><text x="${X(e)+4}" y="${b-8}" class="t-s">${lb}</text>`);
+ let a='',c='';for(let i=0;i<=140;i++){const e=3+7*i/140;a+=(i?'L':'M')+X(e).toFixed(1)+' '+Y(qb(e)).toFixed(1);c+=(i?'L':'M')+X(e).toFixed(1)+' '+Y(qt(e)).toFixed(1)}
+ s+=`<path d="${a}" fill="none" class="s-old" stroke-width="3"/><path d="${c}" fill="none" class="s-att" stroke-width="3"/>`;
+ s+=`<text x="${r+6}" y="${Y(qt(10))+4}" class="t-s t-b">Transformer</text><text x="${r+6}" y="${Y(qb(10))+4}" class="t-s t-b">Built-in</text><text x="${r+6}" y="${Y(qb(10))+20}" class="t-s t-b">assumptions</text>`;
+ const e=+R.value;s+=`<line x1="${X(e)}" x2="${X(e)}" y1="${t}" y2="${b}" class="s-ink" stroke-dasharray="3 4"/><circle cx="${X(e)}" cy="${Y(qb(e))}" r="5.5" class="f-old"/><circle cx="${X(e)}" cy="${Y(qt(e))}" r="5.5" class="f-att"/>`;
+ s+=`<text x="${r}" y="${b+34}" text-anchor="end" class="t-s">training examples, log scale</text>`;
+ return s});
+function upd(){const e=+R.value,v=10**e;Rv.textContent=U.big(v);out.innerHTML=qt(e)>qb(e)?`At ${U.big(v)} examples the Transformer <b>leads</b>.`:`At ${U.big(v)} examples the design with built-in assumptions <b>leads</b>.`;draw()}
+R.addEventListener('input',upd);upd();
+}catch(e){console.error('data',e)}})();
+</script>
+
+<script>
+/* weeds: architecture figure */
+(()=>{try{
+U.fig('archSvg',(W,H)=>{
+ const narrow=W<470,bw=Math.min(300,W-(narrow?60:160)),cx=narrow?(W-16)/2:Math.min(W/2+30,W-bw/2-50),x=cx-bw/2,fs=bw<250?13:14.5,k=H/640,Y=v=>v*k;
+ let s='<defs><marker id="aa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="f-ink"/></marker></defs>';
+ const box=(y,h,c,label,href)=>`<a href="${href}"><rect x="${x}" y="${Y(y)}" width="${bw}" height="${Y(h)}" rx="10" class="bx-${c}" stroke-width="1.6"/><text x="${cx}" y="${Y(y+h/2)+5}" text-anchor="middle" class="t-h nohalo" style="font-size:${fs}px">${label}</text></a>`;
+ const up=(y1,y2)=>`<line x1="${cx}" x2="${cx}" y1="${Y(y1)}" y2="${Y(y2)+3}" class="s-ink" stroke-width="1.5" marker-end="url(#aa)"/>`;
+ const bypass=(y1,y2)=>`<path d="M${cx} ${Y(y1)}H${x+bw+18}V${Y(y2)}H${x+bw+4}" fill="none" class="s-ink" stroke-width="1.5" marker-end="url(#aa)"/>`;
+ ['The','cat','sat','on'].forEach((t,i)=>{const tx=x+bw*(i+.5)/4,tw=Math.min(54,bw/4-8);s+=`<rect x="${tx-tw/2}" y="${Y(602)}" width="${tw}" height="26" rx="7" class="chip-on"/><text x="${tx}" y="${Y(602)+18}" text-anchor="middle" class="t-tok nohalo">${t}</text>`});
+ s+=up(598,568)+box(530,38,'emb','Token embedding','#w-pos')+up(530,506);
+ const py=Y(492);s+=`<circle cx="${cx}" cy="${py}" r="13" class="f-card s-ink" stroke-width="1.6"/><path d="M${cx-7} ${py}h14M${cx} ${py-7}v14" class="s-ink" stroke-width="1.8"/>`;
+ if(!narrow&&x>90){const wx=x-70;s+=`<a href="#w-pos"><path d="M${wx} ${py}q7-13 14 0t14 0t14 0t14 0" fill="none" class="s-emb" stroke-width="2.4"/><text x="${wx+28}" y="${py+24}" text-anchor="middle" class="t-s">position</text></a><line x1="${wx+60}" x2="${cx-16}" y1="${py}" y2="${py}" class="s-ink" stroke-width="1.5" marker-end="url(#aa)"/>`}
+ else{const wx=x+bw-60;s+=`<a href="#w-pos"><path d="M${wx} ${py}q7-13 14 0t14 0t14 0t14 0" fill="none" class="s-emb" stroke-width="2.4"/><text x="${wx+28}" y="${py+24}" text-anchor="middle" class="t-s">position</text></a><line x1="${wx-4}" x2="${cx+16}" y1="${py}" y2="${py}" class="s-ink" stroke-width="1.5" marker-end="url(#aa)"/>`}
+ s+=up(479,458)+`<rect x="${x-16}" y="${Y(150)}" width="${bw+50}" height="${Y(308)}" rx="18" fill="none" class="s-ink" stroke-width="1.4"/>`;
+ s+=up(458,428)+bypass(446,352)+box(386,42,'att','Masked multi-head attention','#w-attn')+up(386,366)+box(338,28,'nrm','Add &amp; norm','#w-res');
+ s+=up(338,298)+bypass(318,220)+box(256,42,'ffn','Feed-forward','#w-ffn')+up(256,234)+box(206,28,'nrm','Add &amp; norm','#w-res');
+ s+=up(206,132)+box(98,34,'lin','Linear','#w-train')+up(98,78)+box(44,34,'sft','Softmax','#w-train')+up(44,24);
+ s+=`<text x="${cx}" y="${Y(14)}" text-anchor="middle" class="t-s t-b">next-token probabilities</text>`;
+ if(!narrow&&x>110)s+=`<text x="${x-34}" y="${Y(300)}" text-anchor="end" class="f-ink" style="font:700 30px 'STIX Two Text',Georgia,serif">×N</text><text x="${x-34}" y="${Y(300)+22}" text-anchor="end" class="t-s">6 in 2017</text><text x="${x-34}" y="${Y(300)+40}" text-anchor="end" class="t-s">96 in GPT-3</text>`;
+ else s+=`<text x="${x-6}" y="${Y(150)+22}" class="t-s t-b">×N layers: 6 in 2017, 96 in GPT-3</text>`;
+ return s});
+}catch(e){console.error('arch',e)}})();
+</script>
+
+<script>
+/* positions: sinusoids and RoPE */
+(()=>{try{
+const can=U.$('#peCan'),P=U.$('#peP'),Pv=U.$('#pePv'),D=64,NP=100,ROWS=32;
+const pe=(p,i)=>{const kk=Math.floor(i/2),f=1/10000**(2*kk/D);return i%2?Math.cos(p*f):Math.sin(p*f)};
+function drawPE(){const[W,H]=U.box(can);if(W<20||H<20)return;const dpr=Math.min(2,window.devicePixelRatio||1);can.width=Math.round(W*dpr);can.height=Math.round(H*dpr);const c=can.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
+ const A=U.rgb('--att'),Bc=U.rgb('--ffn'),C=U.rgb('--card'),cw=W/NP,ch=H/ROWS;
+ for(let p=0;p<NP;p++)for(let i=0;i<ROWS;i++){const v=pe(p,2*i),t=Math.abs(v)*.92,T=v>=0?A:Bc;c.fillStyle=`rgb(${C.map((x,j)=>Math.round(x+(T[j]-x)*t)).join(',')})`;c.fillRect(p*cw,i*ch,cw+.6,ch+.6)}
+ const p=+P.value;c.strokeStyle=`rgb(${U.rgb('--ink').join(',')})`;c.lineWidth=2.5;c.strokeRect(p*cw+1.25,1.25,Math.max(3,cw-2.5),H-2.5)}
+const drawSim=U.fig('simSvg',(W,H)=>{const p=+P.value,l=8,r=W-8,t=26,b=H-22,X=q=>l+(r-l)*q/(NP-1),sim=q=>{let s=0;for(let i=0;i<D;i++)s+=pe(p,i)*pe(q,i);return s/(D/2)},Yv=v=>b-(b-t)*(v+.3)/1.3;
+ let path='';for(let q=0;q<NP;q++)path+=(q?'L':'M')+X(q).toFixed(1)+' '+Yv(sim(q)).toFixed(1);
+ return `<line x1="${l}" x2="${r}" y1="${Yv(0)}" y2="${Yv(0)}" class="s-line"/><path d="${path}" fill="none" class="s-emb" stroke-width="2.6"/><circle cx="${X(p)}" cy="${Yv(1)}" r="5" class="f-ink"/><text x="${l}" y="14" class="t-s">how alike position ${p}'s stamp is to every other position</text><text x="${l}" y="${H-4}" class="t-s">position 0</text><text x="${r}" y="${H-4}" text-anchor="end" class="t-s">99</text>`});
+function upd(){Pv.textContent=P.value;drawPE();drawSim()}
+P.addEventListener('input',upd);new ResizeObserver(()=>drawPE()).observe(can);U.theme.push(drawPE);upd();
+}catch(e){console.error('pe',e)}})();
+
+(()=>{try{
+const M=U.$('#ropeM'),N=U.$('#ropeN'),Mv=U.$('#ropeMv'),Nv=U.$('#ropeNv'),out=U.$('#ropeOut'),q0=[1.7,.4],k0=[1.25,1.2],th=18*Math.PI/180;
+const rot=(v,a)=>[v[0]*Math.cos(a)-v[1]*Math.sin(a),v[0]*Math.sin(a)+v[1]*Math.cos(a)];
+const draw=U.fig('ropeSvg',(W,H)=>{const m=+M.value,n=+N.value,q=rot(q0,m*th),kv=rot(k0,n*th),cx=W/2,cy=H/2,S=(Math.min(W,H)/2-30)/1.9,P=v=>[cx+v[0]*S,cy-v[1]*S];
+ let s='<defs><marker id="rq" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8z" class="f-att"/></marker><marker id="rk" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8z" class="f-ffn"/></marker></defs>';
+ s+=`<circle cx="${cx}" cy="${cy}" r="${1.75*S}" fill="none" class="s-line"/><line x1="${cx-1.9*S}" x2="${cx+1.9*S}" y1="${cy}" y2="${cy}" class="s-line"/><line x1="${cx}" x2="${cx}" y1="${cy-1.9*S}" y2="${cy+1.9*S}" class="s-line"/>`;
+ const aq=Math.atan2(q[1],q[0]),ak=Math.atan2(kv[1],kv[0]);let d=aq-ak;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;const r0=.5*S,pa=[cx+r0*Math.cos(ak),cy-r0*Math.sin(ak)],pb=[cx+r0*Math.cos(ak+d),cy-r0*Math.sin(ak+d)];
+ s+=`<path d="M${pa[0].toFixed(1)} ${pa[1].toFixed(1)}A${r0} ${r0} 0 0 ${d>0?0:1} ${pb[0].toFixed(1)} ${pb[1].toFixed(1)}" fill="none" class="s-ink" stroke-width="1.6"/>`;
+ const[qx,qy]=P(q),[kx,ky]=P(kv);
+ s+=`<line x1="${cx}" y1="${cy}" x2="${kx}" y2="${ky}" class="s-ffn" stroke-width="4" stroke-linecap="round" marker-end="url(#rk)"/><line x1="${cx}" y1="${cy}" x2="${qx}" y2="${qy}" class="s-att" stroke-width="4" stroke-linecap="round" marker-end="url(#rq)"/>`;
+ s+=`<text x="${qx+(q[0]>=0?10:-10)}" y="${qy+(q[1]>=0?-8:16)}" text-anchor="${q[0]>=0?'start':'end'}" class="t-s t-b">query at ${m}</text><text x="${kx+(kv[0]>=0?10:-10)}" y="${ky+(kv[1]>=0?-8:16)}" text-anchor="${kv[0]>=0?'start':'end'}" class="t-s t-b">key at ${n}</text>`;
+ return s});
+function upd(){const m=+M.value,n=+N.value,q=rot(q0,m*th),kv=rot(k0,n*th),dot=q[0]*kv[0]+q[1]*kv[1],ang=Math.acos(Math.max(-1,Math.min(1,dot/Math.hypot(...q)/Math.hypot(...kv))))*180/Math.PI;Mv.textContent=m;Nv.textContent=n;
+ out.innerHTML=`Positions ${Math.abs(m-n)} apart · angle between them ${ang.toFixed(0)}° · q·k = <b>${dot.toFixed(2)}</b>`;draw()}
+M.addEventListener('input',upd);N.addEventListener('input',upd);
+U.$('#ropeShift').addEventListener('click',()=>{const m=+M.value,n=+N.value,s=Math.max(m,n)<20?1:-Math.min(m,n);M.value=m+s;N.value=n+s;upd()});upd();
+}catch(e){console.error('rope',e)}})();
+</script>
+
+<script>
+/* attention: drag the query, the matrix, the formula */
+(()=>{try{
+const T=['the','cat','sat','because','it','was','tired'];
+const K=[[-1.02,.3],[.96,.66],[-.18,-1.14],[-.9,-.66],[.3,.42],[.18,-.78],[1.14,-.3]];
+const Q0=[1.75,1.2],IT=4,R=2.2,sc=1/Math.SQRT2;let q=Q0.slice();
+const LOG=[[2,1.5,0,0,0,0,0],[1.8,2,1,0,.3,0,.6],[.2,2.2,1.2,.4,.1,0,.2],[0,.6,1.6,1.4,.8,.4,1],null,[0,.6,.2,.2,2,1,1.4],[0,1.6,.4,.4,1.8,.8,1]];
+const COLS=['#f6b779','#9ccbe6','#f4bccb','#b9e1c4','#ffd36e','#d2bfe3','#a6d8db'];
+const sv=U.$('#qkSvg'),rows=U.$('#qkRows'),blend=U.$('#qkBlend'),sum=U.$('#qkSum'),mask=U.$('#matMask'),msv=U.$('#matSvg');let G=null;
+const dots=()=>K.map(k=>k[0]*q[0]+k[1]*q[1]),weights=()=>U.softmax(dots().map(v=>v*sc));
+function drawPlane(){const[W,H]=U.box(sv);if(W<60)return;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);const cx=W/2,cy=H/2,S=(Math.min(W,H)/2-28)/R;G={cx,cy,S};
+ const P=v=>[cx+v[0]*S,cy-v[1]*S],w=weights(),top=w.indexOf(Math.max(...w));
+ let s='<defs><marker id="qa" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8z" class="f-att"/></marker><marker id="ka" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8z" class="f-ffn"/></marker></defs>';
+ for(let g=-2;g<=2;g++){const[a]=P([g,0]),[,b]=P([0,g]);s+=`<line x1="${a}" x2="${a}" y1="${cy-R*S}" y2="${cy+R*S}" class="s-line"${g?'':' stroke-width="1.6"'}/><line y1="${b}" y2="${b}" x1="${cx-R*S}" x2="${cx+R*S}" class="s-line"${g?'':' stroke-width="1.6"'}/>`}
+ const k=K[top],t=(q[0]*k[0]+q[1]*k[1])/(k[0]*k[0]+k[1]*k[1]),[qx,qy]=P(q),[px,py]=P([k[0]*t,k[1]*t]);
+ s+=`<line x1="${qx}" y1="${qy}" x2="${px}" y2="${py}" class="s-ink" stroke-dasharray="3 4" opacity=".6"/>`;
+ K.forEach((kk,i)=>{const[x,y]=P(kk);s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" class="s-ffn" stroke-width="${i===top?3.6:2.2}" stroke-linecap="round" marker-end="url(#ka)" opacity="${i===top?1:.7}"/><text x="${x+(kk[0]>=0?8:-8)}" y="${y+(kk[1]>=0?-6:15)}" text-anchor="${kk[0]>=0?'start':'end'}" class="t-tok"${i===top?' font-weight="700"':''}>${T[i]}</text>`});
+ s+=`<line x1="${cx}" y1="${cy}" x2="${qx}" y2="${qy}" class="s-att" stroke-width="4" stroke-linecap="round"/><circle cx="${qx}" cy="${qy}" r="12" class="f-att" style="stroke:var(--card);stroke-width:3;cursor:grab"/><text x="${qx}" y="${qy-19}" text-anchor="middle" class="t-s t-b">query of “it”</text>`;
+ sv.innerHTML=s}
+function drawRows(){const d=dots(),w=weights(),top=w.indexOf(Math.max(...w));
+ rows.innerHTML=T.map((t,i)=>`<tr${i===top?' class="top"':''}><td class="tok">${t}</td><td>${d[i].toFixed(2)}</td><td>${(d[i]*sc).toFixed(2)}</td><td class="w"><span class="wb"><span class="tr"><i style="width:${(w[i]*100).toFixed(1)}%"></i></span><span>${Math.round(w[i]*100)}%</span></span></td></tr>`).join('');
+ blend.innerHTML=w.map((v,i)=>`<span style="width:${(v*100).toFixed(2)}%;background:${COLS[i]}">${v>.11?T[i]:''}</span>`).join('');
+ const ord=w.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).slice(0,3);sum.innerHTML='new “it” = '+ord.map(([v,i])=>`${v.toFixed(2)} × value(${T[i]})`).join(' + ')+' + …'}
+function drawMat(){const[W,H]=U.box(msv);if(W<60)return;msv.setAttribute('viewBox',`0 0 ${W} ${H}`);const n=7,lw=74,th=66,cs=Math.min((W-lw-8)/n,(H-th-8)/n),x0=lw,y0=th,m=mask.checked;let s='';
+ for(let i=0;i<n;i++){let lg=i===IT?dots().map(v=>v*sc):LOG[i].slice();if(m)lg=lg.map((v,j)=>j>i?-Infinity:v);const w=U.softmax(lg);
+  s+=`<text x="${x0-8}" y="${y0+i*cs+cs/2+5}" text-anchor="end" class="t-tok"${i===IT?' font-weight="700"':''}>${T[i]}</text>`;
+  for(let j=0;j<n;j++){const x=x0+j*cs,y=y0+i*cs;if(m&&j>i){s+=`<rect x="${x+1}" y="${y+1}" width="${cs-2}" height="${cs-2}" rx="4" class="f-cell"/><path d="M${x+6} ${y+cs-6}L${x+cs-6} ${y+6}" class="s-line" stroke-width="1.5"/>`;continue}
+   s+=`<rect x="${x+1}" y="${y+1}" width="${cs-2}" height="${cs-2}" rx="4" class="f-att" style="opacity:${(.07+.93*w[j]).toFixed(3)}"/>`;
+   if(cs>=34)s+=`<text x="${x+cs/2}" y="${y+cs/2+5}" text-anchor="middle" class="t-s nohalo" style="${w[j]>.42?'fill:#16171b':''}">${Math.round(w[j]*100)}</text>`}}
+ T.forEach((t,j)=>{const x=x0+j*cs+cs/2;s+=`<text x="${x+4}" y="${y0-8}" transform="rotate(-45 ${x+4} ${y0-8})" class="t-tok">${t}</text>`});
+ s+=`<rect x="${x0}" y="${y0+IT*cs}" width="${n*cs}" height="${cs}" rx="5" fill="none" class="s-ink" stroke-width="2"/>`;
+ msv.innerHTML=s}
+const all=()=>{drawPlane();drawRows();drawMat()};
+function setQ(e){if(!G)return;const r=sv.getBoundingClientRect();let x=(e.clientX-r.left-G.cx)/G.S,y=-(e.clientY-r.top-G.cy)/G.S;const L=Math.hypot(x,y);if(L>R){x*=R/L;y*=R/L}q=[x,y];all()}
+let drag=false;sv.setAttribute('tabindex','0');sv.setAttribute('aria-label','Query plane: drag, or use arrow keys to move the query');
+sv.addEventListener('pointerdown',e=>{drag=true;try{sv.setPointerCapture(e.pointerId)}catch(_){}setQ(e)});
+sv.addEventListener('pointermove',e=>{if(drag)setQ(e)});
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>sv.addEventListener(t,()=>{drag=false}));
+sv.addEventListener('keydown',e=>{const d={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(!d)return;e.preventDefault();q=[q[0]+d[0],q[1]+d[1]];const L=Math.hypot(...q);if(L>R)q=q.map(v=>v*R/L);all()});
+U.$('#qkReset').addEventListener('click',()=>{q=Q0.slice();all()});mask.addEventListener('change',drawMat);
+new ResizeObserver(()=>drawPlane()).observe(sv);new ResizeObserver(()=>drawMat()).observe(msv);all();
+const F=U.$('#formula'),FP=U.$('#fparts');
+const hl=p=>{for(const el of[...F.querySelectorAll('[data-p]'),...FP.querySelectorAll('[data-p]')])el.classList.toggle('on',el.dataset.p===p)};
+for(const el of[F,FP]){el.addEventListener('mouseover',e=>{const t=e.target.closest('[data-p]');if(t)hl(t.dataset.p)});el.addEventListener('mouseleave',()=>hl(''));el.addEventListener('click',e=>{const t=e.target.closest('[data-p]');if(t)hl(t.dataset.p)})}
+}catch(e){console.error('qk',e)}})();
+</script>
+
+<script>
+/* attention: shapes, sqrt d, heads */
+(()=>{try{
+const R=U.$('#shpN'),Rv=U.$('#shpNv'),out=U.$('#shpOut');
+const draw=U.fig('shpSvg',(W,H)=>{const n=+R.value,px=v=>v===512?110:v===64?16:Math.max(8,v*5.4),cy=(H-44)/2+2;
+ const items=[{t:'X',r:n,c:512,k:'emb'},'×',{t:'W_Q',r:512,c:64,k:'lin'},'=',{t:'Q',r:n,c:64,k:'att'},'×',{t:'Kᵀ',r:64,c:n,k:'ffn'},'=',{t:'scores',r:n,c:n,k:'att',hot:1},'softmax, ×',{t:'V',r:n,c:64,k:'ffn'},'=',{t:'out',r:n,c:64,k:'sft'}];
+ let x=12,s='';for(const it of items){if(typeof it==='string'){const w=it.length>2?it.length*7.4+14:28;s+=`<text x="${x+w/2}" y="${cy+5}" text-anchor="middle" class="t-s t-b">${it}</text>`;x+=w;continue}
+  const w=px(it.c),h=px(it.r);s+=`<rect x="${x}" y="${cy-h/2}" width="${w}" height="${h}" rx="3" class="bx-${it.k}" style="stroke-width:${it.hot?3:1.5}px"/><text x="${x+w/2}" y="${H-24}" text-anchor="middle" class="t-tok" font-weight="700">${it.t}</text><text x="${x+w/2}" y="${H-6}" text-anchor="middle" class="t-s">${it.r}×${it.c}</text>`;x+=w+14}
+ return s});
+function upd(){const n=+R.value;Rv.textContent=n;out.innerHTML=`The score table has ${n} × ${n} = <b>${n*n}</b> entries, for every head in every layer. Double the text to ${2*n} tokens and it holds <b>${4*n*n}</b>.`;draw()}
+R.addEventListener('input',upd);upd();
+}catch(e){console.error('shp',e)}})();
+
+(()=>{try{
+const Dr=U.$('#sdD'),Dv=U.$('#sdDv'),out=U.$('#sdOut');let seed=11;const DS=[2,4,8,16,32,64,128,256,512,1024];
+const gauss=r=>{let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())};
+function data(){const d=DS[+Dr.value-1],r=U.rng(seed*7919+d),q=Array.from({length:d},()=>gauss(r)),sc=Array.from({length:8},()=>{let s=0;for(let i=0;i<d;i++)s+=gauss(r)*q[i];return s});return{d,sc,raw:U.softmax(sc),scl:U.softmax(sc.map(v=>v/Math.sqrt(d)))}}
+const draw=U.fig('sdSvg',(W,H)=>{const{raw,scl}=data(),gw=(W-24)/2,b=H-30,t=30;let s='';
+ [[raw,'without scaling',0],[scl,'with ÷ √d',1]].forEach(([w,lab,g])=>{const x0=8+g*(gw+8),bw=gw/8;s+=`<text x="${x0}" y="16" class="t-s t-b">${lab}</text><line x1="${x0}" x2="${x0+gw}" y1="${b}" y2="${b}" class="s-line"/>`;
+  w.forEach((v,j)=>{const h=Math.max(1,(b-t)*v);s+=`<rect x="${(x0+j*bw+2).toFixed(1)}" y="${(b-h).toFixed(1)}" width="${Math.max(2,bw-4).toFixed(1)}" height="${h.toFixed(1)}" rx="2.5" class="${g?'f-att':'f-old'}"/>`});
+  s+=`<text x="${x0}" y="${b+20}" class="t-s">top weight ${Math.round(Math.max(...w)*100)}%</text>`});
+ return s});
+function upd(){const{d,sc}=data();Dv.textContent=d;const mean=sc.reduce((a,b)=>a+b,0)/8,sd=Math.sqrt(sc.reduce((a,b)=>a+(b-mean)**2,0)/8);out.innerHTML=`At d = ${d}, these raw scores spread about <b>${sd.toFixed(1)}</b> (√d is ${Math.sqrt(d).toFixed(1)}). Dividing by √d brings the spread back to about 1 at any width.`;draw()}
+Dr.addEventListener('input',upd);U.$('#sdNew').addEventListener('click',()=>{seed++;upd()});upd();
+}catch(e){console.error('sd',e)}})();
+
+(()=>{try{
+const Hr=U.$('#hsH'),Hv=U.$('#hsHv'),out=U.$('#hsOut'),HS=[1,2,4,8,16,32],C=['--att','--ffn','--emb','--sft','--nrm','--lin'];
+const draw=U.fig('hsSvg',(W,H)=>{const h=HS[+Hr.value],w=(W-4)/h;let s='';for(let i=0;i<h;i++)s+=`<rect x="${(2+i*w).toFixed(1)}" y="12" width="${Math.max(1,w-2).toFixed(1)}" height="40" rx="4" style="fill:var(${C[i%6]});opacity:.85"/>`;s+=`<text x="2" y="${H-12}" class="t-s">512 numbers per token</text><text x="${W-2}" y="${H-12}" text-anchor="end" class="t-s t-b">${h} × ${512/h}</text>`;return s});
+function upd(){const h=HS[+Hr.value];Hv.textContent=h;out.innerHTML=`<b>${h}</b> ${h===1?'head':'heads'} of <b>${512/h}</b> numbers each. Same total cost, ${h===1?'one question':h+' different questions'} per word.`;draw()}
+Hr.addEventListener('input',upd);upd();
+}catch(e){console.error('hs',e)}})();
+
+(()=>{try{
+const T=['The','animal',"didn't",'cross','the','street','because','it','was','too','tired'];
+const HD=[{t:'Head A: looks one word back',c:'ffn',e:T.map((_,i)=>i?[i,i-1,1]:null).filter(Boolean)},{t:'Head B: links a pronoun to its noun',c:'att',e:[[7,1,1],[7,5,.25]]},{t:'Head C: links verbs to who and what',c:'emb',e:[[3,1,1],[3,5,.8],[2,1,.55],[10,1,.7]]},{t:'Head D: parks on the first word when nothing fits',c:'old',e:T.map((_,i)=>i?[i,0,.45]:null).filter(Boolean)}];
+U.$('#heads').innerHTML=HD.map((h,k)=>`<div><h4>${h.t}</h4><div class="fig"><svg id="hd${k}"></svg></div></div>`).join('');
+HD.forEach((h,k)=>U.fig('hd'+k,(W,Hh)=>{const m=8,sp=(W-2*m)/T.length,X=i=>m+sp*(i+.5),base=Hh-74;let s='';
+ h.e.forEach(([i,j,w])=>{const a=Math.min(i,j),b=Math.max(i,j),rx=(X(b)-X(a))/2,ry=Math.min(base-10,rx*.8);s+=`<path d="M${X(a).toFixed(1)} ${base}A${rx.toFixed(1)} ${ry.toFixed(1)} 0 0 1 ${X(b).toFixed(1)} ${base}" fill="none" class="s-${h.c}" style="stroke-width:${(1.2+w*3).toFixed(1)}px;opacity:${(.35+.65*w).toFixed(2)}"/>`});
+ T.forEach((t,i)=>s+=`<circle cx="${X(i).toFixed(1)}" cy="${base}" r="2.5" class="f-ink"/><text x="${(X(i)+4).toFixed(1)}" y="${base+15}" text-anchor="end" transform="rotate(-45 ${(X(i)+4).toFixed(1)} ${base+15})" class="t-tok" style="font-size:13px">${U.esc(t)}</text>`);
+ h.e.forEach(([i])=>s+=`<circle cx="${X(i).toFixed(1)}" cy="${base}" r="4.5" class="f-${h.c}"/>`);
+ return s}));
+}catch(e){console.error('heads',e)}})();
+</script>
+
+<script>
+/* add and norm, feed-forward, parameters */
+(()=>{try{
+U.fig('strSvg',(W,H)=>{const sw=Math.min(84,W*.22),sx=Math.max(16,W*.1),top=30,bot=H-28,cxs=sx+sw/2;let s='<defs><marker id="sa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" class="f-ink"/></marker></defs>';
+ s+=`<rect x="${sx}" y="${top}" width="${sw}" height="${bot-top}" rx="${sw/2}" class="f-nrm" opacity=".45"/><line x1="${cxs}" x2="${cxs}" y1="${bot-8}" y2="${top+10}" class="s-ink" stroke-width="1.6" marker-end="url(#sa)"/>`;
+ s+=`<text x="${cxs}" y="${top-10}" text-anchor="middle" class="t-s t-b">residual stream</text><text x="${cxs}" y="${H-6}" text-anchor="middle" class="t-s">tokens enter</text>`;
+ const L=[['Attention','att'],['Feed-forward','ffn'],['Attention','att'],['Feed-forward','ffn']],gap=(bot-top-30)/L.length;
+ L.forEach(([n,c],i)=>{const y=bot-20-(i+.5)*gap,bx=sx+sw+44,bw=Math.min(140,W-bx-8);
+  s+=`<path d="M${sx+sw-6} ${y+14}C${sx+sw+18} ${y+14} ${bx-22} ${y+8} ${bx-2} ${y+8}" fill="none" class="s-ink" stroke-width="1.4" marker-end="url(#sa)"/>`;
+  s+=`<path d="M${bx} ${y-8}C${bx-22} ${y-8} ${sx+sw+18} ${y-16} ${cxs+12} ${y-16}" fill="none" class="s-ink" stroke-width="1.4" marker-end="url(#sa)"/>`;
+  s+=`<rect x="${bx}" y="${y-19}" width="${bw}" height="38" rx="9" class="bx-${c}" stroke-width="1.5"/><text x="${bx+bw/2}" y="${y+5}" text-anchor="middle" class="t-s t-b nohalo">${n}</text>`;
+  s+=`<circle cx="${cxs}" cy="${y-16}" r="9" class="f-card s-ink" stroke-width="1.5"/><path d="M${cxs-5} ${y-16}h10M${cxs} ${y-21}v10" class="s-ink" stroke-width="1.7"/>`});
+ if(W>330)s+=`<text x="${sx+sw+46}" y="${top+4}" class="t-s">each one reads, then adds</text>`;
+ return s});
+const Lr=U.$('#resL'),Lv=U.$('#resLv'),on=U.$('#resOn'),out=U.$('#resOut');
+const g=(L,l)=>on.checked?.995**(L-l):.8**(L-l);
+const draw=U.fig('resSvg',(W,H)=>{const L=+Lr.value,l0=8,r0=W-8,t=10,b=H-28,bw=(r0-l0)/L;let s='';
+ for(let l=1;l<=L;l++){const h=Math.max(.6,(b-t)*g(L,l));s+=`<rect x="${(l0+(l-1)*bw+.5).toFixed(1)}" y="${(b-h).toFixed(1)}" width="${Math.max(.8,bw-1).toFixed(1)}" height="${h.toFixed(1)}" class="${on.checked?'f-nrm':'f-old'}"/>`}
+ s+=`<line x1="${l0}" x2="${r0}" y1="${b}" y2="${b}" class="s-line"/><text x="${l0}" y="${b+18}" class="t-s">layer 1</text><text x="${r0}" y="${b+18}" text-anchor="end" class="t-s">top, layer ${L}</text>`;return s});
+function upd(){const L=+Lr.value,v=g(L,1);Lv.textContent=L;out.innerHTML=`Signal reaching layer 1: <b>${v>=.01?Math.round(v*100)+'%':U.sci(v,1)}</b>.${on.checked?' The express lane keeps it alive.':' The bottom layers learn almost nothing.'}`;draw()}
+Lr.addEventListener('input',upd);on.addEventListener('change',upd);upd();
+U.fig('lnSvg',(W,H)=>{const v=[3.1,-.4,5.2,1,-2.2,4.4,.3,2.6],m=v.reduce((a,b)=>a+b)/8,sd=Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/8),z=v.map(x=>(x-m)/sd),gw=(W-24)/2,mid=(H-24)/2+4,k=(mid-8)/5.5;let s='';
+ [[v,'before',0],[z,'after: mean 0, spread 1',1]].forEach(([a,lab,j])=>{const x0=8+j*(gw+8),bw=gw/8;s+=`<line x1="${x0}" x2="${x0+gw}" y1="${mid}" y2="${mid}" class="s-line"/>`;a.forEach((x,i)=>{const h=x*k;s+=`<rect x="${(x0+i*bw+2).toFixed(1)}" y="${(h>=0?mid-h:mid).toFixed(1)}" width="${Math.max(2,bw-4).toFixed(1)}" height="${Math.max(1,Math.abs(h)).toFixed(1)}" rx="2" class="${j?'f-nrm':'f-old'}"/>`});s+=`<text x="${x0}" y="${H-4}" class="t-s t-b">${lab}</text>`});return s});
+}catch(e){console.error('res',e)}})();
+
+(()=>{try{
+U.fig('ffnSvg',(W,H)=>{const toks=['the','cat','sat'],cw=W/3,ys=[H-56,H/2-4,44];let s=`<text x="${W/2}" y="20" text-anchor="middle" class="t-s t-b">${W<520?'one network, each token alone':'512 → 2,048 → 512: one network, applied to each token on its own'}</text>`;
+ toks.forEach((t,k)=>{const cx=cw*(k+.5),wm=Math.min(cw-50,210),L=[4,12,4],nodes=L.map((c,li)=>Array.from({length:c},(_,i)=>[cx-wm/2+wm*(i+.5)/c,ys[li]]));
+  for(let li=0;li<2;li++)for(const a of nodes[li])for(const b of nodes[li+1])s+=`<line x1="${a[0].toFixed(1)}" y1="${a[1]}" x2="${b[0].toFixed(1)}" y2="${b[1]}" class="s-ffn" stroke-width=".9" opacity=".35"/>`;
+  nodes.forEach((ns,li)=>ns.forEach(([x,y])=>s+=`<circle cx="${x.toFixed(1)}" cy="${y}" r="${li===1?4:6}" class="${li===1?'f-ffn':'f-card s-ink'}" stroke-width="1.4"/>`));
+  s+=`<text x="${cx}" y="${H-18}" text-anchor="middle" class="t-tok" font-weight="700">${t}</text>`;
+  if(k===0&&cx-wm/2>56){const lx=cx-wm/2-10;s+=`<text x="${lx}" y="${ys[0]+4}" text-anchor="end" class="t-s">512</text><text x="${lx}" y="${ys[1]+4}" text-anchor="end" class="t-s">2,048</text><text x="${lx}" y="${ys[2]+4}" text-anchor="end" class="t-s">512</text>`}});
+ return s});
+const Lr=U.$('#pmL'),Dr=U.$('#pmD'),Tr=U.$('#pmT'),DW=[128,256,384,512,768,1024,1280,1600,2048,2560,4096,5120,6144,8192,12288,16384],TK=[1e9,1e10,3e10,1e11,3e11,1e12,2e12,5e12,1.5e13],V=50257;let C=2048,pub='175 billion, 3.14 × 10²³ FLOPs';
+const F=x=>x>=1e12?(x/1e12).toFixed(2)+' trillion':x>=1e9?(x/1e9).toFixed(x>=1e11?1:2)+' billion':x>=1e6?(x/1e6).toFixed(1)+' million':Math.round(x).toLocaleString('en-US');
+function upd(){const L=+Lr.value,d=DW[+Dr.value],D=TK[+Tr.value],att=4*L*d*d,ffn=8*L*d*d,emb=V*d+C*d,N=att+ffn+emb,FL=6*N*D,days=FL/(1000*147e12)/86400,gb=N*2/1e9;
+ U.$('#pmLv').textContent=L;U.$('#pmDv').textContent=d.toLocaleString('en-US');U.$('#pmTv').textContent=U.big(D);U.$('#pmTotal').textContent=F(N);U.$('#pmPub').textContent='weights'+(pub?` · published: ${pub}`:'');
+ U.$('#pmBar').innerHTML=[[att,'att'],[ffn,'ffn'],[emb,'emb']].map(([v,c])=>`<span style="width:${(v/N*100).toFixed(2)}%;background:var(--${c})"></span>`).join('');
+ U.$('#pmOut').innerHTML=`<span>Attention weights</span><span>${F(att)}</span><span>Feed-forward weights</span><span>${F(ffn)}</span><span>Token and position tables</span><span>${F(emb)}</span><span>Memory at 2 bytes per weight</span><span>${gb>=1000?(gb/1000).toFixed(1)+' TB':gb>=10?gb.toFixed(0)+' GB':gb.toFixed(1)+' GB'}</span><span>Training compute, 6 × weights × tokens</span><span>${U.sci(FL,2)} FLOPs</span><span>On 1,000 GPUs at 147 trillion FLOP/s each</span><span>${days<1?Math.max(.1,days*24).toFixed(1)+' hours':days<10?days.toFixed(1)+' days':Math.round(days).toLocaleString('en-US')+' days'}</span>`}
+[Lr,Dr,Tr].forEach(x=>x.addEventListener('input',()=>{pub='';upd()}));
+U.$('#pmPre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Lr.value=b.dataset.l;Dr.value=DW.indexOf(+b.dataset.d);C=+b.dataset.c;const t=+b.dataset.t;if(t)Tr.value=TK.indexOf(t*1e9);pub={'12':'124 million','48':'1.5 billion','96':'175 billion'}[b.dataset.l]+(t?', 3.14 × 10²³ FLOPs':'');upd()});
+upd();
+}catch(e){console.error('pm',e)}})();
+</script>
+
+<script>
+/* training, generation */
+(()=>{try{
+const sv=U.$('#csSvg'),out=U.$('#csOut'),T=['The','cat','sat','on','the','mat'],Yt=['cat','sat','on','the','mat','.'],P=[.08,.21,.46,.38,.55,.62];let mode='tf',lit=new Set([0,1,2,3,4,5]),timer=0,to=0;
+function draw(){const[W,H]=U.box(sv);if(W<60)return;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);const n=6,lw=52,rw=Math.min(180,W*.38),cs=Math.min(40,(W-lw-rw-16)/n,(H-74)/n),x0=lw,y0=62;let s='';
+ T.forEach((t,j)=>{const x=x0+j*cs+cs/2+4;s+=`<text x="${x}" y="${y0-8}" transform="rotate(-40 ${x} ${y0-8})" class="t-tok">${t}</text>`});
+ s+=`<text x="${x0+n*cs+14}" y="${y0-12}" class="t-s t-b">must predict</text>`;
+ for(let i=0;i<n;i++){const on=lit.has(i),y=y0+i*cs;s+=`<text x="${x0-8}" y="${y+cs/2+5}" text-anchor="end" class="t-s">pos ${i+1}</text>`;
+  for(let j=0;j<n;j++){const x=x0+j*cs;s+=j<=i?`<rect x="${x+1.5}" y="${y+1.5}" width="${cs-3}" height="${cs-3}" rx="4" class="f-sft" style="opacity:${on?(j===i?1:.5):.12}"/>`:`<rect x="${x+1.5}" y="${y+1.5}" width="${cs-3}" height="${cs-3}" rx="4" class="f-cell"/>`}
+  const rx=x0+n*cs+14,bm=Math.max(20,rw-96);s+=`<text x="${rx}" y="${y+cs/2+5}" class="t-tok"${on?' font-weight="700"':' opacity=".4"'}>${Yt[i]}</text>`;
+  if(on)s+=`<rect x="${rx+42}" y="${y+cs/2-6}" width="${Math.max(2,bm*P[i]).toFixed(1)}" height="12" rx="3" class="f-att"/><text x="${rx+48+bm*P[i]}" y="${y+cs/2+5}" class="t-s">${Math.round(P[i]*100)}%</text>`}
+ sv.innerHTML=s}
+const Lavg=P.reduce((s,p)=>s-Math.log(p),0)/6;
+function say(done){out.innerHTML=!done?'Grading…':mode==='tf'?`6 predictions graded in <b>one parallel pass</b>. Average loss ${Lavg.toFixed(2)}.`:`6 predictions, <b>6 steps in a row</b>, each waiting for the one before. Average loss ${Lavg.toFixed(2)}.`}
+function run(){clearInterval(timer);clearTimeout(to);if(U.reduce){lit=new Set([0,1,2,3,4,5]);draw();say(1);return}lit=new Set();draw();say(0);
+ if(mode==='tf'){to=setTimeout(()=>{lit=new Set([0,1,2,3,4,5]);draw();say(1)},380);return}
+ let k=0;timer=setInterval(()=>{lit.add(k);k++;draw();if(k>=6){clearInterval(timer);say(1)}},420)}
+U.seg(U.$('#csMode'),d=>{mode=d.m;run()});U.$('#csGo').addEventListener('click',run);new ResizeObserver(()=>draw()).observe(sv);draw();say(1);
+}catch(e){console.error('causal',e)}})();
+
+(()=>{try{
+const sv=U.$('#kvSvg'),out=U.$('#kvOut'),ALL=['The','cat','sat','on','the','mat','and','purred','.'],START=3;let t=START;
+function draw(){const[W,H]=U.box(sv);if(W<60)return;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);const n=ALL.length,sp=(W-16)/n,X=i=>8+sp*(i+.5),cw=Math.min(sp-5,64),ty=36,ky=H-74,vy=H-44,qi=t-1;let s='';
+ for(let i=0;i<t;i++)s+=`<path d="M${X(qi).toFixed(1)} ${ty+14}Q${((X(qi)+X(i))/2).toFixed(1)} ${ty+70} ${X(i).toFixed(1)} ${ky-12}" fill="none" class="s-att" stroke-width="1.6" opacity=".7"/>`;
+ for(let i=0;i<n;i++){const has=i<t,isNew=i===qi;s+=`<rect x="${(X(i)-cw/2).toFixed(1)}" y="${ty-14}" width="${cw.toFixed(1)}" height="28" rx="7" class="${has?'chip-on':'chip-off'}${isNew?' chip-key':''}"/><text x="${X(i).toFixed(1)}" y="${ty+5}" text-anchor="middle" class="t-tok nohalo${has?'':' t-dim'}" style="font-size:${sp<44?11.5:13.5}px">${has?U.esc(ALL[i]):'·'}</text>`;
+  if(has)s+=`<rect x="${(X(i)-cw/2).toFixed(1)}" y="${ky-12}" width="${cw.toFixed(1)}" height="22" rx="5" class="bx-ffn" stroke-width="1.2"/><text x="${X(i).toFixed(1)}" y="${ky+4}" text-anchor="middle" class="t-s t-b nohalo">K</text><rect x="${(X(i)-cw/2).toFixed(1)}" y="${vy-12}" width="${cw.toFixed(1)}" height="22" rx="5" class="bx-sft" stroke-width="1.2"/><text x="${X(i).toFixed(1)}" y="${vy+4}" text-anchor="middle" class="t-s t-b nohalo">V</text>`}
+ s+=`<text x="8" y="${H-8}" class="t-s">the cache: one key and one value kept per token</text>`;
+ sv.innerHTML=s}
+const intro='Prompt: “The cat sat”. Press the button to write the next token.';
+function say(){out.innerHTML=t>=ALL.length?`Done: “${ALL.slice(0,-1).join(' ')}.” Each step reused the cache instead of starting over.`:`Wrote “${U.esc(ALL[t-1])}”. The next step compares one new query with <b>${t}</b> cached keys. Without the cache it would recompute all <b>${t*(t+1)/2}</b> query-key pairs.`}
+U.$('#kvNext').addEventListener('click',()=>{if(t<ALL.length){t++;draw();say()}});
+U.$('#kvReset').addEventListener('click',()=>{t=START;draw();out.textContent=intro});
+new ResizeObserver(()=>draw()).observe(sv);draw();out.textContent=intro;
+}catch(e){console.error('kv',e)}})();
+</script>
+
+<script>
+/* induction heads */
+(()=>{try{
+const sv=U.$('#indSvg'),out=U.$('#indOut'),SEQ=[['Mr','Dursley','was','proud','.','He','waved','at','Mr'],['zq','7b','vex','9k','oo','qa','zq']];let k=0,step=3;
+const MSG=['The last token is “{A}”. What comes next? Press Next step.','Layer 1, a previous-token head: every token attends to the one just before it and copies a note, “I came after X”.','Layer 2, the induction head: the last “{A}” asks, which token has a note saying it came after “{A}”? It finds “{B}”.','Copy: the head passes “{B}” forward, and the model predicts “{B}”. Pattern found, used, from the prompt alone.'];
+function draw(){const[W,H]=U.box(sv);if(W<60)return;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);const T=SEQ[k],n=T.length,last=n-1,A=T[last],src=T.indexOf(A),B=T[src+1];
+ const m=8,sp=(W-2*m)/(n+1),X=i=>m+sp*(i+.5),need=Math.max(...T.map(t=>t.length))*7.8+12,rot=need>sp-4,cw=Math.min(sp-6,80),ty=rot?H-120:H-96;let s='';
+ if(step>=1)for(let i=1;i<n;i++){s+=`<path d="M${X(i).toFixed(1)} ${ty+16}Q${((X(i)+X(i-1))/2).toFixed(1)} ${ty+42} ${X(i-1).toFixed(1)} ${ty+16}" fill="none" class="s-ffn" stroke-width="1.8" opacity=".8"/>`;if(!rot)s+=`<text x="${X(i).toFixed(1)}" y="${ty+54}" text-anchor="middle" class="t-s">after ${U.esc(T[i-1])}</text>`}
+ if(step>=2)for(let j=0;j<last;j++){const strong=j===src+1,rx=(X(last)-X(j))/2;s+=`<path d="M${X(j).toFixed(1)} ${ty-16}A${rx.toFixed(1)} ${Math.min(ty-34,rx*.7).toFixed(1)} 0 0 1 ${X(last).toFixed(1)} ${ty-16}" fill="none" class="s-lin" style="stroke-width:${strong?5:1.2}px;opacity:${strong?1:.3}"/>`}
+ T.forEach((t,i)=>{const hl=(step>=2&&i===src+1)||i===last,cls='chip-on'+(hl?' chip-lin':'');
+  if(!rot)s+=`<rect x="${(X(i)-cw/2).toFixed(1)}" y="${ty-15}" width="${cw.toFixed(1)}" height="30" rx="8" class="${cls}"/><text x="${X(i).toFixed(1)}" y="${ty+5}" text-anchor="middle" class="t-tok nohalo"${hl?' font-weight="700"':''}>${U.esc(t)}</text>`;
+  else s+=`<circle cx="${X(i).toFixed(1)}" cy="${ty}" r="7" class="${cls}"/><text x="${(X(i)+4).toFixed(1)}" y="${ty+22}" text-anchor="end" transform="rotate(-42 ${(X(i)+4).toFixed(1)} ${ty+22})" class="t-tok"${hl?' font-weight="700"':''}>${U.esc(t)}</text>`});
+ const px=X(n),pl=step>=3?U.esc(B):'?';
+ if(!rot)s+=`<rect x="${(px-cw/2).toFixed(1)}" y="${ty-15}" width="${cw.toFixed(1)}" height="30" rx="8" fill="none" class="s-lin" stroke-width="2" stroke-dasharray="4 4"/><text x="${px.toFixed(1)}" y="${ty+5}" text-anchor="middle" class="t-tok" font-weight="700">${pl}</text>`;
+ else s+=`<circle cx="${px.toFixed(1)}" cy="${ty}" r="9" fill="none" class="s-lin" stroke-width="2" stroke-dasharray="3 3"/><text x="${(px+4).toFixed(1)}" y="${ty+22}" text-anchor="end" transform="rotate(-42 ${(px+4).toFixed(1)} ${ty+22})" class="t-tok" font-weight="700">${pl}</text>`;
+ if(step>=3){const sx=rot?X(src+1):X(src+1)+cw/2-7,ex=rot?px:px-cw/2+7,by=rot?H-8:ty+82;s+=`<path d="M${sx.toFixed(1)} ${ty+(rot?10:16)}V${by}H${ex.toFixed(1)}V${ty+(rot?11:17)}" fill="none" class="s-lin" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ia)"/>`}
+ s='<defs><marker id="ia" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" class="f-lin"/></marker></defs>'+s;
+ sv.innerHTML=s;out.textContent=MSG[step].replaceAll('{A}',A).replaceAll('{B}',B)}
+U.$('#indStep').addEventListener('click',()=>{step=step>=3?1:step+1;draw()});
+U.$('#indReset').addEventListener('click',()=>{step=0;draw()});
+U.seg(U.$('#indSeq'),d=>{k=+d.s;step=3;draw()});new ResizeObserver(()=>draw()).observe(sv);draw();
+}catch(e){console.error('ind',e)}})();
+</script>
+
+<script>
+/* scorecard and the price */
+(()=>{try{
+const R=U.$('#scN'),Rv=U.$('#scNv'),body=U.$('#scBody'),note=U.$('#scNote'),NS=[16,64,256,512,1024,4096,32768,131072],d=512,kk=3;
+const f=x=>x>=1e6?U.sci(x,1):Math.round(x).toLocaleString('en-US');
+function upd(){const n=NS[+R.value],ns=n.toLocaleString('en-US');Rv.textContent=ns;
+ const rows=[['Self-attention','n²·d',n*n*d,'1',1,'1',1],['Recurrent','n·d²',n*d*d,'n',n,'n',n],['Convolution','k·n·d²',kk*n*d*d,'1',1,'log₃ n',Math.log(n)/Math.log(3)]],b0=Math.min(...rows.map(r=>r[2])),b2=Math.min(...rows.map(r=>r[6]));
+ body.innerHTML=rows.map(r=>`<tr><td><b style="font-size:18px">${r[0]}</b></td><td class="${r[2]===b0?'best':''}"><b>${f(r[2])}</b><small>${r[1]}</small></td><td class="${r[4]===1?'best':''}"><b>${r[4].toLocaleString('en-US')}</b><small>${r[3]}</small></td><td class="${r[6]===b2?'best':''}"><b>${r[6]%1?r[6].toFixed(1):r[6].toLocaleString('en-US')}</b><small>${r[5]}</small></td></tr>`).join('');
+ note.innerHTML=n<d?`At n = ${ns}, below the width d = 512, attention even does <b>less arithmetic</b> than recurrence. That was true of most sentences in 2017.`:n===d?`At n = d = 512 the arithmetic is equal, and attention still needs <b>1 step instead of 512</b>.`:`At n = ${ns}, attention does ${Math.round(n/d)}× the arithmetic of recurrence, but in <b>1 step instead of ${ns}</b>.`}
+R.addEventListener('input',upd);upd();
+}catch(e){console.error('sc',e)}})();
+
+(()=>{try{
+const R=U.$('#prN'),Rv=U.$('#prNv'),out=U.$('#prOut'),NS=[1000,4000,8000,32000,128000,256000,1000000];
+const draw=U.fig('prSvg',(W,H)=>{const n=NS[+R.value],side=Math.min(W-20,H-20),s1=Math.max(3,side*n/1e6),x0=(W-side)/2,y0=10;let s='';
+ s+=`<rect x="${x0}" y="${y0}" width="${side}" height="${side}" rx="4" fill="none" class="s-old" stroke-width="1.5" stroke-dasharray="4 5"/><text x="${x0+side-8}" y="${y0+20}" text-anchor="end" class="t-s">1 million × 1 million</text>`;
+ s+=`<rect x="${x0}" y="${y0+side-s1}" width="${s1}" height="${s1}" rx="3" class="f-att"/>`;
+ s+=s1>side*.55?`<text x="${x0+12}" y="${y0+side-s1+26}" class="t-s t-b nohalo" style="fill:#16171b">${n.toLocaleString('en-US')}²</text>`:`<text x="${x0+s1+8}" y="${y0+side-6}" class="t-s t-b">${n.toLocaleString('en-US')}²</text>`;
+ return s});
+function upd(){const n=NS[+R.value],pairs=n*n,gb=pairs*2/1e9;Rv.textContent=n.toLocaleString('en-US')+' tokens';out.innerHTML=`<b>${U.sci(pairs,1)}</b> word pairs, for every head in every layer. Stored whole at 2 bytes each, one table would take <b>${gb>=1000?(gb/1000).toFixed(1)+' TB':gb>=1?gb.toFixed(gb<10?1:0)+' GB':Math.round(gb*1000)+' MB'}</b>.`;draw()}
+R.addEventListener('input',upd);upd();
+}catch(e){console.error('price',e)}})();
+</script>
+<div data-next style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;padding:40px 16px 0;margin:0;position:relative;z-index:1"><a href="../how-llms-work/" style="display:block;max-width:620px;margin:0 auto;padding:20px 24px 22px;border-radius:18px;background:#101828;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.3);font:400 16px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:left"><span style="display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#FFD873">Next question</span><span style="display:block;margin-top:8px;font-size:20px;line-height:1.3;font-weight:600">How does an AI chatbot write its answers?</span><span style="display:block;margin-top:12px;font-weight:600;color:#FFD873">How LLMs Work <span aria-hidden="true">&rarr;</span></span></a></div>
+<div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
+</body>
+</html>

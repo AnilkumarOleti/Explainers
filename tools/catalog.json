@@ -173,6 +173,18 @@
           "ask": "How does an AI chatbot write its answers?"
         },
         {
+          "slug": "everyone-at-once",
+          "title": "Everyone at Once",
+          "blurb": "Why the Transformer changed AI: old models read one word at a time and forgot; it lets every word look at every word at once. What was missing, why it took until 2017, and the whole machine, hands on.",
+          "artifact": "e927a7cd-1bb8-4413-8ecb-123248fa9777",
+          "ask": "Why were Transformers such a big leap, and why did it take so long?",
+          "next": {
+            "slug": "how-llms-work",
+            "title": "How LLMs Work",
+            "question": "How does an AI chatbot write its answers?"
+          }
+        },
+        {
           "slug": "missing-gauge",
           "title": "The Missing Gauge",
           "blurb": "Why AI says wrong things so confidently: a dial for how smooth an answer sounds, and none for “I don’t know”.",
