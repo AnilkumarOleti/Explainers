@@ -67,6 +67,13 @@
           "ask": "Did it actually cause that, or would it have happened anyway?"
         },
         {
+          "slug": "incrementality-test-design",
+          "title": "Incrementality Test Design",
+          "blurb": "Every launch has a ghost twin: the world where you didn't launch. Size, power and time a holdout or quasi-experiment, then run the pre-launch checks.",
+          "artifact": "a0c7513f-306f-4b43-a38a-9d75644ebdd8",
+          "ask": "How do you design a test that measures what a launch really added?"
+        },
+        {
           "slug": "sneaky-average",
           "title": "The Sneaky Average",
           "blurb": "How can the total fall when nothing got worse? Diagnosing a metric change.",

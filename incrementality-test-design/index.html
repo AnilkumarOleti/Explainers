@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Incrementality Test Design | Explainers</title>
+<meta name="description" content="Every launch has a ghost twin: the world where you didn&#x27;t launch. Size, power and time a holdout or quasi-experiment, then run the pre-launch checks.">
+<link rel="canonical" href="https://anilkumaroleti.github.io/Explainers/incrementality-test-design/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Explainers">
+<meta property="og:title" content="Incrementality Test Design">
+<meta property="og:description" content="Every launch has a ghost twin: the world where you didn&#x27;t launch. Size, power and time a holdout or quasi-experiment, then run the pre-launch checks.">
+<meta property="og:url" content="https://anilkumaroleti.github.io/Explainers/incrementality-test-design/">
+<meta property="og:image" content="https://anilkumaroleti.github.io/Explainers/incrementality-test-design/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="claude:search" content="An interactive explainer on designing incrementality tests and quasi-experiments for a live product launch. Readers drag sliders to size a holdout test, see statistical power as two overlapping bell curves, run a peeking simulator of A/A tests, fit a synthetic control twin, and tick off a pre-launch checklist with a sample ratio mismatch checker. Clean white report style with ink lines and a yellow highlight for lift. Also called an A/B test design guide, holdout test calculator, or causal inference primer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--sl:light-dark(#5b6878,#97a4b3);--ln:light-dark(#dfe3e8,#2a323b);--pan:light-dark(#f3f5f7,#171d24);--y:#ffd84a;--yi:#101418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,4.5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:1px solid var(--ln)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2{font-weight:800;line-height:1.05;margin:0 0 .35em;letter-spacing:-.015em}h1{font-size:clamp(36px,5.2vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:18px;line-height:1.25;margin:0 0 .3em}
+p{max-width:68ch;margin:.45em 0}.lede{font-size:18px;color:var(--sl)}.sub{color:var(--sl);font-size:14px}b.n{font-weight:800;font-variant-numeric:tabular-nums}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(22px,3.5vw,48px);align-items:start}
+svg{display:block;width:100%;overflow:visible}svg text{font:600 12.5px Manrope,sans-serif;fill:var(--ink)}svg .m{fill:var(--sl)}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:0}input[type=number]{font:600 16px Manrope,sans-serif;width:100%;min-height:44px;padding:0 12px;border:1.5px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{font:700 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}button.ghost{background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.key{background:var(--y);color:var(--yi);padding:18px 22px;border-radius:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0}.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ln);border-radius:8px;font-weight:600;cursor:pointer}.seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}.seg input:focus-visible+span{outline:3px solid var(--y);outline-offset:2px}
+.f{margin-bottom:10px}.fl{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:600;font-size:15px}.fl b{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:24px}
+</style>
+</head>
+<body>
+<style>
+nav.scroll{display:flex;gap:6px;padding:12px max(5vw,16px);white-space:nowrap;font-size:14px;font-weight:600}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;background:var(--pan)}
+nav.scroll a:hover{background:var(--y);color:var(--yi)}
+.hero{border-top:0;padding-top:clamp(20px,3vw,40px)}
+.read{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 6px}
+.read>div{flex:1 1 140px;padding:14px 16px;border-radius:10px;background:var(--pan)}
+.read>div.key{background:var(--y)}
+.read small{display:block;font-size:13px;font-weight:600;opacity:.8}.read strong{font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.formula{font-size:clamp(18px,2.2vw,22px);font-weight:700;margin:18px 0 6px}.formula span{background:var(--y);color:var(--yi);padding:1px 8px;border-radius:6px}
+</style>
+<nav class="scroll" aria-label="Sections">
+<a href="#twin">The ghost twin</a><a href="#build">Build the twin</a><a href="#size">Sizing</a><a href="#power">Power</a><a href="#time">Duration</a><a href="#quasi">Quasi-experiments</a><a href="#live">Live launch</a><a href="#checks">Pre-launch checks</a><a href="#doc">Design doc</a>
+</nav>
+
+<section class="band hero" id="twin"><div class="in g2">
+<div>
+<h1>Every launch has a ghost twin</h1>
+<p class="lede">The world where you <em>didn't</em> launch. You never see it, but incrementality is the gap between the two.</p>
+<p class="formula">Incremental lift = real world − <span>ghost twin</span></p>
+<div class="f" style="margin-top:18px"><div class="fl"><label for="tail">Seasonal tailwind (would have happened anyway)</label><b id="tailV">15%</b></div>
+<input type="range" id="tail" min="0" max="30" step="1" value="15"></div>
+<div class="read">
+<div><small>Before vs after says</small><strong id="naive">+0%</strong></div>
+<div class="key"><small>True incremental lift</small><strong>+5.0%</strong></div>
+</div>
+<p class="sub" id="heroNote"></p>
+</div>
+<figure style="margin:0"><svg id="hero" role="img" aria-label="Weekly metric for the real world and its ghost twin. After launch the real line sits above the ghost line; the yellow gap is the incremental lift."></svg>
+<figcaption class="sub">Example numbers. Drag the tailwind and watch the dashboard take credit for the season.</figcaption></figure>
+</div></section>
+
+<style>
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:22px}
+.way{background:var(--pan);border-radius:12px;padding:18px}
+.way svg{height:130px;margin-bottom:12px}
+.way p{font-size:15px;margin:.3em 0}.way .w{color:var(--sl)}
+.flow{display:grid;gap:10px;margin-top:28px}
+.q{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.q>div{padding:12px 14px;border-radius:10px;font-size:15px}
+.q .ask{background:var(--ink);color:var(--bg);font-weight:700}
+.q .opt{border:1.5px solid var(--ln)}.q .opt b{display:block;font-size:13px;color:var(--sl)}
+@media(max-width:640px){.q{grid-template-columns:1fr}}
+</style>
+<section class="band" id="build"><div class="in">
+<h2>Three ways to build the twin</h2>
+<p class="lede">You can't watch the ghost. You build a stand-in for it. How you build it is the whole design.</p>
+<div class="ways">
+<div class="way"><svg id="p1" viewBox="0 0 220 130" role="img" aria-label="A grid of users; a random tenth are held out as the ghost twin."></svg>
+<h3>User holdout</h3><p>Randomly keep some users on the old experience. They <em>are</em> the twin.</p><p class="w">Gold standard. Breaks when users affect each other.</p></div>
+<div class="way"><svg id="p2" viewBox="0 0 220 130" role="img" aria-label="Markets drawn as tiles; half launch, half stay as control."></svg>
+<h3>Cluster or geo split</h3><p>Randomize whole markets, categories or time blocks instead of people.</p><p class="w">Stops spillover. Fewer units, so less power.</p></div>
+<div class="way"><svg id="p3" viewBox="0 0 220 130" role="img" aria-label="Three faint donor lines blend into a dashed synthetic twin that tracks the solid treated line, then splits after launch."></svg>
+<h3>Quasi-experiment</h3><p>No randomizing allowed. Stitch a twin from markets or history that moved like yours.</p><p class="w">Always possible. Only as good as its assumptions.</p></div>
+</div>
+<div class="flow" aria-label="Decision steps">
+<div class="q"><div class="ask">Can you choose, at random, who gets the launch?</div><div class="opt"><b>No</b>Quasi-experiment ↓ <a href="#quasi">jump</a></div><div class="opt"><b>Yes</b>Next question</div></div>
+<div class="q"><div class="ask">Can the launch group change the twin's behaviour? A seller's new listings get seen by holdout buyers.</div><div class="opt"><b>Yes</b>Split by cluster, market or time</div><div class="opt"><b>No</b>User-level holdout</div></div>
+</div>
+</div></section>
+
+<style>
+#size{background:var(--pan)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(22px,3.5vw,48px);margin-top:20px}
+.ctl{background:var(--bg);border-radius:12px;padding:18px}
+.ctl h3{margin-top:6px}
+.out .key strong{display:block;font-size:clamp(40px,6vw,60px);font-weight:800;line-height:1}
+.out .key p{margin:.4em 0 0;font-size:14px;font-weight:600}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.nums div{background:var(--bg);border-radius:10px;padding:12px}
+.nums small{display:block;font-size:13px;color:var(--sl);font-weight:600}.nums strong{font-size:clamp(20px,2.6vw,28px);font-weight:800;font-variant-numeric:tabular-nums}
+.split{display:flex;height:34px;border-radius:8px;overflow:hidden;font-size:13px;font-weight:700}
+.split i{font-style:normal;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.split .h{background:var(--sl);color:var(--bg)}.split .l{flex:1;background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips span{background:var(--bg);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+#curve{height:230px;margin-top:6px}
+</style>
+<section class="band" id="size"><div class="in">
+<h2>Sizing: how many users do you need?</h2>
+<p class="lede">Four knobs decide it. The one that bites hardest: how small a lift you want to be able to see.</p>
+<div class="calc">
+<div class="ctl">
+<h3>What you measure</h3>
+<div class="seg" role="radiogroup" aria-label="Metric type">
+<label><input type="radio" name="metric" value="conv" checked><span>Conversion rate</span></label>
+<label><input type="radio" name="metric" value="rev"><span>Revenue per user</span></label>
+</div>
+<div class="f" id="fb" style="margin-top:10px"><div class="fl"><label for="base">Baseline conversion</label><b id="baseV"></b></div><input type="range" id="base" min="1" max="80" value="40"></div>
+<div class="f" id="fc" hidden style="margin-top:10px"><div class="fl"><label for="cv">Spread: std dev ÷ mean</label><b id="cvV"></b></div><input type="range" id="cv" min="0.5" max="6" step="0.1" value="3"></div>
+<div class="f"><div class="fl"><label for="mde">Smallest lift worth seeing (MDE)</label><b id="mdeV"></b></div><input type="range" id="mde" min="0.5" max="20" step="0.5" value="3"></div>
+<div class="f"><div class="fl"><label for="hold">Holdout share (the twin)</label><b id="holdV"></b></div><input type="range" id="hold" min="2" max="50" step="1" value="10"></div>
+<h3 style="margin-top:14px">How sure you want to be</h3>
+<div class="fl" style="margin:6px 0">Confidence</div>
+<div class="seg" role="radiogroup" aria-label="Confidence level">
+<label><input type="radio" name="conf" value="90"><span>90%</span></label><label><input type="radio" name="conf" value="95" checked><span>95%</span></label><label><input type="radio" name="conf" value="99"><span>99%</span></label>
+</div>
+<div class="fl" style="margin:10px 0 6px">Power</div>
+<div class="seg" role="radiogroup" aria-label="Power">
+<label><input type="radio" name="pw" value="70"><span>70%</span></label><label><input type="radio" name="pw" value="80" checked><span>80%</span></label><label><input type="radio" name="pw" value="90"><span>90%</span></label>
+</div>
+<h3 style="margin-top:16px">Cheats that are allowed</h3>
+<div class="f"><div class="fl"><label for="rho">CUPED: pre-period correlation ρ</label><b id="rhoV"></b></div><input type="range" id="rho" min="0" max="0.8" step="0.05" value="0.5"></div>
+<div class="f"><div class="fl"><label for="daily">New eligible users per day</label></div><input type="number" id="daily" min="100" step="1000" value="20000" inputmode="numeric"></div>
+</div>
+<div class="out">
+<div class="key"><small style="font-weight:700">Run the test for</small><strong id="weeks"></strong><p id="daysNote"></p></div>
+<div class="nums"><div><small>Users total</small><strong id="nT"></strong></div><div><small>In holdout</small><strong id="nH"></strong></div><div><small>Get launch</small><strong id="nL"></strong></div></div>
+<div class="split" aria-hidden="true"><i class="h" id="splitH"></i><i class="l">launch</i></div>
+<div class="chips"><span>Uneven-split tax <b id="tax"></b> vs 50/50</span><span>CUPED saves <b id="cup"></b></span></div>
+<svg id="curve" role="img" aria-label="Users needed falls steeply as the minimum detectable effect grows."></svg>
+<p class="sub">Halve the lift you want to see and you need about four times the users. Sample size grows with 1 ÷ MDE².</p>
+</div>
+</div>
+<p class="sub" style="margin-top:18px">Two-sided test, normal approximation. CUPED subtracts what each user's pre-launch behaviour already predicts, cutting variance by ρ². Duration assumes every day brings fresh users; returning visitors make real accrual slower, so check your cumulative-uniques curve.</p>
+</div></section>
+
+<style>
+#bells{height:260px}
+.pw{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}
+.pw div{flex:1 1 130px;padding:12px 16px;border-radius:10px;background:var(--pan)}.pw div.key{background:var(--y)}
+.pw small{display:block;font-size:13px;font-weight:600;opacity:.8}.pw strong{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:22px}
+.lessons div{border-top:3px solid var(--ink);padding-top:10px;font-size:15px}
+</style>
+<section class="band" id="power"><div class="in">
+<h2>Power: will your telescope see it?</h2>
+<p class="lede">Two worlds make two bell curves of possible results. Power is how much of the real-lift bell clears the "significant" line.</p>
+<div class="g2" style="margin-top:14px">
+<div>
+<svg id="bells" role="img" aria-label="Two bell curves: the no-lift world centred at zero and the real-lift world to its right. The yellow area of the real-lift curve beyond the cutoff is power."></svg>
+</div>
+<div>
+<div class="f"><div class="fl"><label for="mult">Users in test vs your plan</label><b id="multV"></b></div><input type="range" id="mult" min="-2" max="2" step="0.1" value="0"></div>
+<div class="pw"><div class="key"><small>Power</small><strong id="pwr"></strong></div><div><small>Miss a real lift</small><strong id="miss"></strong></div></div>
+<p class="sub">More users narrow both bells, pulling them apart. At 1× you get exactly the power you chose above.</p>
+</div>
+</div>
+<div class="lessons">
+<div><b>A flat result isn't "no effect."</b> An underpowered test shrugs at real lifts most of the time.</div>
+<div><b>Winner's curse.</b> When a weak test does win, it usually overstates the lift. Only the lucky draws cleared the bar.</div>
+<div><b>Pick MDE from money, not hope.</b> The smallest lift that pays for the launch. Not the lift you expect.</div>
+</div>
+</div></section>
+
+<style>
+#time{background:var(--pan)}
+#peek{height:280px;background:var(--bg);border-radius:12px}
+.pk{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.pk div{flex:1 1 150px;padding:12px 16px;border-radius:10px;background:var(--bg)}.pk div.key{background:var(--y)}
+.pk small{display:block;font-size:13px;font-weight:600;opacity:.85}.pk strong{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.rules{display:grid;gap:10px;margin-top:6px}
+.rules div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border-radius:10px;padding:12px}
+.rules svg{width:44px;height:44px}
+.rules p{margin:0;font-size:15px}
+</style>
+<section class="band" id="time"><div class="in">
+<h2>Duration: fix the stop date before you start</h2>
+<p class="lede">The calculator gives a minimum. Real calendars add rules. And looking at results every day quietly breaks your test.</p>
+<div class="g2" style="margin-top:14px">
+<div>
+<h3>The peeking trap</h3>
+<p style="font-size:15px">Each line is an A/A test: both groups get the <em>same</em> thing. Zero true lift. Peek daily for 28 days and stop the moment it looks "significant."</p>
+<svg id="peek" role="img" aria-label="Twenty random walks of a test statistic over 28 days, with lines at plus and minus 1.96. Bold lines crossed at least once."></svg>
+<div class="pk"><div class="key"><small>Peeked daily: false wins</small><strong id="pk1"></strong></div><div><small>Looked once on day 28</small><strong id="pk2"></strong></div></div>
+<button id="rerun">Run 20 more A/A tests</button>
+<p class="sub" id="pkAll" style="margin-top:10px"></p>
+</div>
+<div>
+<h3>Calendar rules</h3>
+<div class="rules">
+<div><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="var(--ink)"><rect x="2" y="20" width="4" height="14"/><rect x="8" y="22" width="4" height="12"/><rect x="14" y="21" width="4" height="13"/><rect x="20" y="20" width="4" height="14"/><rect x="26" y="19" width="4" height="15"/></g><rect x="32" y="8" width="4" height="26" fill="var(--y)"/><rect x="38" y="10" width="4" height="24" fill="var(--y)"/></svg><p><b>Whole weeks, at least two.</b> Weekends behave differently. Half a week over-weights some days.</p></div>
+<div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M3 10 Q14 10 20 24 T42 30" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M3 30 H42" stroke="var(--sl)" stroke-dasharray="3 3" stroke-width="2"/></svg><p><b>Let novelty fade.</b> Shiny-new clicks decay; users who hate change come round. Plot lift by week of exposure.</p></div>
+<div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="10" cy="22" r="6" fill="var(--ink)"/><path d="M17 22 H34" stroke="var(--sl)" stroke-width="3" stroke-dasharray="4 3"/><rect x="34" y="15" width="8" height="14" rx="2" fill="var(--y)"/></svg><p><b>Cover the outcome window.</b> A listing made on day 13 may sell on day 20. Stop entry, keep measuring until outcomes mature.</p></div>
+<div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="6" width="36" height="34" rx="4" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M4 15 H40" stroke="var(--ink)" stroke-width="2.5"/><path d="M14 22 L30 36 M30 22 L14 36" stroke="var(--sl)" stroke-width="3"/></svg><p><b>Dodge blackout dates.</b> Sales events, holidays, price changes, a big marketing push. They swamp small lifts.</p></div>
+<div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 36 L14 26 L22 30 L32 14 L40 10" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M28 4 V40" stroke="var(--y)" stroke-width="4"/></svg><p><b>Must peek? Plan for it.</b> Sequential tests (group-sequential bounds, mSPRT, always-valid p-values) spend your error budget across looks.</p></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<style>
+#syn{height:290px}
+.wts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sy{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.sy div{flex:1 1 130px;padding:12px 16px;border-radius:10px;background:var(--pan)}.sy div.key{background:var(--y)}
+.sy small{display:block;font-size:13px;font-weight:600;opacity:.85}.sy strong{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:26px}
+.methods div{background:var(--pan);border-radius:12px;padding:16px;font-size:15px}
+.methods p{margin:.3em 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-top:22px;counter-reset:s}
+.steps div{border:1.5px solid var(--ln);border-radius:10px;padding:12px 14px;font-size:15px}
+.steps b{display:block}
+</style>
+<section class="band" id="quasi"><div class="in">
+<h2>Quasi-experiments: when you can't hold anyone out</h2>
+<p class="lede">Everyone got the launch, or a market-wide change can't be split. So you assemble the twin from markets that moved like yours <em>before</em> launch.</p>
+<div class="g2" style="margin-top:14px">
+<div>
+<svg id="syn" role="img" aria-label="Your market's weekly metric, three faint donor markets, and a dashed synthetic twin built from them. After launch week 10 the gap is shaded yellow."></svg>
+<p class="sub">Example numbers. True lift is +6%.</p>
+</div>
+<div>
+<h3>Build the best twin</h3>
+<p style="font-size:15px">Mix donor markets A, B and C. Match the 10 weeks <em>before</em> launch. The gap after launch is your estimate.</p>
+<div class="wts">
+<div class="f"><div class="fl"><label for="wA">A</label><b id="wAV"></b></div><input type="range" id="wA" min="0" max="100" value="34"></div>
+<div class="f"><div class="fl"><label for="wB">B</label><b id="wBV"></b></div><input type="range" id="wB" min="0" max="100" value="33"></div>
+<div class="f"><div class="fl"><label for="wC">C</label><b id="wCV"></b></div><input type="range" id="wC" min="0" max="100" value="33"></div>
+</div>
+<div class="sy"><div><small>Pre-launch fit error</small><strong id="rm"></strong></div><div class="key"><small>Estimated lift</small><strong id="est"></strong></div></div>
+<button id="fit">Auto-fit the twin</button>
+<p class="sub" id="synNote" style="margin-top:10px"></p>
+</div>
+</div>
+<div class="methods">
+<div><h3>Difference-in-differences</h3><p>One comparison market. Lift = your change − their change.</p><p class="sub">Needs parallel trends before launch.</p></div>
+<div><h3>Synthetic control</h3><p>A weighted blend of many markets, fitted to your pre-period. The tool above.</p><p class="sub">Open-source kits: GeoLift, augsynth.</p></div>
+<div><h3>Time-series forecast</h3><p>Predict your own post-launch path from unaffected series, then compare.</p><p class="sub">CausalImpact-style Bayesian models.</p></div>
+<div><h3>Regression discontinuity</h3><p>Launch hit only sellers above a cutoff? Compare those just above with those just below.</p><p class="sub">Clean, but only near the line.</p></div>
+</div>
+<h3 style="margin-top:28px">Designing one so it holds up</h3>
+<div class="steps">
+<div><b>Pick markets blind.</b>Choose treated and donor markets before seeing post-launch data.</div>
+<div><b>Long pre-period.</b>Several times the test length, covering the same seasons.</div>
+<div><b>Power by simulation.</b>Inject a fake lift the size of your MDE into past data. Count how often you catch it.</div>
+<div><b>Placebo tests.</b>Fake launch dates in the past, and donors as fake treated, should show about zero.</div>
+<div><b>Quarantine donors.</b>No spillover, no other launches in donor markets during the test.</div>
+</div>
+</div></section>
+
+<style>
+#live{background:var(--pan)}
+.ramp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px;align-items:end}
+.ramp div{border-radius:10px 10px 0 0;padding:12px;color:var(--bg);background:var(--ink);font-size:14px}
+.ramp div.m{background:var(--y);color:var(--yi)}
+.ramp b{display:block;font-size:22px;font-weight:800}
+.ramp p{margin:.25em 0 0}
+@media(max-width:640px){.ramp{grid-template-columns:1fr 1fr}.ramp div{height:auto!important;border-radius:10px}}
+.live3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
+.live3 div{background:var(--bg);border-radius:12px;padding:16px;font-size:15px}
+</style>
+<section class="band" id="live"><div class="in">
+<h2>On a live launch, the ramp is your experiment</h2>
+<p class="lede">You're shipping anyway. Ship it in steps, and keep a slice of users as the ghost twin.</p>
+<div class="ramp" aria-label="Ramp stages">
+<div style="height:120px"><b>1%</b><p>A day or two. Catch crashes and broken logging.</p></div>
+<div style="height:150px"><b>10%</b><p>Guardrails hold? Latency, errors, complaints.</p></div>
+<div class="m" style="height:200px"><b>Measure</b><p>Fixed split, full sized duration. <strong>This stage is your read.</strong></p></div>
+<div style="height:240px"><b>95 / 5</b><p>Long-term holdout for months: does the lift last?</p></div>
+</div>
+<div class="live3">
+<div><h3>Don't pool ramp stages</h3><p>Traffic mix and split change between steps. Pooling them can flip the sign (Simpson's paradox). Analyse the measurement stage.</p></div>
+<div><h3>Already at 100%?</h3><p>Roll a random slice back as a reverse holdout. Or switch the feature on and off in time blocks (switchback). Or go quasi.</p></div>
+<div><h3>Trigger the analysis</h3><p>Count only users who reached the changed screen, in both groups. Diluting with never-exposed users hides the lift.</p></div>
+</div>
+</div></section>
+
+<style>
+.ck{display:grid;gap:6px;margin-top:10px}
+.ck label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--pan);font-size:15px;cursor:pointer;min-height:44px}
+.ck input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--ink)}
+.ck label:has(input:checked){background:var(--y);color:var(--yi)}
+.prog{height:12px;border-radius:6px;background:var(--pan);overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.srm{background:var(--pan);border-radius:12px;padding:18px}
+.srm .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.srm label{font-size:14px;font-weight:600}
+#srmOut{margin-top:14px;padding:16px;border-radius:10px;font-weight:600}
+#srmOut.bad{background:var(--ink);color:var(--bg)}#srmOut.ok{background:var(--bg)}
+#srmOut strong{display:block;font-size:26px;font-weight:800}
+</style>
+<section class="band" id="checks"><div class="in">
+<h2>Pre-launch checks: the T-minus list</h2>
+<p class="lede">Most broken tests were broken before day one. Tick these off; your progress stays in this browser.</p>
+<div class="g2" style="margin-top:14px">
+<div>
+<div class="fl"><span>Ready</span><b id="ckN"></b></div>
+<div class="prog"><i id="ckBar"></i></div>
+<div class="ck" id="ck"></div>
+</div>
+<div>
+<div class="srm">
+<h3>Sample ratio mismatch detector</h3>
+<p style="font-size:15px">If you asked for 10% holdout and didn't get it, something is eating users: a redirect, a bot filter, a crash in one arm. No result is trustworthy until this passes.</p>
+<div class="row">
+<div><label for="cH">Holdout users</label><input type="number" id="cH" value="10450" min="0"></div>
+<div><label for="cL">Launch users</label><input type="number" id="cL" value="89550" min="0"></div>
+<div><label for="cE">Expected holdout %</label><input type="number" id="cE" value="10" min="1" max="99" step="0.5"></div>
+</div>
+<div id="srmOut" aria-live="polite"></div>
+<p class="sub">Chi-square test on the counts. Common practice: alarm at p &lt; 0.001. Example counts.</p>
+</div>
+</div>
+</div>
+</div></section>
+
+<style>
+#doc{background:var(--pan)}
+.docw{position:relative;margin-top:14px}
+.docw pre{background:var(--bg);border-radius:12px;padding:20px;font:500 14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0;white-space:pre}
+.docw button{margin-bottom:10px}
+</style>
+<section class="band" id="doc"><div class="in">
+<h2>Your design doc, filled in</h2>
+<p class="lede">Built live from the calculator above. Write it before launch, share it, and don't change it after you've seen results.</p>
+<div class="docw"><button id="copy">Copy</button> <span class="sub" id="copied" aria-live="polite"></span>
+<pre id="docT"></pre></div>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ro=(el,f)=>{const o=new ResizeObserver(()=>f());o.observe(el);return o};
+const fmt=n=>{n=Math.round(n);return n>=1e7?Math.round(n/1e6)+'M':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'k':n>=1e3?(n/1e3).toFixed(1)+'k':String(n)};
+const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y};
+const Phi=x=>0.5*(1+erf(x/Math.SQRT2));
+const pdf=x=>Math.exp(-(x*x)/2)/Math.sqrt(2*Math.PI);
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const sz=(svg,h)=>{const W=svg.clientWidth||600;svg.setAttribute('viewBox',`0 0 ${W} ${h}`);return W};
+const pct=(v,d=1)=>(v>=0?'+':'−')+Math.abs(v*100).toFixed(d)+'%';
+
+/* hero */
+const hero=$('#hero');
+function drawHero(){
+ const tail=+$('#tail').value/100;$('#tailV').textContent=Math.round(tail*100)+'%';
+ const T=12,L=6;
+ const g=[...Array(T)].map((_,t)=>100*(1+tail*t/(T-1))+2.2*Math.sin(t*1.7));
+ const r=g.map((v,t)=>t>=L?v*1.05:v);
+ const naive=avg(r.slice(L))/avg(r.slice(0,L))-1;
+ $('#naive').textContent=pct(naive);
+ $('#heroNote').textContent=tail<0.01?'No tailwind: before/after happens to land near the truth. Real launches rarely get that lucky.':`The dashboard credits the launch with ${(naive/0.05).toFixed(1)}× its real effect. The season did the rest.`;
+ const H=Math.max(300,Math.min(430,(hero.clientWidth||600)*0.66));const W=sz(hero,H);
+ const P={l:12,r:12,t:34,b:34};
+ const hi=Math.max(...r)*1.03,lo=Math.min(...g)*0.95;
+ const x=t=>P.l+(W-P.l-P.r)*t/(T-1),y=v=>P.t+(H-P.t-P.b)*(1-(v-lo)/(hi-lo));
+ const line=a=>a.map((v,t)=>(t?'L':'M')+x(t).toFixed(1)+' '+y(v).toFixed(1)).join('');
+ let area='';for(let t=L;t<T;t++)area+=(t===L?'M':'L')+x(t)+' '+y(r[t]);for(let t=T-1;t>=L;t--)area+='L'+x(t)+' '+y(g[t]);area+='Z';
+ const preA=avg(r.slice(0,L)),postA=avg(r.slice(L));
+ const lx=(x(L-1)+x(L))/2,mid=Math.round((L+T-1)/2);
+ hero.innerHTML=`
+ <rect x="${lx}" y="${P.t-10}" width="${W-P.r-lx}" height="${H-P.t-P.b+10}" fill="var(--pan)"/>
+ <path d="${area}" fill="var(--y)"/>
+ <line x1="${x(0)}" x2="${lx}" y1="${y(preA)}" y2="${y(preA)}" stroke="var(--sl)" stroke-width="1.5" stroke-dasharray="2 4"/>
+ <line x1="${lx}" x2="${x(T-1)}" y1="${y(postA)}" y2="${y(postA)}" stroke="var(--sl)" stroke-width="1.5" stroke-dasharray="2 4"/>
+ <text x="${x(0)}" y="${y(preA)-8}" class="m">before avg</text>
+ <text x="${lx+6}" y="${y(postA)-8}" class="m">after avg</text>
+ <path d="${line(g)}" fill="none" stroke="var(--sl)" stroke-width="2.5" stroke-dasharray="7 6"/>
+ <path d="${line(r)}" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/>
+ <line x1="${lx}" x2="${lx}" y1="${P.t-10}" y2="${H-P.b}" stroke="var(--ink)" stroke-width="1.5"/>
+ <text x="${lx+8}" y="${P.t+4}" style="font-weight:800">Launch</text>
+ <text x="${x(mid)}" y="${(y(r[mid])+y(g[mid]))/2+4}" text-anchor="middle" style="font-weight:800;fill:#101418">lift</text>
+ <text x="${x(L)+4}" y="${y(g[L])+22}" class="m">ghost twin: no launch</text>
+ <text x="${x(0)}" y="${H-8}" class="m">week 1</text><text x="${x(T-1)}" y="${H-8}" text-anchor="end" class="m">week 12</text>
+ <text x="${x(T-1)}" y="${y(r[T-1])-24}" text-anchor="end" style="font-weight:800">real world</text>`;
+}
+$('#tail').addEventListener('input',drawHero);ro(hero,drawHero);
+
+/* small pictures */
+{let s='';for(let i=0;i<60;i++){const c=i%10,rw=Math.floor(i/10),h=(i*7+3)%10===0;s+=`<circle cx="${14+c*21.5}" cy="${12+rw*21}" r="7" fill="${h?'none':'var(--ink)'}" stroke="${h?'var(--sl)':'none'}" stroke-width="2.5"/>`}$('#p1').innerHTML=s;}
+{let s='';const ctl=[1,0,0,1,0,1,1,0,1,0,0,1];ctl.forEach((c,i)=>{const cx=8+(i%4)*53,cy=6+Math.floor(i/4)*41;s+=`<rect x="${cx}" y="${cy}" width="46" height="34" rx="7" fill="${c?'none':'var(--ink)'}" stroke="${c?'var(--sl)':'none'}" stroke-width="2.5" ${c?'stroke-dasharray="5 4"':''}/>`});$('#p2').innerHTML=s;}
+{const f=k=>[...Array(12)].map((_,t)=>[10+t*18.2,k(t)]);const p=a=>a.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('');
+ const d1=f(t=>70-t*2-6*Math.sin(t)),d2=f(t=>95-t*1.5+5*Math.cos(t*.8)),d3=f(t=>50+t*.6+4*Math.sin(t*1.3));
+ const sy=d1.map((q,i)=>[q[0],(q[1]+d2[i][1]+d3[i][1])/3]);const tr=sy.map((q,i)=>[q[0],q[1]-(i>=7?(i-6)*3.2:0)]);
+ let area='M'+tr.slice(7).map(q=>q.join(' ')).join('L')+'L'+sy.slice(7).reverse().map(q=>q.join(' ')).join('L')+'Z';
+ $('#p3').innerHTML=`<path d="${area}" fill="var(--y)"/>${[d1,d2,d3].map(d=>`<path d="${p(d)}" fill="none" stroke="var(--sl)" stroke-width="1.5" opacity=".45"/>`).join('')}<path d="${p(sy)}" fill="none" stroke="var(--sl)" stroke-width="2.5" stroke-dasharray="6 5"/><path d="${p(tr)}" fill="none" stroke="var(--ink)" stroke-width="3.5"/><line x1="${(tr[6][0]+tr[7][0])/2}" x2="${(tr[6][0]+tr[7][0])/2}" y1="4" y2="126" stroke="var(--ink)" stroke-width="1.2"/>`;}
+
+/* calculator */
+let cur=null;
+const radio=n=>document.querySelector(`input[name=${n}]:checked`).value;
+function st(){
+ const conf=+radio('conf'),pw=+radio('pw');
+ return{metric:radio('metric'),p:+$('#base').value/100,cv:+$('#cv').value,mde:+$('#mde').value/100,h:+$('#hold').value/100,conf,pw,rho:+$('#rho').value,daily:Math.max(1,+$('#daily').value||1),
+ za:{90:1.6449,95:1.96,99:2.5758}[conf],zb:{70:.5244,80:.8416,90:1.2816}[pw]};
+}
+function needN(s,mde=s.mde){
+ const z2=(s.za+s.zb)**2,r=1-s.rho*s.rho;
+ if(s.metric==='conv'){const p1=s.p,p2=Math.min(.999,p1*(1+mde)),d=p1*mde;return z2*r*(p1*(1-p1)/s.h+p2*(1-p2)/(1-s.h))/(d*d)}
+ return z2*r*s.cv*s.cv*(1/s.h+1/(1-s.h))/(mde*mde);
+}
+function calc(){
+ const s=st();cur=s;
+ $('#baseV').textContent=Math.round(s.p*100)+'%';$('#cvV').textContent=s.cv.toFixed(1)+'×';$('#mdeV').textContent=(s.mde*100).toFixed(1)+'%';
+ $('#holdV').textContent=Math.round(s.h*100)+'%';$('#rhoV').textContent=s.rho.toFixed(2);
+ $('#fb').hidden=s.metric!=='conv';$('#fc').hidden=s.metric==='conv';
+ const N=needN(s),days=N/s.daily,wk=Math.max(2,Math.ceil(days/7));
+ s.N=N;s.days=days;s.wk=wk;
+ $('#weeks').textContent=wk+' weeks';
+ $('#daysNote').textContent=(days<1?'The maths needs under a day of traffic.':`The maths needs ${days.toFixed(1)} days of traffic.`)+' Rounded up to whole weeks, never under two.'+(days>56?' Over 8 weeks: accept a bigger MDE, add CUPED, or widen the holdout.':'');
+ $('#nT').textContent=fmt(N);$('#nH').textContent=fmt(N*s.h);$('#nL').textContent=fmt(N*(1-s.h));
+ const sh=$('#splitH');sh.style.width=Math.max(s.h*100,2)+'%';sh.textContent=s.h>=.08?'holdout':'';
+ $('#tax').textContent='×'+((1/s.h+1/(1-s.h))/4).toFixed(1);
+ $('#cup').textContent=s.rho>0?Math.round(s.rho*s.rho*100)+'% of users':'nothing (off)';
+ drawCurve();drawBells();doc();
+}
+const curve=$('#curve');
+function drawCurve(){
+ const s=cur;if(!s)return;const H=230,W=sz(curve,H),P={l:8,r:14,t:28,b:30};
+ const lo=Math.min(1,s.mde*100),hi=Math.max(10,s.mde*100);const top=needN(s,lo/100);
+ const x=m=>P.l+(W-P.l-P.r)*(m-lo)/(hi-lo),y=n=>P.t+(H-P.t-P.b)*(1-Math.min(n,top)/top);
+ let d='';for(let i=0;i<=80;i++){const m=lo+(hi-lo)*i/80;d+=(i?'L':'M')+x(m).toFixed(1)+' '+y(needN(s,m/100)).toFixed(1)}
+ const cm=s.mde*100,cx=x(cm),cy=y(s.N),right=cx>W*0.6;
+ curve.innerHTML=`<line x1="${P.l}" x2="${W-P.r}" y1="${H-P.b}" y2="${H-P.b}" stroke="var(--ln)" stroke-width="1.5"/>
+ <path d="${d}L${x(hi)} ${H-P.b}L${x(lo)} ${H-P.b}Z" fill="var(--bg)"/><path d="${d}" fill="none" stroke="var(--ink)" stroke-width="3"/>
+ <line x1="${cx}" x2="${cx}" y1="${cy}" y2="${H-P.b}" stroke="var(--ink)" stroke-dasharray="3 3"/>
+ <circle cx="${cx}" cy="${cy}" r="8" fill="var(--y)" stroke="var(--ink)" stroke-width="2"/>
+ <text x="${right?cx-14:cx+14}" y="${Math.max(P.t+4,cy-10)}" text-anchor="${right?'end':'start'}" style="font-weight:800">${cm.toFixed(1)}% lift → ${fmt(s.N)} users</text>
+ <text x="${P.l+4}" y="${P.t-10}" class="m">${fmt(top)} users at ${lo.toFixed(1)}%</text>
+ <text x="${x(lo)}" y="${H-8}" class="m">MDE ${lo.toFixed(1)}%</text><text x="${x(hi)}" y="${H-8}" text-anchor="end" class="m">${hi.toFixed(0)}%</text>`;
+}
+document.querySelectorAll('#size input').forEach(i=>i.addEventListener('input',calc));
+ro(curve,drawCurve);
+
+/* power bells */
+const bells=$('#bells');
+function drawBells(){
+ const s=cur;if(!s)return;
+ const v=+$('#mult').value,m=2**v,lam=(s.za+s.zb)*Math.sqrt(m),za=s.za;
+ const power=Phi(lam-za)+Phi(-lam-za);
+ $('#multV').textContent=(m<1?m.toFixed(2):m.toFixed(1))+'× · '+fmt(s.N*m)+' users';
+ $('#pwr').textContent=Math.round(power*100)+'%';$('#miss').textContent=Math.round((1-power)*100)+'%';
+ const H=260,W=sz(bells,H),P={l:8,r:8,t:40,b:30};const a=-4,b=Math.max(4,lam+3.6);
+ const x=z=>P.l+(W-P.l-P.r)*(z-a)/(b-a),y=d=>H-P.b-(H-P.t-P.b)*d/0.42;
+ const path=(mu,from,to,close)=>{let d='';const n=90;for(let i=0;i<=n;i++){const z=from+(to-from)*i/n;d+=(i?'L':'M')+x(z).toFixed(1)+' '+y(pdf(z-mu)).toFixed(1)}return close?d+`L${x(to)} ${H-P.b}L${x(from)} ${H-P.b}Z`:d};
+ const pk=Math.abs(lam)<1.3;
+ bells.innerHTML=`<line x1="${P.l}" x2="${W-P.r}" y1="${H-P.b}" y2="${H-P.b}" stroke="var(--ln)" stroke-width="1.5"/>
+ <path d="${path(lam,za,b,1)}" fill="var(--y)"/>
+ <path d="${path(0,za,b,1)}" fill="var(--sl)" opacity=".45"/><path d="${path(0,a,-za,1)}" fill="var(--sl)" opacity=".45"/>
+ <path d="${path(0,a,b)}" fill="none" stroke="var(--sl)" stroke-width="2.5" stroke-dasharray="6 5"/>
+ <path d="${path(lam,a,b)}" fill="none" stroke="var(--ink)" stroke-width="3"/>
+ <line x1="${x(za)}" x2="${x(za)}" y1="${P.t-26}" y2="${H-P.b}" stroke="var(--ink)" stroke-width="1.5"/>
+ <text x="${x(za)+6}" y="${P.t-14}">"significant" line</text>
+ <text x="${x(0)}" y="${y(0.4)-10}" text-anchor="${pk?'end':'middle'}" class="m">no lift</text>
+ <text x="${x(lam)}" y="${y(0.4)-10+(pk?-0:0)}" text-anchor="${pk?'start':'middle'}" style="font-weight:800">real lift</text>
+ <text x="${Math.min(x(Math.max(za+0.9,lam)),W-40)}" y="${H-P.b-12}" text-anchor="middle" style="font-weight:800;fill:#101418">power</text>
+ <text x="${x(-za)-6}" y="${H-8}" text-anchor="end" class="m">false alarms (α)</text>
+ <text x="${x(b)}" y="${H-8}" text-anchor="end" class="m">test result →</text>`;
+}
+$('#mult').addEventListener('input',drawBells);ro(bells,drawBells);
+
+/* peeking */
+const peek=$('#peek');let runs=[],tot=0,tp=0,te=0;
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+function runPeek(){
+ const D=28,K=20;runs=[];let cp=0,ce=0;
+ for(let k=0;k<K;k++){let S=0,hit=false;const z=[];for(let d=1;d<=D;d++){S+=gauss();const q=S/Math.sqrt(d);z.push(q);if(Math.abs(q)>1.96)hit=true}runs.push({z,hit});if(hit)cp++;if(Math.abs(z[D-1])>1.96)ce++}
+ tot+=K;tp+=cp;te+=ce;
+ $('#pk1').textContent=cp+' of 20';$('#pk2').textContent=ce+' of 20';
+ $('#pkAll').textContent=`Across all ${tot} A/A tests so far: ${Math.round(tp/tot*100)}% "won" with daily peeking, ${Math.round(te/tot*100)}% with one look. The promise was 5%.`;
+ drawPeek();
+}
+function drawPeek(){
+ const H=280,W=sz(peek,H),P={l:10,r:12,t:16,b:26};const D=28;
+ const x=d=>P.l+(W-P.l-P.r)*(d-1)/(D-1),y=z=>P.t+(H-P.t-P.b)*(1-(Math.max(-4,Math.min(4,z))+4)/8);
+ const p=z=>z.map((v,i)=>(i?'L':'M')+x(i+1).toFixed(1)+' '+y(v).toFixed(1)).join('');
+ const ord=[...runs].sort((a,b)=>a.hit-b.hit);
+ peek.innerHTML=`<rect x="${P.l}" y="${P.t}" width="${W-P.l-P.r}" height="${y(1.96)-P.t}" fill="var(--y)" opacity=".35"/>
+ <rect x="${P.l}" y="${y(-1.96)}" width="${W-P.l-P.r}" height="${H-P.b-y(-1.96)}" fill="var(--y)" opacity=".35"/>
+ <line x1="${P.l}" x2="${W-P.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ln)" stroke-width="1.5"/>
+ ${ord.map(r=>`<path d="${p(r.z)}" fill="none" stroke="${r.hit?'var(--ink)':'var(--sl)'}" stroke-width="${r.hit?2.2:1.2}" opacity="${r.hit?1:.45}"/>`).join('')}
+ <text x="${P.l+8}" y="${P.t+16}">"winner" zone</text><text x="${P.l+8}" y="${H-P.b-8}">"loser" zone</text>
+ <text x="${P.l}" y="${H-6}" class="m">day 1</text><text x="${W-P.r}" y="${H-6}" text-anchor="end" class="m">day 28</text>`;
+}
+$('#rerun').addEventListener('click',runPeek);ro(peek,drawPeek);
+
+/* synthetic control */
+const T2=16,L2=10,wk=[...Array(T2).keys()];
+const A=wk.map(t=>100+3*t+6*Math.sin(t/1.5)),B=wk.map(t=>80+1.5*t+10*Math.cos(t/2)),C=wk.map(t=>120-t+5*Math.sin(t/1.1+1));
+const TR=wk.map(t=>(.5*A[t]+.3*B[t]+.2*C[t]+1.2*Math.sin(t*2.3))*(t>=L2?1.06:1));
+const fitOf=w=>{const s=w[0]+w[1]+w[2]||1;const S=wk.map(t=>(w[0]*A[t]+w[1]*B[t]+w[2]*C[t])/s);let e=0;for(let t=0;t<L2;t++)e+=(TR[t]-S[t])**2;const rm=Math.sqrt(e/L2)/avg(TR.slice(0,L2));return{S,rm,lift:avg(TR.slice(L2))/avg(S.slice(L2))-1}};
+const syn=$('#syn');
+function drawSyn(){
+ const w=['wA','wB','wC'].map(i=>+$('#'+i).value),sum=w[0]+w[1]+w[2]||1;
+ ['wA','wB','wC'].forEach((i,k)=>$('#'+i+'V').textContent=Math.round(w[k]/sum*100)+'%');
+ const f=fitOf(w);
+ $('#rm').textContent=(f.rm*100).toFixed(1)+'%';$('#est').textContent=pct(f.lift);
+ $('#synNote').textContent=f.rm<0.015?`Tight pre-launch fit. The estimate (${pct(f.lift)}) lands near the true +6.0%.`:f.rm<0.04?'Loose fit. The twin drifts before launch, so its gap after launch is part noise.':'Poor fit. This twin never behaved like your market; don\'t trust its gap.';
+ const H=290,W=sz(syn,H),P={l:22,r:12,t:24,b:26};
+ const all=[...A,...B,...C,...TR,...f.S],hi=Math.max(...all)*1.02,lo=Math.min(...all)*0.97;
+ const x=t=>P.l+(W-P.l-P.r)*t/(T2-1),y=v=>P.t+(H-P.t-P.b)*(1-(v-lo)/(hi-lo));
+ const p=a=>a.map((v,t)=>(t?'L':'M')+x(t).toFixed(1)+' '+y(v).toFixed(1)).join('');
+ let ar='';for(let t=L2;t<T2;t++)ar+=(t===L2?'M':'L')+x(t)+' '+y(TR[t]);for(let t=T2-1;t>=L2;t--)ar+='L'+x(t)+' '+y(f.S[t]);ar+='Z';
+ const lx=(x(L2-1)+x(L2))/2,e=T2-1,up=TR[e]>=f.S[e];
+ syn.innerHTML=`<rect x="${lx}" y="${P.t-8}" width="${W-P.r-lx}" height="${H-P.t-P.b+8}" fill="var(--pan)"/>
+ <path d="${ar}" fill="var(--y)"/>
+ ${[A,B,C].map((d,k)=>`<path d="${p(d)}" fill="none" stroke="var(--sl)" stroke-width="1.4" opacity=".5"/><text x="${P.l-8}" y="${y(d[0])+4}" text-anchor="end" class="m">${'ABC'[k]}</text>`).join('')}
+ <path d="${p(f.S)}" fill="none" stroke="var(--sl)" stroke-width="2.6" stroke-dasharray="7 5"/>
+ <path d="${p(TR)}" fill="none" stroke="var(--ink)" stroke-width="3.4"/>
+ <line x1="${lx}" x2="${lx}" y1="${P.t-8}" y2="${H-P.b}" stroke="var(--ink)" stroke-width="1.5"/>
+ <text x="${lx+6}" y="${P.t+6}" style="font-weight:800">Launch</text>
+ <text x="${x(e)}" y="${y(TR[e])+(up?-10:20)}" text-anchor="end" style="font-weight:800">your market</text>
+ <text x="${x(e)}" y="${y(f.S[e])+(up?20:-10)}" text-anchor="end" class="m">synthetic twin</text>
+ <text x="${P.l}" y="${H-6}" class="m">week 1</text><text x="${x(e)}" y="${H-6}" text-anchor="end" class="m">week 16</text>`;
+}
+['wA','wB','wC'].forEach(i=>$('#'+i).addEventListener('input',drawSyn));
+$('#fit').addEventListener('click',()=>{let best=null;for(let i=0;i<=20;i++)for(let j=0;j<=20-i;j++){const w=[i,j,20-i-j],f=fitOf(w);if(!best||f.rm<best.rm)best={w,rm:f.rm}}['wA','wB','wC'].forEach((id,k)=>$('#'+id).value=best.w[k]*5);drawSyn()});
+ro(syn,drawSyn);
+
+/* checklist */
+const items=['One hypothesis and one primary metric, written down','Guardrail metrics with kill thresholds: latency, errors, cancellations, complaints','MDE agreed with the business: the smallest lift worth shipping','Randomization unit matches analysis unit: user, seller or market','Spillover check: can launch users change the holdout\'s behaviour?','Exposure logged at the trigger point for both groups, including "would have seen"','A/A test or dry run: no difference, no sample ratio mismatch','Pre-period balance: groups looked alike before launch','Holdout shielded from other launches and marketing','Duration and stop date fixed; no peeking, or a sequential method','Calendar clear: no sales events, holidays or price changes mid-test','Analysis plan pre-registered: segments, outlier rules, metric definitions'];
+let done={};try{done=JSON.parse(localStorage.getItem('inc-ck')||'{}')}catch(e){}
+$('#ck').innerHTML=items.map((t,i)=>`<label><input type="checkbox" id="ck${i}" ${done[i]?'checked':''}><span>${t}</span></label>`).join('');
+const ckUp=()=>{const n=items.filter((_,i)=>$('#ck'+i).checked).length;$('#ckN').textContent=n+' of '+items.length;$('#ckBar').style.width=n/items.length*100+'%'};
+$('#ck').addEventListener('change',e=>{const i=+e.target.id.slice(2);done[i]=e.target.checked;try{localStorage.setItem('inc-ck',JSON.stringify(done))}catch(err){}ckUp()});
+ckUp();
+
+/* SRM */
+function srm(){
+ const a=Math.max(0,+$('#cH').value||0),b=Math.max(0,+$('#cL').value||0),h=Math.min(.99,Math.max(.01,(+$('#cE').value||10)/100)),n=a+b,o=$('#srmOut');
+ if(!n){o.className='ok';o.textContent='Enter the counts.';return}
+ const ea=n*h,eb=n*(1-h),chi=(a-ea)**2/ea+(b-eb)**2/eb,p=1-erf(Math.sqrt(chi/2));
+ const ps=p<1e-4?'< 0.0001':p.toFixed(4),got=(a/n*100).toFixed(2);
+ o.className=p<0.001?'bad':'ok';
+ o.innerHTML=p<0.001?`<strong>Mismatch: stop and debug</strong>Got ${got}% holdout vs ${(h*100).toFixed(1)}% asked. p ${ps}.`:`<strong>Split looks healthy</strong>Got ${got}% holdout vs ${(h*100).toFixed(1)}% asked. p ${ps}.`;
+}
+['cH','cL','cE'].forEach(i=>$('#'+i).addEventListener('input',srm));srm();
+
+/* design doc */
+function doc(){
+ const s=cur;if(!s)return;
+ const met=s.metric==='conv'?`Conversion rate (baseline ${Math.round(s.p*100)}%)`:`Revenue per user (std/mean ≈ ${s.cv.toFixed(1)})`;
+ $('#docT').textContent=`Incrementality test: design doc
+
+Hypothesis       The launch raises the primary metric by at least ${(s.mde*100).toFixed(1)}%
+Primary metric   ${met}
+Guardrails       Latency, error rate, cancellations, complaints (kill thresholds set)
+Unit and split   User-level, ${Math.round(s.h*100)}% holdout / ${Math.round((1-s.h)*100)}% launch
+MDE              ${(s.mde*100).toFixed(1)}% relative
+Confidence       ${s.conf}% (two-sided), power ${s.pw}%
+Variance cut     ${s.rho>0?`CUPED, pre-period ρ ≈ ${s.rho.toFixed(2)} (−${Math.round(s.rho*s.rho*100)}% users)`:'None'}
+Sample size      ${fmt(s.N)} users (${fmt(s.N*s.h)} holdout, ${fmt(s.N*(1-s.h))} launch)
+Duration         ${s.wk} weeks at ~${fmt(s.daily)} new eligible users/day; stop date fixed
+Stopping rule    No early stop except a guardrail breach
+Analysis         Triggered users only; segments declared now; outlier rule declared now
+Pre-launch       A/A + SRM check, exposure logging in both arms, calendar clear`;
+}
+$('#copy').addEventListener('click',()=>{navigator.clipboard.writeText($('#docT').textContent).then(()=>$('#copied').textContent='Copied',()=>$('#copied').textContent='Copy blocked here: select the text instead')});
+
+calc();runPeek();
+}
+</script>
+<div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
+</body>
+</html>
