@@ -218,6 +218,18 @@
           "ask": "Why does AI say wrong things so confidently?"
         },
         {
+          "slug": "the-obedient-butler",
+          "title": "The Obedient Butler",
+          "blurb": "Your AI reads a page and obeys a note hidden inside it. Find the planted order, then switch off the butler's powers until the theft fails. Prompt injection, hands on.",
+          "artifact": "57d9a078-977d-484b-b488-d5547e8d1b42",
+          "ask": "How can a web page give your AI secret orders?",
+          "next": {
+            "slug": "missing-gauge",
+            "title": "The Missing Gauge",
+            "question": "No one tricked it this time. So why does AI still say wrong things so confidently?"
+          }
+        },
+        {
           "slug": "ai-model-race",
           "title": "The AI model race",
           "blurb": "Which lab leads on capability, how close its rivals are, and what a given level now costs.",
