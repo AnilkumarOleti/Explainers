@@ -187,6 +187,18 @@
           "ask": "How does an AI chatbot write its answers?"
         },
         {
+          "slug": "no-letters-on-the-block",
+          "title": "No letters on the block",
+          "blurb": "AI reads ready-made blocks of text, each swapped for a number. Type your own words into a real tokenizer and see why letters, long sums and Telugu trip it up.",
+          "artifact": "09f67855-59b5-4ec9-8c40-22b694a4cb9a",
+          "ask": "Why can AI write an essay but miscount letters?",
+          "next": {
+            "slug": "how-llms-work",
+            "title": "How LLMs Work",
+            "question": "The words are numbers now. How does the model turn them into an answer?"
+          }
+        },
+        {
           "slug": "everyone-at-once",
           "title": "Everyone at Once",
           "blurb": "Why the Transformer changed AI: old models read one word at a time and forgot; it lets every word look at every word at once. What was missing, why it took until 2017, and the whole machine, hands on.",

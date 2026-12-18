@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>No letters on the block | Explainers</title>
+<meta name="description" content="AI reads ready-made blocks of text, each swapped for a number. Type your own words into a real tokenizer and see why letters, long sums and Telugu trip it up.">
+<link rel="canonical" href="https://anilkumaroleti.github.io/Explainers/no-letters-on-the-block/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Explainers">
+<meta property="og:title" content="No letters on the block">
+<meta property="og:description" content="AI reads ready-made blocks of text, each swapped for a number. Type your own words into a real tokenizer and see why letters, long sums and Telugu trip it up.">
+<meta property="og:url" content="https://anilkumaroleti.github.io/Explainers/no-letters-on-the-block/">
+<meta property="og:image" content="https://anilkumaroleti.github.io/Explainers/no-letters-on-the-block/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="claude:search" content="An interactive explainer on AI tokens and tokenizers: why a chatbot can write an essay but miscount the r's in strawberry. Flip wooden printing blocks to see the ID numbers a model reads, count letters from numbers, type your own text into a real tokenizer, build blocks by merging pairs, and compare languages. Bold blue, white and salmon letterpress look.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Roboto+Slab:wght@600;800&family=Work+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161f);--ink:light-dark(#17151c,#f3f0ea);--soft:light-dark(#54505e,#b9b5c2);--blue:light-dark(#2242c7,#1a318f);--salmon:light-dark(#ffcfc0,#43241d);--red:light-dark(#c8230f,#ff7a63);--line:light-dark(#17151c33,#ffffff33);--tray:#23252e;--wood:#f3c67f;--woodlo:#b9803a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+.blue{background:var(--blue);color:#fff}.salmon{background:var(--salmon)}
+h1,h2{font-family:"Alfa Slab One","Rockwell",serif;font-weight:400;line-height:1.08;margin:0 0 16px;text-wrap:balance}
+h1{font-size:clamp(33px,5.2vw,52px);max-width:24ch}h2{font-size:clamp(27px,3.8vw,38px);max-width:24ch}
+p{margin:0 0 14px;max-width:64ch}.small{font-size:14.5px;color:var(--soft)}.blue .small{color:#dfe5ff}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px 56px;align-items:start}
+button{font:600 16px/1.2 "Work Sans",system-ui,sans-serif;min-height:44px;padding:8px 16px;border:2px solid currentColor;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+button[aria-pressed=true],button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.blue button[aria-pressed=true]{background:#fff;color:#1a318f;border-color:#fff}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}.blue :focus-visible{outline-color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;align-items:center}
+.tray{background:var(--tray);border-radius:8px;border-bottom:10px solid #0f1016;padding:18px 16px;display:flex;flex-wrap:wrap;gap:10px 5px;align-items:flex-end;align-content:flex-start}
+.b{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;min-width:34px;min-height:56px;padding:4px 9px;border-radius:4px;background:var(--wood);color:#1c120a;box-shadow:inset 0 -6px 0 var(--woodlo),inset 0 2px 0 #ffe3b0;font:800 24px/1.2 "Roboto Slab","Noto Sans Telugu","Noto Sans Devanagari",serif;white-space:pre;max-width:100%}
+.b i{font:600 13px/1.2 "Work Sans",system-ui,sans-serif;font-style:normal;padding-bottom:5px}
+.b.num{background:#c9ced8;color:#14161f;box-shadow:inset 0 -6px 0 #868d9c,inset 0 2px 0 #f1f3f7;font-variant-numeric:tabular-nums}
+.b.hit{background:#e8371f;color:#fff;box-shadow:inset 0 -6px 0 #9c1c0a,inset 0 2px 0 #ff8b76}
+.b u{text-decoration:none;opacity:.45;font-size:.7em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="band blue"><style>
+#hero{min-height:150px;margin:26px 0 18px;padding:26px 20px}#hero .b{font-size:clamp(24px,4.3vw,44px);min-height:clamp(64px,9vw,104px);padding:6px 12px}
+</style><div class="in">
+<h1>Why can AI write an essay but miscount letters?</h1>
+<p>Because it never sees the letters. Your words reach it as ready-made blocks, and each block is swapped for a number. Flip the tray to read the question the way the model does.</p>
+<div class="tray" id="hero" aria-live="polite"></div>
+<div class="row" role="group" aria-label="View"><button id="see" aria-pressed="true">What you type</button><button id="get" aria-pressed="false">What the model gets</button></div>
+<p id="heroNote"></p>
+<p class="small">The blocks are called tokens. These are real cuts and real ID numbers from OpenAI's o200k tokenizer, used by GPT-4o. Other models cut differently, but nearly all of them cut. A small ␣ marks a space carried on the block.</p>
+</div></section>
+
+<section class="band"><style>
+#gTray{min-height:112px;margin-bottom:16px}#gSay{min-height:5.2em}
+</style><div class="in">
+<h2>Now you count, from the number</h2>
+<div class="two"><div>
+<div class="row" id="gWords" role="group" aria-label="Word"></div>
+<p id="gAsk"></p>
+<div class="tray" id="gTray"></div>
+<div class="row" id="gGuess" role="group" aria-label="Your guess"></div>
+<p id="gSay" aria-live="polite"></p>
+<button class="go" id="gSpell">Spell it out</button>
+</div><div>
+<p><b>Essays suit blocks.</b> In training, the model meets the strawberry block near jam, red, summer and cream, over and over. That gives the number a rich meaning, and meaning is what an essay runs on.</p>
+<p><b>Spelling doesn't show.</b> Nothing about the number says how many r's are inside. The model can only pick that up second-hand, from text that happens to spell words out.</p>
+<p><b>Spelling it out changes the input.</b> Once each letter has its own block, the same number turns up once per r. Now there is something to count.</p>
+<p><b>Blocks aren't the whole story.</b> One 2024 study found models could often recognise the letters in a word and still count them wrongly, more so in longer words and with repeated letters. Keeping a tally is a weak spot of its own. Newer chatbots can get strawberry right by spelling it out or running code first.</p>
+</div></div></div></section>
+
+<section class="band salmon"><style>
+textarea{width:100%;font:500 18px/1.45 "Work Sans","Noto Sans Telugu",system-ui,sans-serif;padding:12px 14px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical}
+#own{min-height:150px;margin:16px 0}#own .b{font-size:20px;min-height:50px;padding:4px 7px}
+.fig{display:flex;flex-wrap:wrap;gap:6px 36px;margin:0 0 6px}.fig b{font:400 40px/1.1 "Alfa Slab One","Rockwell",serif;margin-right:8px}
+.salmon .small{color:var(--ink)}
+</style><div class="in">
+<h2>Cut your own words</h2>
+<p>Try your name, your town, another language or a long number. Common words stay whole. Rare ones split.</p>
+<div class="row" id="pre" role="group" aria-label="Examples"></div>
+<label for="txt"><b>Your text</b></label>
+<textarea id="txt" rows="2" maxlength="600"></textarea>
+<div class="tray" id="own"></div>
+<div class="fig"><span><b id="nT"></b>blocks</span><span><b id="nC"></b>characters</span></div>
+<div class="row"><button id="flip" aria-pressed="false">Show the numbers</button></div>
+<p id="ownNote" aria-live="polite"></p>
+<p class="small">The cutting happens in your browser; your text isn't sent anywhere. The first time you type, the page fetches the full list of about 200,000 blocks (around 1 MB).</p>
+</div></section>
+
+<section class="band"><style>
+.w{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:6px}.w>span{font-weight:700;text-align:right}
+.w>div{display:flex;flex-wrap:wrap;gap:3px}#bpe .b,#test .b{font-size:18px;min-height:40px;min-width:25px;padding:2px 6px}
+#test{margin:8px 0 12px}#bSay{min-height:3.2em}
+</style><div class="in">
+<h2>Nobody chose the blocks. They were counted.</h2>
+<div class="two"><div>
+<p>Start with single letters. Find the pair that sits side by side most often, and glue it into one block. Repeat. A real tokenizer does this about 200,000 times over a huge pile of text. This one does it 13 times over five words.</p>
+<p id="bSay" aria-live="polite"></p>
+<div class="row"><button class="go" id="bNext">Glue the top pair</button><button id="bBack">Undo</button><button id="bReset">Start again</button></div>
+<p style="margin-top:22px"><b>A word it has never met</b></p>
+<div class="tray" id="test"></div>
+<p>So a rare word splits: no one wrote it often enough to earn its own block. It gets built from scraps of commoner words.</p>
+</div><div><p><b>The training pile</b>, with how often each word appears</p><div id="bpe"></div></div></div>
+</div></section>
+
+<section class="band salmon"><style>
+.l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:4px 24px;padding:14px 0;border-top:2px solid var(--line);align-items:center}
+.l q{quotes:none;display:block;font-size:16px;overflow-wrap:anywhere}.bar{display:flex;align-items:center;gap:8px;margin:3px 0;font-weight:700;font-size:15px}
+.bar i{display:block;height:20px;background:var(--ink);opacity:.45;border-radius:2px}.bar.n i{background:var(--red);opacity:1}
+@media(max-width:600px){.l{grid-template-columns:minmax(0,1fr)}}
+</style><div class="in">
+<h2>The same sentence costs more in Telugu</h2>
+<p>AI services usually charge by the token, and tokens also use up the space a model can read at once. The training text leans heavily towards English, so English earned more whole-word blocks. This is one sentence, “I will come home tomorrow evening.” in five languages.</p>
+<div id="lang"></div>
+<p style="margin-top:18px">A newer, bigger block list closed much of the gap. On Microsoft's longer sample texts, Telugu took about 3.6 times fewer tokens than before. In this sentence it still takes twice as many as English.</p>
+<p class="small">Grey bar: the older cl100k tokenizer (GPT-4). Red bar: o200k (GPT-4o). One short sentence, translated for this page, so treat the ratios as an example and not an average.</p>
+</div></section>
+
+<section class="band"><style>
+#dig{display:grid;gap:6px;justify-content:start;margin:6px 0 14px}.d{display:grid;grid-template-columns:repeat(9,minmax(0,38px));gap:0}
+.d span{height:48px;display:grid;place-items:center;font:800 24px/1 "Roboto Slab",serif;color:#1c120a;background:var(--wood);box-shadow:inset 0 -5px 0 var(--woodlo)}
+.d .x{background:none;box-shadow:none;color:var(--ink)}.d .s{border-left:3px solid var(--bg);border-radius:5px 0 0 5px}.d .e{border-radius:0 5px 5px 0}.d .s.e{border-radius:5px}
+.d.sum{border-top:3px solid var(--ink);padding-top:4px}
+</style><div class="in">
+<h2>Long numbers are cut in the wrong place</h2>
+<div class="two"><div>
+<div class="row" role="group" aria-label="Number format"><button id="plain" aria-pressed="true">Plain digits</button><button id="comma" aria-pressed="false">With commas</button></div>
+<div id="dig"></div><p id="dSay" aria-live="polite"></p>
+</div><div>
+<p>On paper you line up the units and work leftwards. This tokenizer chops digits into threes from the left, so the blocks in the two numbers don't match up by place.</p>
+<p>In a 2024 study of GPT-3.5 and GPT-4, simply adding commas made the cuts line up from the right, and addition improved a lot.</p>
+<p>So a slip in long arithmetic isn't carelessness. The model is adding numbers whose columns were scrambled before it saw them.</p>
+</div></div></div></section>
+
+<section class="band blue"><style>
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 40px;margin:24px 0}.tips h3{font:800 21px/1.25 "Roboto Slab",serif;margin:0 0 6px}
+.say{background:#fff;color:#17151c;border-radius:6px;padding:10px 14px;font-weight:600;margin-top:10px}
+.blue a{color:#fff}#src{border-top:2px solid #ffffff55;padding-top:18px}#src li{margin-bottom:6px;font-size:15px}
+</style><div class="in">
+<h2>Ask for words freely. For letters and digits, ask for code.</h2>
+<div class="tips">
+<div><h3>Counting or exact sums</h3>Code sees every character, so it doesn't have to guess.<div class="say">“Use code to count the r's.”</div></div>
+<div><h3>No code available</h3>Make it break the word into letters before it answers.<div class="say">“Spell the word one letter per line, then count.”</div></div>
+<div><h3>Codes, names and IDs</h3>Rare strings split into odd scraps. Compare them with the original yourself.<div class="say">“Copy this ID exactly, then I'll check it.”</div></div>
+</div>
+<p>A brilliant essay and a silly miscount can come from the same machine on the same day. One is about meaning. The other is about marks it was never shown.</p>
+<div id="src"><b>Sources</b><ul>
+<li><a href="https://arxiv.org/abs/2412.18626">Fu and others, Why Do Large Language Models Struggle to Count Letters? (2024)</a></li>
+<li><a href="https://arxiv.org/abs/2505.14172">Cosma and others, The Strawberry Problem (2025)</a></li>
+<li><a href="https://arxiv.org/abs/2402.14903">Singh and Strouse, Tokenization counts (2024)</a></li>
+<li><a href="https://arxiv.org/abs/2305.15425">Petrov and others, Language Model Tokenizers Introduce Unfairness Between Languages (2023)</a></li>
+<li><a href="https://techcommunity.microsoft.com/t5/ai-azure-ai-services-blog/exploring-the-new-frontier-of-ai-openai-s-gpt-4-o-for-indic/ba-p/4142383">Microsoft, GPT-4o for Indic languages (2024)</a></li>
+<li><a href="https://arxiv.org/abs/1508.07909">Sennrich and others, the paper that brought pair-merging to language models (2015)</a></li>
+<li><a href="https://www.npmjs.com/package/gpt-tokenizer">gpt-tokenizer</a>, the open-source cutter used on this page</li>
+</ul></div>
+</div></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),P={"How many r's are in strawberry?":[["How",5299],[" many",1991],[" r",428],["'s",885],[" are",553],[" in",306],[" strawberry",101830],["?",30]],"strawberry":[["st",302],["raw",1618],["berry",19772]],"My flight to Vijayawada leaves at 6.":[["My",5444],[" flight",15243],[" to",316],[" Vijay",144542],["aw",1134],["ada",1194],[" leaves",15657],[" at",540],[" ",220],["6",21],[".",13]],"నేను రేపు సాయంత్రం ఇంటికి వస్తాను.":[["నే",53263],["ను",18196],[" ర",10228],["ేప",68177],["ు",1642],[" స",5945],["ాయ",16997],["ంత్ర",60609],["ం",6295],[" ఇంట",95223],["ికి",21928],[" వస్త",94191],["ాను",66871],[".",13]],"antidisestablishmentarianism":[["ant",493],["idis",129901],["est",376],["ablishment",160388],["arian",21203],["ism",2367]],"The 👩‍🚀 waved":[["The",976],[" ",61138],["👩",102],["‍",2524],["",112927],["🚀",222],[" waved",135473]]," strawberry":[[" strawberry",101830]]," s t r a w b e r r y":[[" s",265],[" t",260],[" r",428],[" a",261],[" w",286],[" b",287],[" e",319],[" r",428],[" r",428],[" y",342]]," Mississippi":[[" Mississippi",48355]]," M i s s i s s i p p i":[[" M",391],[" i",575],[" s",265],[" s",265],[" i",575],[" s",265],[" s",265],[" i",575],[" p",275],[" p",275],[" i",575]]," banana":[[" banana",60252]]," b a n a n a":[[" b",287],[" a",261],[" n",297],[" a",261],[" n",297],[" a",261]]," raspberry":[[" raspberry",134404]]," r a s p b e r r y":[[" r",428],[" a",261],[" s",265],[" p",275],[" b",287],[" e",319],[" r",428],[" r",428],[" y",342]]};
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const face=s=>s.includes('\uFFFD')?'½':esc(s).replace(/^ /,'<u>␣</u>').replace(/\n/g,'↵');
+const blk=([s,n],num,hit)=>`<span class="b${num?' num':''}${hit?' hit':''}"><span>${num?n:face(s)}</span></span>`;
+const press=(on,off)=>{on.setAttribute('aria-pressed','true');off.setAttribute('aria-pressed','false')};
+
+/* opening tray */
+const Q="How many r's are in strawberry?";
+const hero=num=>{$('hero').innerHTML=P[Q].map(t=>blk(t,num)).join('');num?press($('get'),$('see')):press($('see'),$('get'));
+ $('heroNote').innerHTML=num?'Eight numbers. The whole of <b>strawberry</b> is 101830. Where are the r\'s?':'Thirty-one characters, eight blocks. Notice that <b>strawberry</b> is a single block here.'};
+$('see').onclick=()=>hero(false);$('get').onclick=()=>hero(true);hero(false);
+
+/* counting game */
+const G=[['strawberry','r'],['Mississippi','s'],['banana','a'],['raspberry','r']];let g=0;
+const game=()=>{const[w,l]=G[g];$('gWords').innerHTML=G.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===g}">${x[0]}</button>`).join('');
+ $('gAsk').innerHTML=`How many <b>${l}</b>'s are in this block?`;$('gTray').innerHTML=blk(P[' '+w][0],true);
+ $('gGuess').innerHTML=[1,2,3,4,5].map(n=>`<button data-n="${n}">${n}</button>`).join('');
+ $('gSay').textContent='Pretend you have never seen the word, only this number. Pick an answer.';$('gSpell').disabled=false};
+$('gWords').onclick=e=>{const b=e.target.closest('button');if(b){g=+b.dataset.i;game();$('gWords').children[g].focus()}};
+$('gGuess').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[w,l]=G[g],ok=[...w].filter(c=>c===l).length===+b.dataset.n;
+ for(const x of $('gGuess').children)x.setAttribute('aria-pressed',x===b);
+ $('gSay').textContent=ok?'Right, but only because you know how the word is spelled. The number gave you no help. Spell it out to see the difference.':'Not this time, and the number was no help, was it? Spell it out and try again.'};
+$('gSpell').onclick=()=>{const[w,l]=G[g],T=P[' '+[...w].join(' ')],h=T.filter(t=>t[0].trim()===l);
+ $('gTray').innerHTML=T.map(t=>{const k=t[0].trim()===l;return`<span class="b ${k?'hit':'num'}">${t[1]}<i>${t[0].trim()}</i></span>`}).join('');
+ $('gSay').innerHTML=`One block per letter. The number <b>${h[0][1]}</b> appears <b>${h.length} times</b>, so there are ${h.length} ${l}'s. Same word, but now the answer is on the tray.`;$('gSpell').disabled=true};
+game();
+
+/* cut your own */
+const X=[['A question',Q],['One word alone','strawberry'],['A town','My flight to Vijayawada leaves at 6.'],['Telugu','నేను రేపు సాయంత్రం ఇంటికి వస్తాను.'],['A long word','antidisestablishmentarianism'],['An emoji','The 👩‍🚀 waved']];
+const N={[X[1][1]]:'On its own, with no space in front, strawberry falls into three blocks. Inside a sentence it was one. The same word can be cut two ways.',[X[2][1]]:'Vijay has a block of its own, so the town is built as Vijay + aw + ada.',[X[3][1]]:'Some blocks hold only part of a written syllable, which is why a few marks look detached.',[X[5][1]]:'½ marks a block that holds only part of a character. One small astronaut takes five blocks.'};
+let nums=false,cur=P[Q],enc=null,wait=null,seq=0;
+const paint=note=>{const t=$('txt').value;$('own').innerHTML=cur.map(x=>blk(x,nums)).join('');$('nT').textContent=cur.length;$('nC').textContent=[...t].length;$('ownNote').textContent=note??N[t]??''};
+const load=()=>wait??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/gpt-tokenizer@3.4.0/dist/o200k_base.js';s.onload=()=>{enc=self.GPTTokenizer_o200k_base;enc?ok():no()};s.onerror=()=>{wait=null;s.remove();no()};document.body.append(s)});
+const cut=async()=>{const t=$('txt').value,me=++seq;if(P[t]){cur=P[t];return paint()}
+ if(!enc){$('ownNote').textContent='Fetching the block list…';try{await load()}catch{if(me===seq)$('ownNote').textContent="The block list didn't load, so the tray still shows the last text. The examples above work without it.";return}if(me!==seq)return}
+ cur=enc.encode(t,{disallowedSpecial:new Set()}).map(i=>[enc.decode([i]),i]);paint()};
+$('pre').innerHTML=X.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('');
+$('pre').onclick=e=>{const b=e.target.closest('button');if(b){$('txt').value=X[b.dataset.i][1];cut()}};
+$('txt').oninput=cut;$('flip').onclick=()=>{nums=!nums;$('flip').setAttribute('aria-pressed',nums);$('flip').textContent=nums?'Show the text':'Show the numbers';paint()};
+$('txt').value=Q;paint();
+const hot=self.claude?.hot;hot?.snapshot?.(()=>({t:$('txt').value}));hot?.ready?.(d=>{if(d?.t&&d.t!==Q){$('txt').value=d.t;cut()}});
+
+/* pair merging, run for real */
+const W=[['berry',5],['straw',4],['strawberry',3],['blue',3],['blueberry',2]];let M=[];
+const glue=(a,[x,y])=>{const o=[];for(let i=0;i<a.length;i++)if(a[i]===x&&a[i+1]===y){o.push(x+y);i++}else o.push(a[i]);return o};
+const seg=w=>M.reduce(glue,[...w]);
+const top1=()=>{const c=new Map;for(const[w,n]of W){const s=seg(w);for(let i=0;i+1<s.length;i++){const k=s[i]+'|'+s[i+1];c.set(k,(c.get(k)||0)+n)}}
+ let b=null;for(const[k,n]of c)if(!b||n>b[1])b=[k,n];return b&&[b[0].split('|'),b[1]]};
+const bpe=()=>{const t=top1(),last=M.at(-1)?.join('');
+ $('bpe').innerHTML=W.map(([w,n])=>`<div class="w"><span>${n}×</span><div>${seg(w).map(s=>blk([s],false,s===last)).join('')}</div></div>`).join('');
+ $('test').innerHTML=seg('raspberry').map(s=>blk([s],false,s===last)).join('');
+ $('bSay').innerHTML=(last?`Glue ${M.length} made <b>${last}</b>. `:'Nothing glued yet. ')+(t?`Top pair now: <b>${t[0][0]} + ${t[0][1]}</b>, seen ${t[1]} times.`:'Every word in the pile is now one block.');
+ $('bNext').disabled=!t;$('bBack').disabled=$('bReset').disabled=!M.length};
+$('bNext').onclick=()=>{const t=top1();if(t)M.push(t[0]);bpe()};$('bBack').onclick=()=>{M.pop();bpe()};$('bReset').onclick=()=>{M=[];bpe()};
+for(let i=0;i<3;i++)M.push(top1()[0]);bpe();
+
+/* languages */
+const L=[["English","en","I will come home tomorrow evening.",7,7],["Hindi","hi","मैं कल शाम को घर आऊँगा।",26,10],["Kannada","kn","ನಾನು ನಾಳೆ ಸಂಜೆ ಮನೆಗೆ ಬರುತ್ತೇನೆ.",53,11],["Tamil","ta","நான் நாளை மாலை வீட்டிற்கு வருவேன்.",49,12],["Telugu","te","నేను రేపు సాయంత్రం ఇంటికి వస్తాను.",59,14]];
+$('lang').innerHTML=L.map(([n,c,s,o,k])=>`<div class="l"><div><b>${n}</b><q lang="${c}">${s}</q></div><div><div class="bar"><i style="width:${o/59*80}%"></i>${o}</div><div class="bar n"><i style="width:${k/59*80}%"></i>${k}</div></div></div>`).join('');
+
+/* digits */
+const D={plain:[['123','456','7'],['890','12']],comma:[['1',',','234',',','567'],['89',',','012']]};
+const line=(a,sign)=>{const c=a.flatMap(t=>[...t].map((d,i)=>`<span class="${i?'':'s'}${i===t.length-1?' e':''}">${d}</span>`));const pad=9-c.length;return`<div class="d">${Array.from({length:pad},(_,i)=>`<span class="x">${i===0&&sign?'+':''}</span>`).join('')}${c.join('')}</div>`};
+const dig=k=>{const s=k==='comma'?'1,323,579':'1323579';$('dig').innerHTML=line(D[k][0])+line(D[k][1],1)+`<div class="d sum">${[...s.padStart(9)].map(d=>`<span class="x">${d}</span>`).join('')}</div>`;
+ k==='comma'?press($('comma'),$('plain')):press($('plain'),$('comma'));
+ $('dSay').innerHTML=k==='comma'?'Now <b>567</b> sits over <b>012</b>, and <b>234</b> over <b>89</b>. The blocks share their columns.':'The <b>7</b> is a block by itself, sitting over the end of <b>12</b>. No two blocks cover the same columns.'};
+$('plain').onclick=()=>dig('plain');$('comma').onclick=()=>dig('comma');dig('plain');
+}</script>
+<div data-next style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;padding:40px 16px 0;margin:0;position:relative;z-index:1"><a href="../how-llms-work/" style="display:block;max-width:620px;margin:0 auto;padding:20px 24px 22px;border-radius:18px;background:#101828;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.3);font:400 16px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:left"><span style="display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#FFD873">Next question</span><span style="display:block;margin-top:8px;font-size:20px;line-height:1.3;font-weight:600">The words are numbers now. How does the model turn them into an answer?</span><span style="display:block;margin-top:12px;font-weight:600;color:#FFD873">How LLMs Work <span aria-hidden="true">&rarr;</span></span></a></div>
+<div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
+</body>
+</html>
