@@ -76,8 +76,10 @@ svg text{paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:
 @media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}.lead{font-size:18px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<style data-xp-fix>.xp-skip{position:fixed;left:12px;top:-80px;z-index:9999;padding:12px 16px;border-radius:0 0 8px 8px;background:#111;color:#fff;font:600 16px/1.2 system-ui,sans-serif;text-decoration:none}.xp-skip:focus{top:0;outline:3px solid #fff;outline-offset:-5px}input[type="checkbox"]{min-width:20px;min-height:20px}label:has(>input[type="checkbox"]){min-height:24px}</style>
 </head>
 <body>
+<a class="xp-skip" href="#top">Skip to content</a>
 <style>
 .top{background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px);position:relative;z-index:30}
 @media(min-width:900px){.top{position:sticky;top:0}}
@@ -108,6 +110,7 @@ svg text{paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:
  </div>
 </nav>
 
+<main id="xp-main" style="display:contents">
 <header class="band hero" id="top">
  <div class="wrap">
   <div class="hero-top">
@@ -323,7 +326,7 @@ svg text{paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:
      <span class="num">Reason 3</span>
      <h3>It needed hardware shaped like it</h3>
      <div class="fig" id="hwFig" role="img" aria-label="Chart of time to process one layer against the number of processor cores. The recurrent network stops improving after about a thousand cores; the Transformer keeps getting faster."><svg id="hwSvg"></svg></div>
-     <label class="rng"><span>Processor cores <b id="hwPv">3,548</b></span><input type="range" id="hwP" min="0" max="5" step="0.05" value="3.55"></label>
+     <label class="rng"><span>Processor cores <b id="hwPv">3,584</b></span><input type="range" id="hwP" min="0" max="5" step="any" value="3.5544"></label>
      <p class="readout" id="hwOut" aria-live="polite"></p>
      <p>Comparing every word with every word is more total arithmetic than reading once. On a chip with a few cores the Transformer is the slower choice. With the thousands of cores in a 2016 GPU it wins easily, because the recurrent network is stuck waiting on itself. Ideas win when the hardware suits them.</p>
      <details class="small"><summary>The cost model</summary><p style="margin-top:8px">One layer, 512 tokens, vectors 512 wide. Each recurrent step does 512×512 multiply-adds and pays a fixed wait of 2,000 cycles before the next can start. The Transformer layer does its projections and all-pairs scores spread perfectly across the cores, plus six fixed waits. Real numbers differ; the shape doesn't.</p></details>
@@ -1185,7 +1188,7 @@ Hr.addEventListener('input',upd);upd();
 (()=>{try{
 const T=['The','animal',"didn't",'cross','the','street','because','it','was','too','tired'];
 const HD=[{t:'Head A: looks one word back',c:'ffn',e:T.map((_,i)=>i?[i,i-1,1]:null).filter(Boolean)},{t:'Head B: links a pronoun to its noun',c:'att',e:[[7,1,1],[7,5,.25]]},{t:'Head C: links verbs to who and what',c:'emb',e:[[3,1,1],[3,5,.8],[2,1,.55],[10,1,.7]]},{t:'Head D: parks on the first word when nothing fits',c:'old',e:T.map((_,i)=>i?[i,0,.45]:null).filter(Boolean)}];
-U.$('#heads').innerHTML=HD.map((h,k)=>`<div><h4>${h.t}</h4><div class="fig"><svg id="hd${k}"></svg></div></div>`).join('');
+U.$('#heads').innerHTML=HD.map((h,k)=>`<div><h4>${h.t}</h4><div class="fig"><svg id="hd${k}" role="img" aria-label="${h.t.replace(/<[^>]+>|"/g,'')}: lines show which words this head links"></svg></div></div>`).join('');
 HD.forEach((h,k)=>U.fig('hd'+k,(W,Hh)=>{const m=8,sp=(W-2*m)/T.length,X=i=>m+sp*(i+.5),base=Hh-74;let s='';
  h.e.forEach(([i,j,w])=>{const a=Math.min(i,j),b=Math.max(i,j),rx=(X(b)-X(a))/2,ry=Math.min(base-10,rx*.8);s+=`<path d="M${X(a).toFixed(1)} ${base}A${rx.toFixed(1)} ${ry.toFixed(1)} 0 0 1 ${X(b).toFixed(1)} ${base}" fill="none" class="s-${h.c}" style="stroke-width:${(1.2+w*3).toFixed(1)}px;opacity:${(.35+.65*w).toFixed(2)}"/>`});
  T.forEach((t,i)=>s+=`<circle cx="${X(i).toFixed(1)}" cy="${base}" r="2.5" class="f-ink"/><text x="${(X(i)+4).toFixed(1)}" y="${base+15}" text-anchor="end" transform="rotate(-45 ${(X(i)+4).toFixed(1)} ${base+15})" class="t-tok" style="font-size:13px">${U.esc(t)}</text>`);
@@ -1322,6 +1325,7 @@ function upd(){const n=NS[+R.value],pairs=n*n,gb=pairs*2/1e9;Rv.textContent=n.to
 R.addEventListener('input',upd);upd();
 }catch(e){console.error('price',e)}})();
 </script>
+</main>
 <div data-next style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;padding:40px 16px 0;margin:0;position:relative;z-index:1"><a href="../how-llms-work/" style="display:block;max-width:620px;margin:0 auto;padding:20px 24px 22px;border-radius:18px;background:#101828;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.3);font:400 16px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:left"><span style="display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#FFD873">Next question</span><span style="display:block;margin-top:8px;font-size:20px;line-height:1.3;font-weight:600">How does an AI chatbot write its answers?</span><span style="display:block;margin-top:12px;font-weight:600;color:#FFD873">How LLMs Work <span aria-hidden="true">&rarr;</span></span></a></div>
 <div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
 </body>

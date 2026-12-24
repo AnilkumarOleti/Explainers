@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&display=swap">
 <style>
 :root{
-  --paper:#F3F5F1; --paper-2:#E7EBE5; --card:#FFFFFF; --ink:#1B211F; --muted:#56605B; --faint:#8A938E;
+  --paper:#F3F5F1; --paper-2:#E7EBE5; --card:#FFFFFF; --ink:#1B211F; --muted:#56605B; --faint:#6e7772;
   --rule:#CDD3CD; --pencil:#2F57A8; --pencil-soft:rgba(47,87,168,.10);
   --gel:#C9860F; --gel-bright:#E9A92A; --gel-soft:rgba(233,169,42,.20); --standby:#B23A2F;
   --stage:#141816; --stage-ink:#EDEFEA;
@@ -160,7 +160,7 @@ textarea:focus{outline:none}
 .slide .doc li{margin-bottom:.6cqw}
 .slide .bill h4{font:400 4.7cqw/1.12 var(--display); margin:0 0 2cqw; color:#141816; max-width:30ch}
 .slide .bill svg{width:100%; height:auto; display:block}
-.slide .src{position:absolute; right:5%; bottom:3.5%; font:1.5cqw var(--script); color:#8A938E}
+.slide .src{position:absolute; right:5%; bottom:3.5%; font:1.5cqw var(--script); color:#5f6864}
 .slide .stamp{position:absolute; right:4%; top:5%; font:700 2cqw var(--script); letter-spacing:.12em; padding:.6cqw 1.2cqw; border:2px solid; border-radius:4px; transform:rotate(4deg)}
 .stamp.bad{color:#B23A2F}
 .stamp.good{color:#2F57A8}
@@ -222,6 +222,7 @@ textarea:focus{outline:none}
 @media (max-width:460px){ .qs,.resets{grid-template-columns:1fr} }
 @media (prefers-reduced-motion: reduce){ *{transition:none!important; animation:none!important} }
 </style>
+<style data-xp-fix>@media (max-width:560px){#slide svg{min-width:399px!important;max-width:none!important}#slide svg text[font-size="11"]{font-size:15px!important}#slide svg text[font-size="13"]{font-size:15px!important}#slide svg text[font-size="12"]{font-size:15px!important}#slide :has(>svg){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}#slide :has(>svg)>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}}input[type="range"]{min-height:24px}</style>
 </head>
 <body>
 <header class="stage">
@@ -458,7 +459,7 @@ textarea:focus{outline:none}
 
 <footer class="curtain">
   <p class="big">A document is something people read. A talk is something you walk them through, once, in order.</p>
-  <p>Further reading: Barbara Minto, <em>The Pyramid Principle</em> (lead with the answer). Michael Alley, <em>The Craft of Scientific Presentations</em> (assertion–evidence slides). Richard E. Mayer, <em>Multimedia Learning</em> (the redundancy principle). Alison Wood Brooks, “Get Excited: Reappraising Pre-Performance Anxiety as Excitement,” <em>Journal of Experimental Psychology: General</em>, 2014.</p>
+  <p>Further reading: Barbara Minto, <em>The Pyramid Principle</em> (lead with the answer). Michael Alley, <em>The Craft of Scientific Presentations</em> (assertion–evidence slides). Richard E. Mayer, <a href="https://doi.org/10.1017/CBO9780511811678"><em>Multimedia Learning</em></a> (the redundancy principle). Alison Wood Brooks, <a href="https://doi.org/10.1037/a0035325">“Get Excited: Reappraising Pre-Performance Anxiety as Excitement,”</a> <em>Journal of Experimental Psychology: General</em>, 2014. Neil Bradbury, <a href="https://doi.org/10.1152/advan.00109.2016">“Attention Span During Lectures: 8 Seconds, 10 Minutes, or More?”</a> <em>Advances in Physiology Education</em>, 2016.</p>
 </footer>
 </main>
 

@@ -24,7 +24,7 @@
 /* Layout: one column of big pictures, a factory-floor metaphor, one capsule switch that changes every picture */
 :root{
   --bg:#EDF1F0; --surface:#F8FAF9; --ink:#14242B; --muted:#5B6C71; --line:#CAD4D3;
-  --amber:#E09A12; --amber-soft:#F6DDA5; --teal:#11877A; --teal-soft:#BFE3DD;
+  --amber:#E09A12; --amber-soft:#F6DDA5; --teal:#0f796d; --teal-soft:#BFE3DD;
   --vessel:#F3D6D6; --blood:#B8323C; --cell:#EBCFC7; --cell-edge:#A55447; --machine:#DCE3E2;
   --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
   --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -280,6 +280,8 @@ td:first-child{font-weight:700}
   *{transition-duration:.01ms!important}
 }
 </style>
+<style data-xp>.xp-src{list-style:disc;margin:0;padding:0 0 0 20px}.xp-src li{margin:0 0 8px;padding:0;max-width:none;color:inherit}.xp-src a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style>
+<style data-xp-fix>@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) p.deep-h,:root:not([data-theme="dark"]) span.yr{color:#90630c!important}}:root[data-theme="light"] p.deep-h,:root[data-theme="light"] span.yr{color:#90630c!important}@media (max-width:560px){svg[data-xp="1"] text.lbl.t-muted:not([font-size]):not([style*="font-size"]){font-size:21.5px!important}svg[data-xp="5"]{min-width:527px!important;max-width:none!important}svg[data-xp="5"] text.m:not([font-size]):not([style*="font-size"]){font-size:15.5px!important}svg[data-xp="5"] text.m.t-muted:not([font-size]):not([style*="font-size"]){font-size:15.5px!important}svg[data-xp="6"] text.lbl.t-ink:not([font-size]):not([style*="font-size"]){font-size:21.5px!important}svg[data-xp="6"] text.lbl.t-muted:not([font-size]):not([style*="font-size"]){font-size:21.5px!important}svg[data-xp="7"]{min-width:527px!important;max-width:none!important}svg[data-xp="7"] text:not([class]):not([font-size]):not([style*="font-size"]){font-size:15.5px!important}svg[data-xp="7"] text.t-amber:not([font-size]):not([style*="font-size"]){font-size:15.5px!important}svg[data-xp="7"] text.m.t-muted[style*="font-size:12px"]{font-size:15.5px!important}svg[data-xp="10"]{min-width:644px!important;max-width:none!important}svg[data-xp="10"] text.m:not([font-size]):not([style*="font-size"]){font-size:14.5px!important}svg[data-xp="10"] text.m.t-amber:not([font-size]):not([style*="font-size"]){font-size:14.5px!important}svg[data-xp="10"] text.m.t-muted[style*="font-size:12px"]{font-size:14.5px!important}svg[data-xp="10"] g[style*="font-size:12px"] text:not([font-size]):not([style*="font-size"]){font-size:14.5px!important}svg[data-xp="11"]{min-width:702px!important;max-width:none!important}svg[data-xp="11"] text.m.t-ink[style*="font-size:11px"]{font-size:12px!important}svg[data-xp="12"] text.lbl.t-ink:not([font-size]):not([style*="font-size"]){font-size:26.5px!important}svg[data-xp="13"] text.m.t-muted[style*="font-size:12px"]{font-size:14.5px!important}svg[data-xp="13"] text.m.t-plum:not([font-size]):not([style*="font-size"]){font-size:14.5px!important}svg[data-xp="15"]{min-width:452px!important;max-width:none!important}:has(>svg[data-xp="5"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="5"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}:has(>svg[data-xp="7"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="7"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}:has(>svg[data-xp="10"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="10"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}:has(>svg[data-xp="11"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="11"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}:has(>svg[data-xp="15"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="15"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}}</style>
 </head>
 <body>
 <div id="app">
@@ -291,7 +293,7 @@ td:first-child{font-weight:700}
     <h1>Statins</h1>
     <p class="lede">They tell your liver to <b>make less</b> cholesterol and <b>clean up more</b> of it from your blood.</p>
     <div class="fig">
-      <svg viewBox="0 0 640 330" role="img" aria-label="A liver drawn as a factory with a chimney puffing out yellow cholesterol. With the statin on, a pill plugs the chimney and the puffs slow down.">
+      <svg data-xp="1" viewBox="0 0 640 330" role="img" aria-label="A liver drawn as a factory with a chimney puffing out yellow cholesterol. With the statin on, a pill plugs the chimney and the puffs slow down.">
         <rect class="chimney" x="372" y="20" width="40" height="80" rx="6"/>
         <g>
           <circle class="puff" cx="392" cy="20" r="16"/>
@@ -339,7 +341,7 @@ td:first-child{font-weight:700}
     <div class="sub">
       <h3>Meet the truck: one LDL particle</h3>
       <div class="fig">
-        <svg viewBox="0 0 800 330" role="img" aria-label="Cutaway of an LDL particle: a ball with a shell of phospholipids and free cholesterol, a core packed with cholesteryl esters, and one long ApoB-100 protein wrapped around the outside.">
+        <svg data-xp="5" viewBox="0 0 800 330" role="img" aria-label="Cutaway of an LDL particle: a ball with a shell of phospholipids and free cholesterol, a core packed with cholesteryl esters, and one long ApoB-100 protein wrapped around the outside.">
           <circle cx="250" cy="160" r="126" style="fill:var(--amber-soft)"/>
           <g id="core"></g>
           <g id="shell"></g>
@@ -372,7 +374,7 @@ td:first-child{font-weight:700}
       <h2>Mostly, you make it</h2>
     </div>
     <div class="fig">
-      <svg viewBox="0 0 640 260" role="img" aria-label="A thin pipe from food and a thick pipe from the liver both feed cholesterol into the blood. The liver's pipe is much bigger.">
+      <svg data-xp="6" viewBox="0 0 640 260" role="img" aria-label="A thin pipe from food and a thick pipe from the liver both feed cholesterol into the blood. The liver's pipe is much bigger.">
         <rect class="vessel" x="20" y="180" width="600" height="56" rx="28"/>
         <text class="lbl t-ink" x="270" y="214">Blood</text>
         <!-- food -->
@@ -407,7 +409,7 @@ td:first-child{font-weight:700}
       <h2>A long assembly line</h2>
     </div>
     <div class="fig">
-      <svg id="conv" viewBox="0 0 800 290" role="img" aria-label="An assembly line from acetyl-CoA to cholesterol, through HMG-CoA, mevalonate, FPP, squalene and lanosterol. Grey raw parts move along a belt through several machines and come out as yellow cholesterol. One machine, the key step, controls the speed. With the statin on, a pill is jammed into that machine and most parts stop there.">
+      <svg data-xp="7" id="conv" viewBox="0 0 800 290" role="img" aria-label="An assembly line from acetyl-CoA to cholesterol, through HMG-CoA, mevalonate, FPP, squalene and lanosterol. Grey raw parts move along a belt through several machines and come out as yellow cholesterol. One machine, the key step, controls the speed. With the statin on, a pill is jammed into that machine and most parts stop there.">
         <text class="lbl t-muted" x="20" y="40">Acetyl-CoA in</text>
         <text class="lbl t-amber" x="660" y="40">Cholesterol</text>
         <rect class="belt" x="20" y="214" width="740" height="18" rx="9"/>
@@ -480,7 +482,7 @@ td:first-child{font-weight:700}
       <h2>One jam, many products</h2>
     </div>
     <div class="fig" style="overflow-x:auto">
-      <svg viewBox="0 0 920 330" style="min-width:560px" role="img" aria-label="The mevalonate pathway. Acetyl-CoA to HMG-CoA, then HMG-CoA reductase makes mevalonate, then FPP. FPP branches to squalene, lanosterol and cholesterol, and also to CoQ10, dolichol and prenyl tags. With the statin on, everything after the HMG-CoA reductase step dims.">
+      <svg data-xp="10" viewBox="0 0 920 330" style="min-width:560px" role="img" aria-label="The mevalonate pathway. Acetyl-CoA to HMG-CoA, then HMG-CoA reductase makes mevalonate, then FPP. FPP branches to squalene, lanosterol and cholesterol, and also to CoQ10, dolichol and prenyl tags. With the statin on, everything after the HMG-CoA reductase step dims.">
         <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 Z"/></marker></defs>
         <g class="node"><rect x="10" y="70" width="110" height="40" rx="20"/><text class="m" x="65" y="95" text-anchor="middle">Acetyl-CoA</text></g>
         <path class="arrow" d="M122,90 H150" marker-end="url(#ah)"/>
@@ -530,7 +532,7 @@ td:first-child{font-weight:700}
       <h2>A cholesterol thermostat</h2>
     </div>
       <div class="fig" style="overflow-x:auto">
-        <svg viewBox="0 0 820 310" style="min-width:540px" role="img" aria-label="The SREBP-2 switch. In the ER membrane, SCAP holds SREBP-2 and is anchored by Insig. When cholesterol drops, SCAP carries SREBP-2 to the Golgi, where two enzymes cut it. The freed fragment enters the nucleus and switches on the LDLR, HMGCR and PCSK9 genes.">
+        <svg data-xp="11" viewBox="0 0 820 310" style="min-width:540px" role="img" aria-label="The SREBP-2 switch. In the ER membrane, SCAP holds SREBP-2 and is anchored by Insig. When cholesterol drops, SCAP carries SREBP-2 to the Golgi, where two enzymes cut it. The freed fragment enters the nucleus and switches on the LDLR, HMGCR and PCSK9 genes.">
           <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 Z"/></marker></defs>
           <!-- ER -->
           <path class="er" d="M20,180 q15,-8 30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0"/>
@@ -596,7 +598,7 @@ td:first-child{font-weight:700}
       <h2>The liver goes shopping</h2>
     </div>
     <div class="fig">
-      <svg id="rec" viewBox="0 0 800 380" role="img" aria-label="Top: a blood vessel full of yellow LDL particles. Bottom: a liver cell with cup-shaped catchers on its surface. With the statin on, the cell grows many more catchers and pulls LDL out of the blood, so the vessel has far fewer particles.">
+      <svg data-xp="12" id="rec" viewBox="0 0 800 380" role="img" aria-label="Top: a blood vessel full of yellow LDL particles. Bottom: a liver cell with cup-shaped catchers on its surface. With the statin on, the cell grows many more catchers and pulls LDL out of the blood, so the vessel has far fewer particles.">
         <rect class="vessel" x="0" y="20" width="800" height="170" rx="24"/>
         <text class="lbl t-ink" x="20" y="50" style="opacity:.6">Blood</text>
         <path class="cell" d="M0,236 H800 V380 H0 Z"/>
@@ -615,7 +617,7 @@ td:first-child{font-weight:700}
     <div class="sub">
       <h3>One catcher's round trip</h3>
       <div class="fig" style="overflow-x:auto">
-        <svg viewBox="0 0 820 380" style="min-width:560px" role="img" aria-label="The LDL receptor cycle. A receptor on the liver cell surface grabs LDL by its ApoB-100, the patch sinks inward as a coated vesicle, the vesicle becomes an acidic endosome where LDL lets go, the receptor returns to the surface, and LDL goes on to the lysosome to be broken down. PCSK9 bound to a receptor sends it to the lysosome too, destroying it.">
+        <svg data-xp="13" viewBox="0 0 820 380" style="min-width:560px" role="img" aria-label="The LDL receptor cycle. A receptor on the liver cell surface grabs LDL by its ApoB-100, the patch sinks inward as a coated vesicle, the vesicle becomes an acidic endosome where LDL lets go, the receptor returns to the surface, and LDL goes on to the lysosome to be broken down. PCSK9 bound to a receptor sends it to the lysosome too, destroying it.">
           <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 Z"/></marker>
           <marker id="ah3t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" style="fill:var(--teal)"/></marker></defs>
           <text class="lbl t-ink" x="260" y="40" style="opacity:.6">Blood</text>
@@ -761,7 +763,7 @@ td:first-child{font-weight:700}
     <div class="sub">
       <h3>The rule of 6</h3>
       <div class="fig">
-        <svg viewBox="0 0 560 300" role="img" aria-label="Illustrative bar chart. Starting dose lowers LDL about 30%. Each doubling adds about 6 points: 36% at 2 times, 42% at 4 times, 48% at 8 times. The high-intensity line sits at 50%.">
+        <svg data-xp="15" viewBox="0 0 560 300" role="img" aria-label="Illustrative bar chart. Starting dose lowers LDL about 30%. Each doubling adds about 6 points: 36% at 2 times, 42% at 4 times, 48% at 8 times. The high-intensity line sits at 50%.">
           <g class="m t-muted" style="font-size:12px" text-anchor="end"><text x="52" y="254">0%</text><text x="52" y="181">20%</text><text x="52" y="107">40%</text><text x="52" y="34">60%</text></g>
           <line class="grid" x1="60" y1="250" x2="540" y2="250"/><line class="grid" x1="60" y1="176.7" x2="540" y2="176.7"/><line class="grid" x1="60" y1="103.3" x2="540" y2="103.3"/><line class="grid" x1="60" y1="30" x2="540" y2="30"/>
           <rect class="bar" x="95" y="140" width="70" height="110" rx="4"/>
@@ -779,7 +781,7 @@ td:first-child{font-weight:700}
       <p>The first dose does most of the work; each doubling after that adds only about 6 points. Switching to a more potent statin moves you further than piling on dose.</p>
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th>Intensity</th><th>Typical LDL drop</th><th>Daily doses (ACC/AHA 2018)</th></tr></thead>
+          <thead><tr><th>Intensity</th><th>Typical LDL drop</th><th>Daily doses (US 2018 grouping)</th></tr></thead>
           <tbody>
             <tr><td><span class="tag hi">High</span></td><td class="n">≥ 50%</td><td>Atorvastatin 40–80 mg · Rosuvastatin 20–40 mg</td></tr>
             <tr><td><span class="tag mod">Moderate</span></td><td class="n">30–49%</td><td>Atorvastatin 10–20 · Rosuvastatin 5–10 · Simvastatin 20–40 · Pravastatin 40–80 · Lovastatin 40–80 · Fluvastatin XL 80 · Pitavastatin 2–4</td></tr>
@@ -787,6 +789,7 @@ td:first-child{font-weight:700}
           </tbody>
         </table>
       </div>
+      <p class="muted" style="font-size:15px">These groups come from the 2018 US guideline. A <a href="https://www.acc.org/latest-in-cardiology/journal-scans/2026/03/13/15/20/acc-aha-release-new-clinical-guideline-for-managing-dyslipidemia" style="color:inherit">new US guideline</a> replaced it in March 2026 and changed who should be treated and to what LDL level. <a href="../cholesterol-decoded/" style="color:inherit">Cholesterol, Decoded</a> covers it. Your doctor picks the dose.</p>
     </div>
   </section>
 
@@ -1010,6 +1013,7 @@ td:first-child{font-weight:700}
   });
 })();
 </script>
+<section data-sources aria-labelledby="xp-src" style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;padding:40px 20px 0;margin:0;position:relative;z-index:1;color:inherit;text-align:left"><div style="max-width:680px;margin:0 auto;font:400 15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><h2 id="xp-src" style="font:600 18px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;margin:0 0 10px;color:inherit">Sources</h2><ul class="xp-src"><li><a href="https://doi.org/10.1126/science.1059344" rel="noopener">Istvan &amp; Deisenhofer (2001), Structural mechanism for statin inhibition of HMG-CoA reductase</a>: how the pill jams the machine</li><li><a href="https://doi.org/10.1126/science.3513311" rel="noopener">Brown &amp; Goldstein (1986), A receptor-mediated pathway for cholesterol homeostasis</a>: LDL receptors</li><li><a href="https://doi.org/10.1016/S0140-6736(10)61350-5" rel="noopener">Cholesterol Treatment Trialists (2010), 170,000 people in 26 trials</a>: about 22% fewer major events per 1 mmol/L</li><li><a href="https://doi.org/10.1016/S0140-6736(22)01545-8" rel="noopener">Cholesterol Treatment Trialists (2022), Effect of statin therapy on muscle symptoms</a></li><li><a href="https://doi.org/10.1016/S0140-6736(09)61965-6" rel="noopener">Sattar et al. (2010), Statins and risk of incident diabetes</a></li><li><a href="https://doi.org/10.1056/NEJMoa0801936" rel="noopener">SEARCH Collaborative Group (2008), SLCO1B1 variants and statin-induced myopathy</a></li><li><a href="https://doi.org/10.1016/S0140-6736(94)90566-5" rel="noopener">Scandinavian Simvastatin Survival Study (1994)</a>: the 4S trial</li><li><a href="https://doi.org/10.2183/pjab.86.484" rel="noopener">Endo (2010), A historical perspective on the discovery of statins</a></li><li><a href="https://doi.org/10.1161/CIR.0000000000000625" rel="noopener">2018 US cholesterol guideline</a>: the dose groups; replaced in March 2026</li></ul></div></section>
 <div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
 </body>
 </html>

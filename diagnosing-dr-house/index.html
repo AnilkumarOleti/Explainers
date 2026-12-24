@@ -24,7 +24,7 @@
 :root{
   --wall:#D9DFDD; --board:#F7F9F8; --board-2:#EDF1F0; --frame:#AAB3B5; --frame-hi:#D3D9DA;
   --ink:#1B2225; --ink-2:#4B575B; --ghost:#DDE4E2;
-  --blue:#1D4FA6; --red:#C22F28; --green:#2B7A4B; --amber:#9A6A12;
+  --blue:#1D4FA6; --red:#C22F28; --green:#2a7649; --amber:#976812;
   --blue-wash:rgba(29,79,166,.08); --green-wash:rgba(43,122,75,.10); --red-wash:rgba(194,47,40,.09);
   --marker:"Kalam","Comic Neue","Segoe Print","Bradley Hand",cursive;
   --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
@@ -265,9 +265,11 @@ footer{padding-block:22px 30px; border-top:2px dashed var(--ghost); font-size:13
   .drow{transition:none!important}
 }
 </style>
+<style data-xp>.xp-src{list-style:disc;margin:0;padding:0 0 0 20px}.xp-src li{margin:0 0 8px;padding:0;max-width:none;color:inherit}.xp-src a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="2"]{min-width:517px!important;max-width:none!important}:has(>svg[data-xp="2"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="2"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}}summary{padding-block:4px}</style>
 </head>
 <body>
-<div class="board">
+<div role="main" class="board">
   <div class="case mono" aria-label="Case file header">
     <span>PPTH · Dept. of Diagnostic Medicine</span>
     <span>Patient: <b>House, Gregory, MD</b></span>
@@ -324,7 +326,7 @@ footer{padding-block:22px 30px; border-top:2px dashed var(--ghost); font-size:13
       <div class="method">
         <div>
           <div class="loop-wrap">
-          <svg class="loop" viewBox="0 0 520 330" role="img" aria-label="The differential loop: collect signs, guess the best explanation, try to kill the guess, cross it off, and repeat.">
+          <svg data-xp="2" class="loop" viewBox="0 0 520 330" role="img" aria-label="The differential loop: collect signs, guess the best explanation, try to kill the guess, cross it off, and repeat.">
             <defs>
               <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker>
             </defs>
@@ -638,6 +640,7 @@ footer{padding-block:22px 30px; border-top:2px dashed var(--ghost); font-size:13
   toggle(PH[0].id); // open the leading diagnosis at rest
 })();
 </script>
+<section data-sources aria-labelledby="xp-src" style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;padding:40px 20px 0;margin:0;position:relative;z-index:1;color:inherit;text-align:left"><div style="max-width:680px;margin:0 auto;font:400 15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><h2 id="xp-src" style="font:600 18px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;margin:0 0 10px;color:inherit">Sources</h2><ul class="xp-src"><li><a href="https://plato.stanford.edu/entries/aristotle-ethics/" rel="noopener">Aristotle's ethics</a>: Stanford Encyclopedia of Philosophy</li><li><a href="https://plato.stanford.edu/entries/stoicism/" rel="noopener">Stoicism</a>: Stanford Encyclopedia of Philosophy</li><li><a href="https://plato.stanford.edu/entries/hume/" rel="noopener">David Hume</a>: Stanford Encyclopedia of Philosophy</li><li><a href="https://plato.stanford.edu/entries/schopenhauer/" rel="noopener">Arthur Schopenhauer</a>: Stanford Encyclopedia of Philosophy</li><li><a href="https://plato.stanford.edu/entries/nietzsche/" rel="noopener">Friedrich Nietzsche</a>: Stanford Encyclopedia of Philosophy; the quoted line is from Twilight of the Idols</li><li><a href="https://plato.stanford.edu/entries/peirce/" rel="noopener">Charles Sanders Peirce</a>: Stanford Encyclopedia of Philosophy</li><li><a href="https://plato.stanford.edu/entries/popper/" rel="noopener">Karl Popper</a>: Stanford Encyclopedia of Philosophy</li><li><a href="https://plato.stanford.edu/entries/camus/" rel="noopener">Albert Camus</a>: Stanford Encyclopedia of Philosophy</li><li><a href="https://plato.stanford.edu/entries/enlightenment/" rel="noopener">Enlightenment</a>: Stanford Encyclopedia of Philosophy; Kant's essay</li><li><a href="https://iep.utm.edu/indmat/" rel="noopener">Indian materialism (Lokāyata, Cārvāka)</a>: Internet Encyclopedia of Philosophy</li></ul></div></section>
 <div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
 </body>
 </html>

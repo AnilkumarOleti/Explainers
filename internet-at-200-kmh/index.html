@@ -196,6 +196,8 @@ tbody th{font-weight:700}
 .sign--close .stone::before{border-color:var(--sign-ink)}
 footer{font-family:var(--font-display);font-weight:600;font-size:.84rem;line-height:1.5;color:var(--muted)}
 </style>
+<style data-xp>.xp-src{list-style:disc;margin:0;padding:0 0 0 20px}.xp-src li{margin:0 0 8px;padding:0;max-width:none;color:inherit}.xp-src a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="1"] text.km:not([font-size]):not([style*="font-size"]){font-size:21px!important}}</style>
 </head>
 <body>
 <main>
@@ -207,7 +209,7 @@ footer{font-family:var(--font-display);font-weight:600;font-size:.84rem;line-hei
 
   <figure class="hero-fig">
     <div class="scene">
-      <svg id="scene" viewBox="0 0 720 320" role="img" aria-label="A vehicle drives along a road past three towers with overlapping coverage. A solid line connects it to one tower at a time. Inside each overlap, a dashed line shows it listening to the next tower before the solid line jumps across.">
+      <svg data-xp="1" id="scene" viewBox="0 0 720 320" role="img" aria-label="A vehicle drives along a road past three towers with overlapping coverage. A solid line connects it to one tower at a time. Inside each overlap, a dashed line shows it listening to the next tower before the solid line jumps across.">
         <path class="dome" d="M-40 250 A160 150 0 0 1 280 250 Z"/>
         <path class="dome" d="M200 250 A160 150 0 0 1 520 250 Z"/>
         <path class="dome" d="M440 250 A160 150 0 0 1 760 250 Z"/>
@@ -494,6 +496,7 @@ footer{font-family:var(--font-display);font-weight:600;font-size:.84rem;line-hei
   requestAnimationFrame(tick);
 })();
 </script>
+<section data-sources aria-labelledby="xp-src" style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;padding:40px 20px 0;margin:0;position:relative;z-index:1;color:inherit;text-align:left"><div style="max-width:680px;margin:0 auto;font:400 15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><h2 id="xp-src" style="font:600 18px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;margin:0 0 10px;color:inherit">Sources</h2><ul class="xp-src"><li><a href="https://www.etsi.org/deliver/etsi_ts/136300_136399/136300/14.02.00_60/ts_136300v140200p.pdf" rel="noopener">3GPP TS 36.300, E-UTRAN overall description (ETSI copy)</a>: how a 4G handover works</li><li><a href="https://www.3gpp.org/dynareport?code=38-series.htm" rel="noopener">3GPP 38 series, including TS 38.300, NR overall description</a>: the 5G equivalent</li></ul></div></section>
 <div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
 </body>
 </html>

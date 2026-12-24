@@ -119,7 +119,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .code{background:#0b111f;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .code header{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:var(--brass)}
 .code pre{margin:0;padding:14px;overflow-x:auto;font:13px/1.6 var(--mono);color:#d7dcea}
-.c-k{color:#e5a0f2}.c-s{color:#a8e0a0}.c-c{color:#6d7895;font-style:italic}.c-f{color:var(--cyan)}.c-n{color:#f2c277}
+.c-k{color:#e5a0f2}.c-s{color:#a8e0a0}.c-c{color:#7f8aa8;font-style:italic}.c-f{color:var(--cyan)}.c-n{color:#f2c277}
 /* diagram */
 .diagram{width:100%;height:auto;display:block}
 .diagram text{font-family:var(--sans)}
@@ -157,15 +157,17 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="5"]{min-width:703px!important;max-width:none!important}svg[data-xp="5"] text[font-size="11"]{font-size:12px!important}svg[data-xp="6"]{min-width:332px!important;max-width:none!important}svg[data-xp="6"] text[font-size="12"]{font-size:23px!important}svg[data-xp="6"] text[font-size="16"]{font-size:23px!important}:has(>svg[data-xp="5"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="5"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}:has(>svg[data-xp="6"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="6"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}}.xp-skip{position:fixed;left:12px;top:-80px;z-index:9999;padding:12px 16px;border-radius:0 0 8px 8px;background:#111;color:#fff;font:600 16px/1.2 system-ui,sans-serif;text-decoration:none}.xp-skip:focus{top:0;outline:3px solid #fff;outline-offset:-5px}input[type="checkbox"]{min-width:20px;min-height:20px}label:has(>input[type="checkbox"]){min-height:24px}nav.toc,nav.toc ol{max-width:100%;box-sizing:border-box}@media (max-width:560px){main,main>*{min-width:0;max-width:100%}}.check label{display:block;position:relative;padding-left:46px}.check label input{position:absolute;left:14px;top:14px;margin:0}</style>
 </head>
 <body>
+<a class="xp-skip" href="#xp-main">Skip to content</a>
 <header class="hero">
   <canvas id="tank" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <div class="kicker">Explainer · for SQL, stats &amp; ML people</div>
     <h1>Quantum computing is the art of making <em>wrong answers cancel out.</em></h1>
     <p class="lede">The background is a ripple tank: two sources whose waves add up in some places and cancel in others. Keep that picture in mind. Nearly everything a quantum computer does, and everything it can't do, comes from it.</p>
-    <div class="meta">Facts current as of 11 November 2026 · ~35 min read · IBM's developer conference starts today, so watch for new announcements this week</div>
+    <div class="meta">Facts current as of 11 November 2026 · ~35 min read · Hardware news after that date is not covered</div>
   </div>
 </header>
 
@@ -181,7 +183,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
   </ol>
 </nav>
 
-<main>
+<main id="xp-main">
 
 <div class="legend reveal" role="note">
   <span><span class="tag proven">Proven</span> demonstrated on hardware or mathematically established</span>
@@ -201,22 +203,22 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
   <div class="concepts">
     <div class="concept reveal">
       <svg viewBox="0 0 240 96" aria-hidden="true"><circle cx="40" cy="48" r="24" fill="none" stroke="#9aa3b8" stroke-width="2"/><text x="40" y="54" text-anchor="middle" fill="#e9e6dc" font-family="JetBrains Mono" font-size="18">0</text><circle cx="110" cy="48" r="24" fill="none" stroke="#9aa3b8" stroke-width="2"/><text x="110" y="54" text-anchor="middle" fill="#e9e6dc" font-family="JetBrains Mono" font-size="18">1</text><g transform="translate(195,48)"><ellipse rx="10" ry="26" fill="none" stroke="#6fd6ea" stroke-width="2.5"><animate attributeName="rx" values="26;3;26" dur="1.6s" repeatCount="indefinite"/></ellipse></g><text x="195" y="92" text-anchor="middle" fill="#6fd6ea" font-size="10" font-family="JetBrains Mono">spinning</text></svg>
-      <h5>Qubit</h5>
+      <h5 aria-level="3">Qubit</h5>
       <p>A bit is a coin lying on the table, heads or tails. A qubit is a coin <em>still spinning</em>. It carries information about both faces, and it settles to one face only when you look (<span class="term">measurement</span>).</p>
     </div>
     <div class="concept reveal">
       <svg viewBox="0 0 240 96" aria-hidden="true"><path d="M10 48 Q 40 10 70 48 T 130 48 T 190 48 T 250 48" fill="none" stroke="#6fd6ea" stroke-width="2.5"/><path d="M10 48 Q 25 70 40 48 T 70 48 T 100 48 T 130 48 T 160 48 T 190 48 T 220 48" fill="none" stroke="#d8a957" stroke-width="2" opacity=".8"/></svg>
-      <h5>Superposition</h5>
+      <h5 aria-level="3">Superposition</h5>
       <p>A qubit can be in a blend of 0 and 1, the way a musical chord is a blend of notes. Each possibility carries an <span class="term">amplitude</span>, a number like a probability except that it <strong>can be negative</strong>. That one difference is where everything below comes from.</p>
     </div>
     <div class="concept reveal">
       <svg viewBox="0 0 240 96" aria-hidden="true"><circle cx="60" cy="48" r="20" fill="none" stroke="#6fd6ea" stroke-width="2.5"/><circle cx="180" cy="48" r="20" fill="none" stroke="#6fd6ea" stroke-width="2.5"/><path d="M80 48 C 110 20, 130 76, 160 48" fill="none" stroke="#d8a957" stroke-width="2" stroke-dasharray="4 4"><animate attributeName="stroke-dashoffset" values="0;-16" dur="1s" repeatCount="indefinite"/></path></svg>
-      <h5>Entanglement</h5>
-      <p>Two qubits can share one joint state that can't be split into “qubit A's state” and “qubit B's state”. Think of a pair of gloves sent to two cities: open one box, and you know what's in the other. With n qubits, the joint state has 2<sup>n</sup> amplitudes. That's a table of 2<sup>n</sup> numbers that you can never read in full.</p>
+      <h5 aria-level="3">Entanglement</h5>
+      <p>Two qubits can share one joint state that can't be split into “qubit A's state” and “qubit B's state”. A pair of gloves in two boxes is the usual picture: open one and you know the other. But gloves were left and right all along. Entangled qubits have no such settled values beforehand, and their results match more strongly than any pre-set pair could. You still can't use them to send a message. With n qubits, the joint state has 2<sup>n</sup> amplitudes. That's a table of 2<sup>n</sup> numbers that you can never read in full.</p>
     </div>
     <div class="concept reveal">
       <svg viewBox="0 0 240 96" aria-hidden="true"><path d="M10 30 Q 30 10 50 30 T 90 30 T 130 30" fill="none" stroke="#6fd6ea" stroke-width="2"/><path d="M10 30 Q 30 50 50 30 T 90 30 T 130 30" fill="none" stroke="#ec7f95" stroke-width="2"/><line x1="150" y1="30" x2="230" y2="30" stroke="#9aa3b8" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M10 72 Q 30 52 50 72 T 90 72 T 130 72" fill="none" stroke="#6fd6ea" stroke-width="2"/><path d="M150 72 Q 170 42 190 72 T 230 72" fill="none" stroke="#d8a957" stroke-width="3"/><text x="190" y="22" fill="#9aa3b8" font-size="10" font-family="JetBrains Mono" text-anchor="middle">cancel</text><text x="190" y="94" fill="#d8a957" font-size="10" font-family="JetBrains Mono" text-anchor="middle">amplify</text></svg>
-      <h5>Interference</h5>
+      <h5 aria-level="3">Interference</h5>
       <p>This is the one that matters most. Amplitudes add like waves. A +0.5 and a −0.5 for the same outcome cancel to zero, and two +0.5s reinforce. A quantum algorithm is a carefully choreographed set of steps that makes <strong>wrong answers cancel and right answers reinforce</strong>, so measurement lands on the right one with high probability.</p>
     </div>
   </div>
@@ -235,7 +237,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
       <tr><td>Basic unit</td><td>Bit: 0 or 1</td><td>Qubit: amplitudes over 0 and 1, read out as 0 or 1</td></tr>
       <tr><td>Output</td><td>Deterministic value</td><td>A sample from a distribution; repeat thousands of times (“shots”)</td></tr>
       <tr><td>Clock speed</td><td>GHz, billions of ops/sec</td><td>Much slower per operation (roughly kHz–MHz for error-corrected logical steps)</td></tr>
-      <tr><td>Memory</td><td>Terabytes, cheap, persistent</td><td>Tens to ~100 usable qubits today; state decays in milliseconds to seconds</td></tr>
+      <tr><td>Memory</td><td>Terabytes, cheap, persistent</td><td>Tens to ~100 usable qubits today; state decays in under a millisecond (superconducting) to seconds or more (trapped ions, atoms)</td></tr>
       <tr><td>Great at</td><td>Almost everything: storage, I/O, business logic, aggregation, ML training</td><td>Simulating molecules and materials; factoring (breaks RSA); some sampling problems</td></tr>
       <tr><td>Bad at</td><td>Exact simulation of large quantum systems (cost grows exponentially)</td><td>Big data, I/O, anything with lots of input or output, general-purpose work</td></tr>
     </tbody>
@@ -244,13 +246,13 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
   <h3>A quick tour of the fields it could affect</h3>
   <p>The tags show how solid each example is. Notice the pattern: the further you get from “simulate nature”, the weaker the evidence.</p>
   <div class="fields">
-    <div class="field reveal"><div class="ic">⌬</div><h5>Drug discovery</h5><p>Simulating how a drug candidate binds to an enzyme, for example the cytochrome P450 enzymes that metabolise most drugs. Their electron behaviour is hard to approximate classically. In 2025 Google ran a proof-of-principle “molecular ruler” study on molecules of 15 and 28 atoms using NMR data.</p><span class="tag plausible">Plausible</span></div>
-    <div class="field reveal"><div class="ic">◈</div><h5>Materials &amp; chemistry</h5><p>Designing battery electrolytes, catalysts or high-temperature superconductors by simulating electrons directly instead of running lab trial and error. This is the field's home turf: quantum hardware simulating quantum matter.</p><span class="tag plausible">Plausible · strongest case</span></div>
-    <div class="field reveal"><div class="ic">⚿</div><h5>Cryptography</h5><p>Shor's algorithm (1994) would break RSA and elliptic-curve encryption, which secure HTTPS, banking and crypto wallets. The maths is proven. The machine big enough to run it doesn't exist yet. That's why the world is migrating to post-quantum cryptography now.</p><span class="tag proven">Proven in theory</span> <span class="tag plausible">Machine: plausible</span></div>
-    <div class="field reveal"><div class="ic">⇄</div><h5>Optimization &amp; logistics</h5><p>Vehicle routing, airline crew scheduling, warehouse slotting. Very popular in vendor decks. In practice, the known speedups are modest or heuristic, and classical solvers (Gurobi, OR-Tools) are very hard to beat.</p><span class="tag spec">Speculation for real advantage</span></div>
-    <div class="field reveal"><div class="ic">∿</div><h5>Finance</h5><p>Faster Monte Carlo for derivatives pricing and risk (a quadratic speedup in theory). In 2025 HSBC and IBM reported up to a 34% improvement in predicting bond-trade fills using quantum-generated features. Notably, the authors themselves did not claim quantum advantage.</p><span class="tag plausible">Plausible, small</span></div>
-    <div class="field reveal"><div class="ic">❄</div><h5>Climate &amp; energy</h5><p>Understanding nitrogenase's FeMoco cofactor could point to lower-energy fertiliser production than the Haber–Bosch process, which uses a few percent of the world's energy. Better catalysts for carbon capture are another target.</p><span class="tag plausible">Plausible, long-dated</span></div>
-    <div class="field reveal"><div class="ic">◎</div><h5>AI / ML</h5><p>“Quantum ML” on ordinary tabular or text data has mostly failed to show a provable speedup (see Section 2). The more credible link runs the other way: AI is already helping run quantum computers, for example by tuning error correction in real time.</p><span class="tag spec">QML speedups: speculative</span> <span class="tag proven">AI→quantum: proven</span></div>
+    <div class="field reveal"><div class="ic">⌬</div><h5 aria-level="4">Drug discovery</h5><p>Simulating how a drug candidate binds to an enzyme, for example the cytochrome P450 enzymes that metabolise most drugs. Their electron behaviour is hard to approximate classically. In 2025 Google ran a proof-of-principle “molecular ruler” study on molecules of 15 and 28 atoms using NMR data.</p><span class="tag plausible">Plausible</span></div>
+    <div class="field reveal"><div class="ic">◈</div><h5 aria-level="4">Materials &amp; chemistry</h5><p>Designing battery electrolytes, catalysts or high-temperature superconductors by simulating electrons directly instead of running lab trial and error. This is the field's home turf: quantum hardware simulating quantum matter.</p><span class="tag plausible">Plausible · strongest case</span></div>
+    <div class="field reveal"><div class="ic">⚿</div><h5 aria-level="4">Cryptography</h5><p>Shor's algorithm (1994) would break RSA and elliptic-curve encryption, which secure HTTPS, banking and crypto wallets. The maths is proven. The machine big enough to run it doesn't exist yet. That's why the world is migrating to post-quantum cryptography now.</p><span class="tag proven">Proven in theory</span> <span class="tag plausible">Machine: plausible</span></div>
+    <div class="field reveal"><div class="ic">⇄</div><h5 aria-level="4">Optimization &amp; logistics</h5><p>Vehicle routing, airline crew scheduling, warehouse slotting. Very popular in vendor decks. In practice, the known speedups are modest or heuristic, and classical solvers (Gurobi, OR-Tools) are very hard to beat.</p><span class="tag spec">Speculation for real advantage</span></div>
+    <div class="field reveal"><div class="ic">∿</div><h5 aria-level="4">Finance</h5><p>Faster Monte Carlo for derivatives pricing and risk (a quadratic speedup in theory). In 2025 HSBC and IBM reported up to a 34% improvement in predicting bond-trade fills using quantum-generated features. Notably, the authors themselves did not claim quantum advantage.</p><span class="tag plausible">Plausible, small</span></div>
+    <div class="field reveal"><div class="ic">❄</div><h5 aria-level="4">Climate &amp; energy</h5><p>Understanding nitrogenase's FeMoco cofactor could point to lower-energy fertiliser production than the Haber–Bosch process, which uses roughly 1–2% of the world's energy. Better catalysts for carbon capture are another target.</p><span class="tag plausible">Plausible, long-dated</span></div>
+    <div class="field reveal"><div class="ic">◎</div><h5 aria-level="4">AI / ML</h5><p>“Quantum ML” on ordinary tabular or text data has mostly failed to show a provable speedup (see Section 2). The more credible link runs the other way: AI is already helping run quantum computers, for example by tuning error correction in real time.</p><span class="tag spec">QML speedups: speculative</span> <span class="tag proven">AI→quantum: proven</span></div>
   </div>
 
   <div class="takeaways reveal"><h4>Key takeaways · Section 1</h4><ul>
@@ -272,7 +274,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
   <p>If loading costs N steps, an algorithm that then runs in √N or log N steps doesn't matter: you've already paid N. It's like a supersonic jet that takes three days to board.</p>
 
   <h3>Bottleneck 2: no storage, and you can't read the answer out</h3>
-  <p>Qubits are not storage. They hold their state for milliseconds to seconds and then decohere (more in Section 5). There's no “quantum disk”. Reading out is also lossy: each run gives one bitstring, so estimating a vector of N output values takes many repeated runs. A quantum computer can “hold” a 2<sup>50</sup>-entry vector, but you can only ever learn a few summary numbers about it per run.</p>
+  <p>Qubits are not storage. They hold their state for anything from well under a millisecond (superconducting chips) to seconds or more (trapped ions and atoms), and then decohere (more in Section 5). There's no “quantum disk”. Reading out is also lossy: each run gives one bitstring, so estimating a vector of N output values takes many repeated runs. A quantum computer can “hold” a 2<sup>50</sup>-entry vector, but you can only ever learn a few summary numbers about it per run.</p>
 
   <div class="analogy"><b>Rule of thumb</b>
   Quantum wins when the <strong>input is small, the output is small, and the hard part in between grows exponentially</strong> for classical machines. Example: a molecule's description is a few kilobytes, the answer is one energy number, and the classical cost in between blows up. A <code>GROUP BY</code> over 4 TB is the exact opposite.</div>
@@ -313,7 +315,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
   <p>In any realistic design, the QPU is a <strong>remote accelerator called for one small, expensive subproblem</strong>, like calling a GPU kernel or an external solver API. Everything else stays classical. Data loading happens once, on a compressed problem description, never on the raw table.</p>
 
   <figure class="panel reveal" style="padding:16px">
-  <svg class="diagram" viewBox="0 0 820 470" role="img" aria-labelledby="archT archD">
+  <svg data-xp="5" class="diagram" viewBox="0 0 820 470" role="img" aria-labelledby="archT archD">
     <title id="archT">Hybrid classical plus quantum analytics architecture</title>
     <desc id="archD">Data flows from the warehouse through classical feature engineering and problem reduction to a small problem encoding, which is compiled to a quantum circuit and run on a QPU via cloud. Shot samples return to classical post-processing, error mitigation and a downstream model or dashboard. An optimizer loop updates circuit parameters.</desc>
     <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#9aa3b8"/></marker>
@@ -376,7 +378,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
   <p>Grover is genuinely useful when the search space is <strong>implicit</strong>: “find the input x where f(x) is true”, with f cheap to compute and the space of x astronomically large (cryptographic keys, constraint satisfaction). That's a search over possibilities, not over records.</p>
 
   <div class="widget reveal" id="grover">
-    <div class="widget-h"><h5>Interactive: watch Grover amplify one “row”</h5><span>16 candidates · 4 qubits · real amplitude maths</span></div>
+    <div class="widget-h"><h5 aria-level="4">Interactive: watch Grover amplify one “row”</h5><span>16 candidates · 4 qubits · real amplitude maths</span></div>
     <canvas id="bars" aria-label="Bar chart of the amplitudes of 16 candidate answers" role="img"></canvas>
     <div class="controls">
       <button id="bOracle">① Oracle: flip the target's sign</button>
@@ -494,19 +496,19 @@ job = StatevectorSampler().<span class="c-f">run</span>([qc], shots=<span class=
 
   <h3>A realistic timeline</h3>
   <div class="timeline">
-    <div class="era reveal" style="--c:var(--green)"><div class="when">Now · 2026–2028</div><h5>Learn and secure</h5><ul>
+    <div class="era reveal" style="--c:var(--green)"><div class="when">Now · 2026–2028</div><h5 aria-level="4">Learn and secure</h5><ul>
       <li>Early, contested “quantum advantage” claims on scientific benchmarks, not business workloads. <span class="tag proven">Proven</span> for narrow tasks</li>
       <li>Logical qubits in the dozens; error rates falling fast</li>
       <li><b>Action:</b> inventory where your org uses RSA/ECC; follow the PQC migration (NIST standards finalised in 2024)</li>
       <li><b>Action:</b> one person learns Qiskit or PennyLane on free cloud tiers; run toy hybrid experiments</li>
     </ul></div>
-    <div class="era reveal" style="--c:var(--brass)"><div class="when">3–5 years · ~2029–2031</div><h5>First fault-tolerant machines</h5><ul>
+    <div class="era reveal" style="--c:var(--brass)"><div class="when">3–5 years · ~2029–2031</div><h5 aria-level="4">First fault-tolerant machines</h5><ul>
       <li>IBM (Starling: 200 logical qubits, 100M gates) and Quantinuum (Apollo) both target 2029. <span class="tag plausible">Plausible</span>, as roadmaps</li>
       <li>First useful advantage likely in <b>chemistry and materials</b>, delivered through pharma, chemical and battery R&amp;D partners</li>
       <li>Analysts see it as <b>new simulation datasets and features</b>, not new tools</li>
       <li>Cryptographically relevant machine: no longer unthinkable; migration deadlines (around 2030) bite</li>
     </ul></div>
-    <div class="era reveal" style="--c:var(--rose)"><div class="when">10+ years · 2036+</div><h5>A real compute tier, maybe</h5><ul>
+    <div class="era reveal" style="--c:var(--rose)"><div class="when">10+ years · 2036+</div><h5 aria-level="4">A real compute tier, maybe</h5><ul>
       <li>Thousands of logical qubits (IBM's Blue Jay target: 2,000 logical, 1B gates, 2033+). <span class="tag spec">Speculation</span></li>
       <li>QPUs as a standard cloud/HPC accelerator next to GPUs, called by orchestration code</li>
       <li>Optimization and finance advantages <i>if</i> error correction gets far cheaper</li>
@@ -536,7 +538,7 @@ job = StatevectorSampler().<span class="c-f">run</span>([qc], shots=<span class=
   <p><strong>Error correction.</strong> Today's best physical operations fail roughly once per thousand. Useful algorithms need billions of operations. The fix is to spread one <span class="term">logical qubit</span> (reliable) across many <span class="term">physical qubits</span> (noisy), and keep checking parities to detect errors without measuring the data directly. It's like RAID or a checksum, except you can't copy the data. The key milestone is being <span class="term">below threshold</span>: adding more physical qubits makes the logical qubit <em>better</em> rather than worse. Google showed this on its Willow chip in late 2024.</p>
 
   <figure class="panel reveal" style="padding:18px">
-    <svg id="qec" viewBox="0 0 760 210" role="img" aria-labelledby="qecT"><title id="qecT">Many noisy physical qubits combine into one reliable logical qubit</title></svg>
+    <svg data-xp="6" id="qec" viewBox="0 0 760 210" role="img" aria-labelledby="qecT"><title id="qecT">Many noisy physical qubits combine into one reliable logical qubit</title></svg>
     <figcaption style="font-size:14px;color:var(--muted);margin-top:8px">Physical qubits (dots) flicker with errors; parity checks catch them; the logical qubit (right) stays steady. The overhead varies a lot by approach: Quantinuum has reported 48 logical qubits from 98 physical (about 2:1, with error <em>detection</em>-style codes), while surface-code designs often assume hundreds to ~1,000 physical per logical.</figcaption>
   </figure>
 
@@ -584,20 +586,20 @@ job = StatevectorSampler().<span class="c-f">run</span>([qc], shots=<span class=
   <p class="big">AI is a general-purpose technology: it improves almost any task that involves data or language. Quantum computing, on current evidence, is a <strong>special-purpose</strong> technology with a few potentially enormous wins. Both can be transformative, but in very different shapes.</p>
 
   <div class="scale">
-    <div class="case yes reveal"><h5>The case for “yes”</h5><ul>
+    <div class="case yes reveal"><h5 aria-level="3">The case for “yes”</h5><ul>
       <li>Exponential speedups for simulating nature are mathematically grounded, and chemistry, materials and drug design underpin trillions in economic value.</li>
       <li>Error-correction progress in 2024–26 went faster than many expected: 10× improvements within months.</li>
       <li>Shor's algorithm alone would reshape global security.</li>
       <li>Money and talent are pouring in: public listings, government programmes, and big-tech labs on several hardware approaches at once.</li>
     </ul></div>
-    <div class="case no reveal"><h5>The case for “no”</h5><ul>
+    <div class="case no reveal"><h5 aria-level="3">The case for “no”</h5><ul>
       <li>The speedups that matter commercially are <b>narrow</b>; most software and data work gains nothing.</li>
       <li>Data loading and readout limits rule out big-data and most AI workloads.</li>
       <li>Quadratic speedups may never pay for error-correction overhead.</li>
       <li>Classical algorithms and AI keep improving and keep eroding claimed advantages. AI models are getting good at approximating quantum chemistry too.</li>
       <li>Fault-tolerant roadmaps have slipped before.</li>
     </ul></div>
-    <div class="case mid reveal"><h5>The likely reality</h5><ul>
+    <div class="case mid reveal"><h5 aria-level="3">The likely reality</h5><ul>
       <li>A <b>specialised accelerator</b> in the HPC/cloud stack, next to GPUs, from the early 2030s.</li>
       <li><b>AI → quantum</b> is already real: AI calibrates chips, decodes errors and designs circuits. <span class="tag proven">Proven</span></li>
       <li><b>Quantum → AI</b>: quantum simulations generate high-quality training data for chemistry and materials models. <span class="tag plausible">Plausible</span></li>
@@ -646,7 +648,7 @@ job = StatevectorSampler().<span class="c-f">run</span>([qc], shots=<span class=
       <li>2026 has real, contested scientific advantage demos; <strong>fault-tolerant machines are targeted for ~2029</strong>; no business-task advantage yet.</li>
       <li>Treat it as a <strong>future coprocessor and a present-day security deadline</strong>, a complement to AI rather than its successor.</li>
     </ol>
-    <h4>Three questions to explore next</h4>
+    <h4 aria-level="3">Three questions to explore next</h4>
     <div class="qs">
       <div><b>Q1</b>Which of my team's problems, if any, has a tiny hard core (a combinatorial optimizer, a simulation) that could be shrunk into a QUBO? Can quantum-inspired classical solvers already beat our current method?</div>
       <div><b>Q2</b>Where do our pipelines rely on RSA or elliptic-curve crypto, and how long does that data need to stay secret? Longer than ~5 years means “harvest now, decrypt later” already applies.</div>
@@ -656,7 +658,7 @@ job = StatevectorSampler().<span class="c-f">run</span>([qc], shots=<span class=
 </section>
 
 <div class="sources">
-  <h4>Sources</h4>
+  <h4 aria-level="3">Sources</h4>
   <ol>
     <li><a href="https://research.google/blog/a-verifiable-quantum-advantage/">Google Research — A verifiable quantum advantage (Oct 2025)</a></li>
     <li><a href="https://blog.google/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/">Google — Quantum Echoes on Willow</a></li>

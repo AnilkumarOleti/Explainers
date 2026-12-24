@@ -194,6 +194,8 @@ h2 em{font-style:normal; color:var(--pink)}
 }
 </style>
 <!-- shared drawings -->
+<style data-xp>.xp-src{list-style:disc;margin:0;padding:0 0 0 20px}.xp-src li{margin:0 0 8px;padding:0;max-width:none;color:inherit}.xp-src a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="3"] text.lbl:not([font-size]):not([style*="font-size"]){font-size:16px!important}svg[data-xp="4"] text.lbl:not([font-size]):not([style*="font-size"]){font-size:18.5px!important}svg[data-xp="6"] text.lbl:not([font-size]):not([style*="font-size"]){font-size:18px!important}svg[data-xp="7"] text.lbl:not([font-size]):not([style*="font-size"]){font-size:15.5px!important}svg[data-xp="8"]{min-width:446px!important;max-width:none!important}svg[data-xp="8"] text.lbl:not([font-size]):not([style*="font-size"]){font-size:13.5px!important}svg[data-xp="10"]{min-width:394px!important;max-width:none!important}svg[data-xp="10"] text.lbl:not([font-size]):not([style*="font-size"]){font-size:13.5px!important}:has(>svg[data-xp="8"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="8"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}:has(>svg[data-xp="10"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="10"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}}@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .hero .lede b,:root:not([data-theme="dark"]) h2 em,:root:not([data-theme="dark"]) .kin figcaption b,:root:not([data-theme="dark"]) .eq:nth-child(1) b{color:#bf0d69!important}}:root[data-theme="light"] .hero .lede b,:root[data-theme="light"] h2 em,:root[data-theme="light"] .kin figcaption b,:root[data-theme="light"] .eq:nth-child(1) b{color:#bf0d69!important}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -304,7 +306,7 @@ h2 em{font-style:normal; color:var(--pink)}
   <!-- 1. WHO COMPETES -->
   <section class="spread" aria-labelledby="h-unit">
     <div class="art">
-      <svg viewBox="0 0 600 290" role="img" aria-label="Zooming in three times: a herd of sheep that changes over time, one sheep that dies in about ten years, and one gene inside it that gets copied for millions of years. The gene is circled.">
+      <svg data-xp="3" viewBox="0 0 600 290" role="img" aria-label="Zooming in three times: a herd of sheep that changes over time, one sheep that dies in about ten years, and one gene inside it that gets copied for millions of years. The gene is circled.">
         <!-- zoom cones: herd sheep -> big sheep, gene window -> gene -->
         <path d="M134 94 L232 62 L232 178 L134 142 Z" class="ink f-pink" opacity=".12"/>
         <path d="M134 94 L232 62 M134 142 L232 178" stroke="var(--pink)" stroke-width="1.6" stroke-dasharray="4 5" fill="none"/>
@@ -368,7 +370,7 @@ h2 em{font-style:normal; color:var(--pink)}
   <!-- 3. SURVIVAL MACHINES -->
   <section class="spread" aria-labelledby="h-machines">
     <div class="art">
-      <svg viewBox="0 0 640 230" role="img" aria-label="A fish, a tree, a bird and a person, each with a gene sitting inside a small window">
+      <svg data-xp="4" viewBox="0 0 640 230" role="img" aria-label="A fish, a tree, a bird and a person, each with a gene sitting inside a small window">
         <!-- fish -->
         <g class="ink f-blue">
           <ellipse cx="80" cy="110" rx="62" ry="36"/>
@@ -470,7 +472,7 @@ h2 em{font-style:normal; color:var(--pink)}
 
     <div class="river-box">
       <p style="margin:0; max-width:60ch">Biologist J.B.S. Haldane joked he'd dive into a river to save <b>two brothers</b> or <b>eight cousins</b>. Try it.</p>
-      <svg viewBox="0 0 560 190" role="img" aria-label="You stand on a riverbank; relatives are in the water">
+      <svg data-xp="6" viewBox="0 0 560 190" role="img" aria-label="You stand on a riverbank; relatives are in the water">
         <path d="M0 64 H120 V190 H0 Z" class="ink f-yellow"/>
         <use href="#person" x="42" y="0" width="36" height="64" class="f-ink"/>
         <text x="60" y="88" text-anchor="middle" class="lbl" style="fill:#16193A">you</text>
@@ -501,7 +503,7 @@ h2 em{font-style:normal; color:var(--pink)}
   <!-- 6. RECIPROCITY -->
   <section class="spread flip" aria-labelledby="h-bats">
     <div class="art">
-      <svg viewBox="0 0 520 230" role="img" aria-label="Two vampire bats. One shares a drop of blood with the hungry other tonight; the favour is returned next week.">
+      <svg data-xp="7" viewBox="0 0 520 230" role="img" aria-label="Two vampire bats. One shares a drop of blood with the hungry other tonight; the favour is returned next week.">
         <use href="#bat" x="10" y="40" width="160" height="94" class="ink f-blue"/>
         <use href="#bat" x="350" y="40" width="160" height="94" class="ink f-pink"/>
         <g class="drop-go"><path transform="translate(140 80)" d="M0 -14 C7 -3 10 3 10 8 A10 10 0 0 1 -10 8 C-10 3 -7 -3 0 -14 Z" fill="var(--pink)" stroke="var(--ink)" stroke-width="2"/></g>
@@ -527,7 +529,7 @@ h2 em{font-style:normal; color:var(--pink)}
   <!-- 7. MEMES -->
   <section class="spread" aria-labelledby="h-meme">
     <div class="art">
-      <svg viewBox="0 0 600 220" role="img" aria-label="Three heads in a row. A musical note jumps from one head to the next, changing slightly each time.">
+      <svg data-xp="8" viewBox="0 0 600 220" role="img" aria-label="Three heads in a row. A musical note jumps from one head to the next, changing slightly each time.">
         <g class="ink f-blue">
           <circle cx="100" cy="118" r="62"/>
           <circle cx="300" cy="118" r="62"/>
@@ -592,7 +594,7 @@ h2 em{font-style:normal; color:var(--pink)}
   <section class="recap" aria-labelledby="h-recap">
     <p class="eyebrow">Keep one picture</p>
     <h2 id="h-recap">The body is the car. The gene is the driver.</h2>
-    <svg viewBox="0 0 520 190" role="img" aria-label="A side view of a sedan car with a gene sitting in the driver's seat behind the steering wheel" style="max-width:680px; margin-top:12px">
+    <svg data-xp="10" viewBox="0 0 520 190" role="img" aria-label="A side view of a sedan car with a gene sitting in the driver's seat behind the steering wheel" style="max-width:680px; margin-top:12px">
       <!-- shadow + road -->
       <ellipse cx="252" cy="172" rx="228" ry="7" class="f-ink" opacity=".14"/>
       <path d="M0 178 H520" stroke="var(--ink)" stroke-width="2" stroke-dasharray="16 10"/>
@@ -773,6 +775,7 @@ h2 em{font-style:normal; color:var(--pink)}
   river();
 })();
 </script>
+<section data-sources aria-labelledby="xp-src" style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;padding:40px 20px 0;margin:0;position:relative;z-index:1;color:inherit;text-align:left"><div style="max-width:680px;margin:0 auto;font:400 15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><h2 id="xp-src" style="font:600 18px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;margin:0 0 10px;color:inherit">Sources</h2><ul class="xp-src"><li><a href="https://doi.org/10.1016/0022-5193(64)90038-4" rel="noopener">Hamilton (1964), The genetical evolution of social behaviour</a>: why helping family can help your genes. The 50% and 12.5% are the shares copied from a recent shared ancestor, not the share of all DNA two people have in common</li><li><a href="https://doi.org/10.1086/406755" rel="noopener">Trivers (1971), The evolution of reciprocal altruism</a>: I help you, you help me</li><li><a href="https://doi.org/10.1126/science.7466396" rel="noopener">Axelrod &amp; Hamilton (1981), The evolution of cooperation</a></li></ul></div></section>
 <div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
 </body>
 </html>

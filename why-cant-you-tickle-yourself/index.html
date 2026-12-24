@@ -183,9 +183,10 @@ figcaption,.cap{font-size:1rem;color:var(--muted);max-width:40rem}
   .ghost,.dim{transition:none}
 }
 </style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="9"] text.t-util:not([font-size]):not([style*="font-size"]){font-size:20px!important}svg[data-xp="9"] text.t-lab:not([font-size]):not([style*="font-size"]){font-size:20px!important}svg[data-xp="9"] text.t-util.s-self:not([font-size]):not([style*="font-size"]){font-size:20px!important}svg[data-xp="9"] text.t-lab.touch:not([font-size]):not([style*="font-size"]){font-size:20px!important}svg[data-xp="9"] text.t-lab.guess.s-self:not([font-size]):not([style*="font-size"]){font-size:20px!important}}</style>
 </head>
 <body>
-<div class="wrap">
+<div role="main" class="wrap">
 
   <!-- 1. The puzzle -->
   <section class="plate">
@@ -196,7 +197,7 @@ figcaption,.cap{font-size:1rem;color:var(--muted);max-width:40rem}
 
     <figure class="duo" id="fig-hero">
       <div class="panel">
-        <h3>Someone else moves the feather</h3>
+        <h3 aria-level="2">Someone else moves the feather</h3>
         <svg viewBox="0 0 440 270" role="img" aria-label="Another person's hand strokes your palm with a feather. Sparks fly where it touches.">
           <rect class="palm" x="40" y="204" width="360" height="30" rx="15"/>
           <text class="t-util" x="220" y="260" text-anchor="middle">YOUR PALM</text>
@@ -225,7 +226,7 @@ figcaption,.cap{font-size:1rem;color:var(--muted);max-width:40rem}
       </div>
 
       <div class="panel">
-        <h3>You move the feather</h3>
+        <h3 aria-level="2">You move the feather</h3>
         <svg viewBox="0 0 440 270" role="img" aria-label="Your own hand strokes your palm with the same feather. Nothing happens.">
           <rect class="palm" x="40" y="204" width="360" height="30" rx="15"/>
           <text class="t-util" x="220" y="260" text-anchor="middle">YOUR PALM</text>
@@ -305,7 +306,7 @@ figcaption,.cap{font-size:1rem;color:var(--muted);max-width:40rem}
     </div>
 
     <figure class="wiring" id="fig-brain" data-who="self">
-      <svg viewBox="0 0 680 600" role="img" aria-label="Your brain sends an order to your hand and a copy to a guess-maker. The guessed touch is taken away from the real touch on your palm. What is left is what you feel.">
+      <svg data-xp="9" viewBox="0 0 680 600" role="img" aria-label="Your brain sends an order to your hand and a copy to a guess-maker. The guessed touch is taken away from the real touch on your palm. What is left is what you feel.">
         <defs>
           <marker id="ah-ink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="mk-ink" d="M0,0 L10,5 L0,10Z"/></marker>
           <marker id="ah-touch" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="mk-touch" d="M0,0 L10,5 L0,10Z"/></marker>

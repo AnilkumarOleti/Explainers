@@ -24,7 +24,7 @@
 :root{
   --bg:#E9ECE6; --paper:#F8F9F5; --ink:#17223A; --muted:#566172; --line:#C9CFC6;
   --blue:#2B55C8; --blue-soft:#DCE4F7; --amber:#C98512; --amber-soft:#F6E6C4;
-  --teal:#157F74; --teal-soft:#D2ECE8; --red:#C23B35; --red-soft:#F5DAD7;
+  --teal:#137268; --teal-soft:#D2ECE8; --red:#b13630; --red-soft:#F5DAD7;
   --fat:#A8914A; --fat-soft:#EFE7CC; --on-blue:#FFFFFF;
   --display:"Big Shoulders Display","Arial Narrow","Roboto Condensed",Impact,sans-serif;
   --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -173,9 +173,10 @@ footer a{color:var(--blue)}
   #gauge-fill,#sched g{transition:all .35s ease}
 }
 </style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="3"] text[font-size="11"]{font-size:12.5px!important}svg[data-xp="4"] text[font-size="11"]{font-size:12.5px!important}}input[type="checkbox"]{min-width:20px;min-height:20px}label:has(>input[type="checkbox"]){min-height:24px}@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .hero h1 span,:root:not([data-theme="dark"]) .eq .res,:root:not([data-theme="dark"]) .out.carb .v,:root:not([data-theme="dark"]) .meh{color:#8c5c0d!important}}:root[data-theme="light"] .hero h1 span,:root[data-theme="light"] .eq .res,:root[data-theme="light"] .out.carb .v,:root[data-theme="light"] .meh{color:#8c5c0d!important}</style>
 </head>
 <body>
-<div class="wrap">
+<div role="main" class="wrap">
 
 <!-- HERO -->
 <header class="hero">
@@ -314,11 +315,11 @@ footer a{color:var(--blue)}
     </div>
 
     <figure class="figbox">
-      <svg id="bands" viewBox="0 0 640 96" role="img" aria-label="Carbs per hour by finish time" style="width:100%;height:auto;min-width:520px"></svg>
+      <svg data-xp="3" id="bands" viewBox="0 0 640 96" role="img" aria-label="Carbs per hour by finish time" style="width:100%;height:auto;min-width:520px"></svg>
     </figure>
 
     <figure class="figbox">
-      <svg id="sched" viewBox="0 0 640 110" role="img" aria-label="Gel schedule along the race" style="width:100%;height:auto;min-width:520px"></svg>
+      <svg data-xp="4" id="sched" viewBox="0 0 640 110" role="img" aria-label="Gel schedule along the race" style="width:100%;height:auto;min-width:520px"></svg>
     </figure>
 
     <div class="outs" aria-live="polite">
@@ -516,8 +517,8 @@ footer a{color:var(--blue)}
     document.getElementById('o-gels').textContent=gels?gels:'0–1';
     document.getElementById('o-gels-s').textContent=gels?('First at 0:40, then every '+Math.round(25/target*60)+' min'):'Water is enough';
     if(m>=90){
-      document.getElementById('o-day').textContent=fmt(kg*7)+'–'+fmt(kg*10);
-      document.getElementById('o-day-s').textContent='g carbs across the day (7–10 g per kg)';
+      document.getElementById('o-day').textContent=fmt(kg*10)+'–'+fmt(kg*12);
+      document.getElementById('o-day-s').textContent='g carbs a day for the last 1–2 days (10–12 g per kg). A lot of food, so practise it';
     }else{
       document.getElementById('o-day').textContent='Normal';
       document.getElementById('o-day-s').textContent='Regular carb-rich meals are enough';

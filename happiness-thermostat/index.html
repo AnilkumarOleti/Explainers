@@ -23,7 +23,7 @@
 <style>
 :root{
   --bg:#EEF1F5; --surface:#FFFFFF; --ink:#1B2230; --muted:#586277; --line:#CBD2DD;
-  --sun:#E0A100; --sun-soft:#FBE7A6; --teal:#1C7C7D; --teal-soft:#D3ECEA; --rose:#D0503A;
+  --sun:#E0A100; --sun-soft:#FBE7A6; --teal:#1a7172; --teal-soft:#D3ECEA; --rose:#D0503A;
   --display:"Gloock", Georgia, "Times New Roman", serif;
   --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -108,6 +108,7 @@ button:hover{background:var(--ink);color:var(--bg)}
 }
 @media (prefers-reduced-motion:reduce){ .needle-hero{animation:none;transform:rotate(22deg)} }
 </style>
+<style data-xp-fix>@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) em{color:#8d6500!important}}:root[data-theme="light"] em{color:#8d6500!important}@media (max-width:560px){svg[data-xp="2"] text[font-size="11"]{font-size:12.5px!important}}input[type="checkbox"]{min-width:20px;min-height:20px}label:has(>input[type="checkbox"]){min-height:24px}footer.sources a{padding-block:3px}</style>
 </head>
 <body>
 <main class="wrap">
@@ -141,9 +142,9 @@ button:hover{background:var(--ink);color:var(--bg)}
   <section class="stack">
     <span class="eyebrow">Step 1 · The snap-back</span>
     <h2>Big news fades. Good and bad.</h2>
-    <p class="lede">A raise, a new phone, a bad breakup. Each one moves you. Within months, most people drift back home. Scientists call it hedonic adaptation.</p>
+    <p class="lede">A raise, a new phone, a bad breakup. Each one moves you. Within months, most people drift much of the way back. Scientists call it hedonic adaptation. Some losses go deeper: after unemployment, disability or the death of a partner, many people take years to recover, and some never fully do.</p>
     <div class="chart">
-      <svg viewBox="0 0 640 210" role="img" aria-label="Illustration: mood spikes up after good news and dips after bad news, and both times returns to the same home line">
+      <svg data-xp="2" viewBox="0 0 640 210" role="img" aria-label="Illustration: mood spikes up after good news and dips after bad news, and both times returns to the same home line">
         <line x1="0" y1="110" x2="640" y2="110" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 6"/>
         <text x="8" y="100" font-size="12" fill="var(--muted)">HOME SETTING</text>
         <path d="M0 110 L140 110 L152 36 C190 52 225 104 300 110 L380 110 L392 178 C430 162 462 116 540 110 L640 110" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
@@ -264,6 +265,9 @@ button:hover{background:var(--ink);color:var(--bg)}
     <a href="https://www.science.org/doi/10.1126/science.1150952" target="_blank" rel="noopener">Dunn, Aknin &amp; Norton (2008), Spending money on others promotes happiness</a>
     <a href="https://www.science.org/doi/10.1126/science.1192439" target="_blank" rel="noopener">Killingsworth &amp; Gilbert (2010), A wandering mind is an unhappy mind</a>
     <a href="https://www.pnas.org/doi/10.1073/pnas.2208661120" target="_blank" rel="noopener">Killingsworth, Kahneman &amp; Mellers (2023), Income and emotional well-being</a>
+    <a href="https://doi.org/10.1111/j.1467-8721.2007.00479.x" target="_blank" rel="noopener">Lucas (2007), Adaptation and the set-point model of subjective well-being: who does not bounce back</a>
+    <a href="https://doi.org/10.1136/bmj-2023-075847" target="_blank" rel="noopener">Noetel et al. (2024), Effect of exercise for depression</a>
+    <a href="https://doi.org/10.1080/17439760802303127" target="_blank" rel="noopener">Steger, Oishi &amp; Kashdan (2009), Meaning in life across the life span</a>
     <a href="https://pubmed.ncbi.nlm.nih.gov/21517159/" target="_blank" rel="noopener">Mauss et al. (2011), Can seeking happiness make people unhappy?</a>
   </footer>
 </main>

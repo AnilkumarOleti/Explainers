@@ -278,8 +278,10 @@ body{font-size:16.5px}
 @media(max-width:600px){.hlede p:not(.lead){display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.caret{opacity:1}}
 </style>
+<style data-xp-fix>.xp-skip{position:fixed;left:12px;top:-80px;z-index:9999;padding:12px 16px;border-radius:0 0 8px 8px;background:#111;color:#fff;font:600 16px/1.2 system-ui,sans-serif;text-decoration:none}.xp-skip:focus{top:0;outline:3px solid #fff;outline-offset:-5px}</style>
 </head>
 <body>
+<a class="xp-skip" href="#xp-main">Skip to content</a>
 <header class="hero band" id="top">
 <div class="wrap">
  <div class="hgrid">
@@ -303,7 +305,7 @@ body{font-size:16.5px}
 
 <nav class="toc" aria-label="Sections"><div class="wrap scroll" id="toc"><a href="#job">The job</a><a href="#tokens">Tokens</a><a href="#meaning">Meaning</a><a href="#order">Order</a><a href="#attention">Attention</a><a href="#qkv">Q, K, V</a><a href="#mlp">Memory</a><a href="#layers">Layers</a><a href="#forecast">Forecast</a><a href="#loop">The loop</a><a href="#training">Training</a><a href="#descent">Descent</a><a href="#assistant">Assistant</a><a href="#scale">Scale</a><a href="#quirks">Quirks</a><a href="#recap">Recap</a></div></nav>
 
-<main>
+<main id="xp-main">
 <section class="band" id="job"><div class="wrap sec r">
  <div class="sh"><h2>It does one thing: forecast the next token</h2></div>
  <figure class="sf card stick" id="board">

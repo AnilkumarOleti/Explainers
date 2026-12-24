@@ -23,10 +23,10 @@
 <style>
 :root{
   --bg:#f4f5f8; --surface:#ffffff; --surface-2:#eceef3;
-  --ink:#141820; --ink-2:#48505f; --muted:#727a8a; --rule:#dadee6; --rule-2:#c6ccd6;
-  --opus:#d4622a; --astra:#2a78d6;
+  --ink:#141820; --ink-2:#48505f; --muted:#646b79; --rule:#dadee6; --rule-2:#c6ccd6;
+  --opus:#a54c21; --astra:#2366b6;
   --opus-soft:#f7e3d8; --astra-soft:#dce8f8;
-  --good:#1d7f47; --warn:#9a6a00; --bad:#b53a36;
+  --good:#1c7944; --warn:#8d6100; --bad:#b53a36;
   --good-soft:#dff1e6; --warn-soft:#f6ecd2; --neutral-soft:#e7e9ee;
   --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -37,7 +37,7 @@
     color-scheme:dark;
     --bg:#0e1014; --surface:#161920; --surface-2:#1e222a;
     --ink:#eef0f4; --ink-2:#b9bfcb; --muted:#8a92a2; --rule:#2a2f38; --rule-2:#3a404b;
-    --opus:#d9692f; --astra:#3987e5;
+    --opus:#dc7540; --astra:#4d93e8;
     --opus-soft:#3a2418; --astra-soft:#172a42;
     --good:#4cc07e; --warn:#e0b04a; --bad:#ec7a74;
     --good-soft:#15301f; --warn-soft:#352a12; --neutral-soft:#242830;
@@ -47,7 +47,7 @@
   color-scheme:dark;
   --bg:#0e1014; --surface:#161920; --surface-2:#1e222a;
   --ink:#eef0f4; --ink-2:#b9bfcb; --muted:#8a92a2; --rule:#2a2f38; --rule-2:#3a404b;
-  --opus:#d9692f; --astra:#3987e5;
+  --opus:#dc7540; --astra:#4d93e8;
   --opus-soft:#3a2418; --astra-soft:#172a42;
   --good:#4cc07e; --warn:#e0b04a; --bad:#ec7a74;
   --good-soft:#15301f; --warn-soft:#352a12; --neutral-soft:#242830;
@@ -205,9 +205,10 @@ td.win{box-shadow:inset 3px 0 0 var(--good)}
 }
 @media (prefers-reduced-motion:reduce){.costbar div{transition:none}}
 </style>
+<style data-xp-fix>input[type="range"]{min-height:24px}input[type="checkbox"]{min-width:20px;min-height:20px}label:has(>input[type="checkbox"]){min-height:24px}</style>
 </head>
 <body>
-<div class="wrap">
+<div role="main" class="wrap">
 
 <header class="mast">
   <div class="meta">
@@ -313,7 +314,7 @@ td.win{box-shadow:inset 3px 0 0 var(--good)}
 </section>
 
 <section id="cost">
-  <header><span class="eyebrow">04 · Cost</span><h2>What you actually pay</h2><p>List price favours Opus by 2.5× across the board. Cost per finished task is what decides it.</p></header>
+  <header><span class="eyebrow">04 · Cost</span><h2>What you actually pay</h2><p>List price favours Opus: 2.5× cheaper on input and output, and 5× cheaper on cache reads. Cost per finished task is what decides it.</p></header>
   <div class="body">
     <div class="chart">
       <div class="chart-head">
@@ -489,7 +490,7 @@ td.win{box-shadow:inset 3px 0 0 var(--good)}
   <div class="body">
     <ul class="caveats">
       <li>Nearly every number is vendor-reported, each at its own best effort level. Neither vendor's cost-per-task claims have been independently checked.</li>
-      <li>Where both vendors scored the same Claude model, they disagree by up to 5.4 points (for example Fable 5.1 on Humanity's Last Exam: 65.6% per Anthropic, 65.0% per OpenAI). Gaps smaller than that are not meaningful.</li>
+      <li>Where both vendors scored the same Claude model, their figures differ, sometimes by a little (Fable 5.1 on Humanity's Last Exam: 65.6% per Anthropic, 65.0% per OpenAI) and by up to 5.4 points at most. Treat gaps smaller than that as noise.</li>
       <li>OpenAI's comparisons were published before Opus 5.5 existed and are made against Fable 5.1 and Opus 5. The Astra-only chart uses those as proxies.</li>
       <li>Opus 5.5 was tested with production safeguards on; blocked cyber and bio tasks fell back to older models, which lowers its scores there. Astra's cyber scores were run without production safeguards.</li>
       <li>Both models launched in the last month. Prices, rate limits and safeguard behaviour are likely to change.</li>

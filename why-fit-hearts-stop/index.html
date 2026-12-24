@@ -27,7 +27,7 @@
   --rule:#ebe4e6; --rule-strong:#d6ccd0;
   --ecg-paper:#fffafa; --grid-minor:#f8e3e4; --grid-major:#efc2c6;
   --pulse:#c8213c; --pulse-2:#e8919d; --pulse-soft:#fbe8eb; --on-pulse:#ffffff;
-  --life:#00806b; --life-soft:#e3f2ee; --on-life:#ffffff;
+  --life:#007965; --life-soft:#e3f2ee; --on-life:#ffffff;
   --heat:#9a5300; --heat-fill:#f0a03c; --heat-soft:#fdf0dc;
   --mark-gray:#a9aeba; --mark-gray-2:#d3d7de; --seg-dark:#5b6070; --crowd-dot:#c4c8d1;
   --flag-yellow:#f2c14e; --flag-black:#1f2229;
@@ -480,8 +480,10 @@ table.plain{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem
 .tip{position:fixed;z-index:60;pointer-events:none;max-width:16rem;padding:.45rem .65rem;border-radius:7px;background:var(--ink);color:var(--paper);font-size:.8rem;line-height:1.3;box-shadow:var(--shadow)}
 .tip strong{display:block;font-size:.98rem;margin-bottom:.1rem}
 </style>
+<style data-xp-fix>.xp-skip{position:fixed;left:12px;top:-80px;z-index:9999;padding:12px 16px;border-radius:0 0 8px 8px;background:#111;color:#fff;font:600 16px/1.2 system-ui,sans-serif;text-decoration:none}.xp-skip:focus{top:0;outline:3px solid #fff;outline-offset:-5px}summary{padding-block:4px}input[type="checkbox"]{min-width:20px;min-height:20px}label:has(>input[type="checkbox"]){min-height:24px}sup.c a{position:relative;}sup.c a::after{content:"";position:absolute;inset:-7px -8px}.pin{}.pin::after{content:"";position:absolute;inset:-6px}.ftrack .dot{}.ftrack .dot::after{content:"";position:absolute;inset:-6px}</style>
 </head>
 <body>
+<a class="xp-skip" href="#xp-main">Skip to content</a>
 <header class="hero">
   <div class="wrap">
     <p class="kicker"><span>Research brief</span><span>Sports cardiology</span><span>Updated 2 November 2026</span></p>
@@ -549,7 +551,7 @@ table.plain{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem
   </div>
 </header>
 
-<main>
+<main id="xp-main">
   <section class="band" id="short">
     <div class="wrap">
       <div class="short">
@@ -743,7 +745,7 @@ table.plain{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem
         <div class="mech">
           <div class="mech-box">
             <p class="mech-k">Ingredient 1</p>
-            <h4>A hidden fault</h4>
+            <h4 aria-level="3">A hidden fault</h4>
             <ul>
               <li><b>Muscle:</b> thickened (HCM), replaced by fat and scar (ARVC), or scarred after myocarditis</li>
               <li><b>Wiring:</b> long QT, Brugada, CPVT, or an extra pathway (WPW)</li>
@@ -754,7 +756,7 @@ table.plain{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem
           <div class="mech-op" aria-hidden="true">+</div>
           <div class="mech-box">
             <p class="mech-k">Ingredient 2</p>
-            <h4>A trigger</h4>
+            <h4 aria-level="3">A trigger</h4>
             <ul>
               <li>An adrenaline surge, peaking in a sprint finish</li>
               <li>Rising core temperature in heat and humidity</li>
@@ -1421,11 +1423,11 @@ table.plain{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem
         <p class="ch-dek">Since 2021, social media has linked almost every young sudden death to COVID vaccines. Here is what the studies designed to test that idea found.</p>
       </header>
       <div class="path">
-        <article class="pcard"><span class="who">India · case-control · 2023</span><h4>Vaccination did not raise the risk</h4><p>In ICMR's study of 729 young adults who died suddenly and 2,916 matched controls, one vaccine dose was linked to lower odds of unexplained sudden death (0.58) and two doses to lower still (0.51). Past hospitalisation for COVID raised the odds (3.8).<sup class="c"><a href="#ref-24">24</a></sup></p></article>
-        <article class="pcard"><span class="who">India · autopsy series · 2025</span><h4>Coronary disease led the causes</h4><p>At AIIMS New Delhi, vaccination history did not differ between younger and older sudden-death victims (83% and 88% vaccinated), and coronary artery disease was the leading cause. This design can't prove safety on its own, but it found no signal.<sup class="c"><a href="#ref-25">25</a></sup></p></article>
-        <article class="pcard"><span class="who">US · athletes after infection · 2021</span><h4>Heart involvement after COVID was uncommon</h4><p>Among 789 professional athletes, 0.6% had heart inflammation on imaging after COVID. When every one of 1,597 college athletes had a cardiac MRI, 2.3% met criteria for myocarditis, most of them without symptoms.<sup class="c"><a href="#ref-29">29</a></sup><sup class="c"><a href="#ref-28">28</a></sup></p></article>
-        <article class="pcard"><span class="who">US · race arrests · 2025</span><h4>A small rise, cause unknown</h4><p>US race arrests ticked up slightly in 2020–2023. Myocarditis did not appear among the arrests with complete records from that period. The RACER authors list possible explanations, including delayed medical care during the pandemic, a wave of new runners, or chance, and say the cause is not known.<sup class="c"><a href="#ref-3">3</a></sup></p></article>
-        <article class="pcard wide"><span class="who">Known side effect</span><h4>Vaccine myocarditis is real, and rare</h4><p>Myocarditis after mRNA vaccines is a recognised side effect, mostly mild and mostly in young men in the days after a dose. India's programme relied mainly on non-mRNA vaccines (Covishield and Covaxin).</p></article>
+        <article class="pcard"><span class="who">India · case-control · 2023</span><h4 aria-level="3">Vaccination did not raise the risk</h4><p>In ICMR's study of 729 young adults who died suddenly and 2,916 matched controls, one vaccine dose was linked to lower odds of unexplained sudden death (0.58) and two doses to lower still (0.51). Past hospitalisation for COVID raised the odds (3.8).<sup class="c"><a href="#ref-24">24</a></sup></p></article>
+        <article class="pcard"><span class="who">India · autopsy series · 2025</span><h4 aria-level="3">Coronary disease led the causes</h4><p>At AIIMS New Delhi, vaccination history did not differ between younger and older sudden-death victims (83% and 88% vaccinated), and coronary artery disease was the leading cause. This design can't prove safety on its own, but it found no signal.<sup class="c"><a href="#ref-25">25</a></sup></p></article>
+        <article class="pcard"><span class="who">US · athletes after infection · 2021</span><h4 aria-level="3">Heart involvement after COVID was uncommon</h4><p>Among 789 professional athletes, 0.6% had heart inflammation on imaging after COVID. When every one of 1,597 college athletes had a cardiac MRI, 2.3% met criteria for myocarditis, most of them without symptoms.<sup class="c"><a href="#ref-29">29</a></sup><sup class="c"><a href="#ref-28">28</a></sup></p></article>
+        <article class="pcard"><span class="who">US · race arrests · 2025</span><h4 aria-level="3">A small rise, cause unknown</h4><p>US race arrests ticked up slightly in 2020–2023. Myocarditis did not appear among the arrests with complete records from that period. The RACER authors list possible explanations, including delayed medical care during the pandemic, a wave of new runners, or chance, and say the cause is not known.<sup class="c"><a href="#ref-3">3</a></sup></p></article>
+        <article class="pcard wide"><span class="who">Known side effect</span><h4 aria-level="3">Vaccine myocarditis is real, and rare</h4><p>Myocarditis after mRNA vaccines is a recognised side effect, mostly mild and mostly in young men in the days after a dose. India's programme relied mainly on non-mRNA vaccines (Covishield and Covaxin).</p></article>
       </div>
       <div class="take"><p class="tk">What to do with this</p><p>After any significant viral illness, COVID included, rebuild training gradually. Chest pain, palpitations, unusual breathlessness or fainting when you return means stop and see a doctor. An ECG, a troponin blood test and an echocardiogram are the usual first steps, with cardiac MRI if needed.</p></div>
     </div>
@@ -1592,11 +1594,11 @@ table.plain{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem
         <p class="ch-dek">Most race arrests happen in front of other people. What those people do in the next three minutes decides the outcome.</p>
       </header>
       <ol class="steps">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ico" cx="6" cy="16" r="2.4"/><path class="ico" d="M8.6 16.5H21M3 9.5q1.5-2 3 0t3 0M6 5.5q1.5-2 3 0t3 0"/></svg><span class="sk">Step 1</span><h4>Check</h4><p>Tap their shoulders and shout. Look for normal breathing for no more than 10 seconds. Gasping or a few jerking movements are not normal breathing; they are signs of cardiac arrest.</p></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico" d="M6 3h3l1.5 4-2 1.5a11 11 0 0 0 7 7l1.5-2 4 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span class="sk">Step 2</span><h4>Call</h4><p>Shout for help. Call 112, or 108 for an ambulance in most Indian states, and send someone running for the nearest defibrillator (AED) and a race medic.</p></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico" d="M12 2.5v7M9 7l3 3 3-3M6 13h12a2 2 0 0 1 2 2v1.5H4V15a2 2 0 0 1 2-2zM3 20.5h18"/></svg><span class="sk">Step 3</span><h4>Push</h4><p>Heel of one hand on the centre of the chest, the other on top. Push hard, about 5–6 cm, and fast, 100–120 times a minute, the beat of “Stayin' Alive”. Let the chest rise fully between pushes.</p></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="ico" x="3" y="5" width="18" height="15" rx="2"/><path class="ico" d="M13.5 8.5l-3.5 4.5h3.5l-2.5 4.5"/></svg><span class="sk">Step 4</span><h4>Shock</h4><p>Switch on the AED and follow its voice. Bare the chest, stick the pads where the pictures show, and stand clear when told. It only shocks a rhythm that needs a shock.</p></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico" d="M20 8a8.5 8.5 0 1 0 1 6M20 3.5V8h-4.5"/></svg><span class="sk">Step 5</span><h4>Keep going</h4><p>Don't stop compressions until medics take over or the runner starts breathing normally. Swap with another rescuer every two minutes; good CPR is exhausting.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ico" cx="6" cy="16" r="2.4"/><path class="ico" d="M8.6 16.5H21M3 9.5q1.5-2 3 0t3 0M6 5.5q1.5-2 3 0t3 0"/></svg><span class="sk">Step 1</span><h4 aria-level="3">Check</h4><p>Tap their shoulders and shout. Look for normal breathing for no more than 10 seconds. Gasping or a few jerking movements are not normal breathing; they are signs of cardiac arrest.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico" d="M6 3h3l1.5 4-2 1.5a11 11 0 0 0 7 7l1.5-2 4 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span class="sk">Step 2</span><h4 aria-level="3">Call</h4><p>Shout for help. Call 112, or 108 for an ambulance in most Indian states, and send someone running for the nearest defibrillator (AED) and a race medic.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico" d="M12 2.5v7M9 7l3 3 3-3M6 13h12a2 2 0 0 1 2 2v1.5H4V15a2 2 0 0 1 2-2zM3 20.5h18"/></svg><span class="sk">Step 3</span><h4 aria-level="3">Push</h4><p>Heel of one hand on the centre of the chest, the other on top. Push hard, about 5–6 cm, and fast, 100–120 times a minute, the beat of “Stayin' Alive”. Let the chest rise fully between pushes.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="ico" x="3" y="5" width="18" height="15" rx="2"/><path class="ico" d="M13.5 8.5l-3.5 4.5h3.5l-2.5 4.5"/></svg><span class="sk">Step 4</span><h4 aria-level="3">Shock</h4><p>Switch on the AED and follow its voice. Bare the chest, stick the pads where the pictures show, and stand clear when told. It only shocks a rhythm that needs a shock.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico" d="M20 8a8.5 8.5 0 1 0 1 6M20 3.5V8h-4.5"/></svg><span class="sk">Step 5</span><h4 aria-level="3">Keep going</h4><p>Don't stop compressions until medics take over or the runner starts breathing normally. Swap with another rescuer every two minutes; good CPR is exhausting.</p></li>
       </ol>
       <div class="numbers"><span>India, all emergencies: <b>112</b></span><span>Ambulance, most states: <b>108</b></span></div>
 

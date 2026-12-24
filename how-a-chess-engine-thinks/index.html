@@ -25,7 +25,7 @@
 /* Layout: a club-tournament analysis sheet. Green-and-buff board colors, amber = the human mind, blue = the engine. One central image: the same tree of moves, lit by a flashlight vs a floodlight. */
 :root{
   --paper:#eceee7; --card:#f7f8f3; --ink:#1c2420; --muted:#5a675f; --line:#cdd5cb;
-  --human:#c46f17; --engine:#2563c9; --opp:#3a3f3c;
+  --human:#9e5913; --engine:#2563c9; --opp:#3a3f3c;
   --sq-l:#ebe9cf; --sq-d:#6e8f68; --pw:#fbfaf2; --pb:#1d1f1c; --pstroke:#1d1f1c;
   --night:#0d1512; --night-ink:#e7ede8; --night-muted:#8fa197; --night-line:#25332c;
   --glow-human:#f3a64f; --glow-engine:#66a6ff;
@@ -192,6 +192,8 @@ canvas{display:block; width:100%}
   *{transition:none!important}
 }
 </style>
+<style data-xp>.xp-src{list-style:disc;margin:0;padding:0 0 0 20px}.xp-src li{margin:0 0 8px;padding:0;max-width:none;color:inherit}.xp-src a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="5"]{min-width:464px!important;max-width:none!important}svg[data-xp="5"] text.mm-side:not([font-size]):not([style*="font-size"]){font-size:15.5px!important}svg[data-xp="5"] text.mm-bubble-t:not([font-size]):not([style*="font-size"]){font-size:15.5px!important}svg[data-xp="6"]{min-width:464px!important;max-width:none!important}svg[data-xp="6"] text.ev-t:not([font-size]):not([style*="font-size"]){font-size:15.5px!important}svg[data-xp="7"] text.ev-t:not([font-size]):not([style*="font-size"]){font-size:23.5px!important}svg[data-xp="16"]{min-width:402px!important;max-width:none!important}svg[data-xp="16"] text.ld-ax:not([font-size]):not([style*="font-size"]){font-size:18px!important}svg[data-xp="16"] text.ld-lab:not([font-size]):not([style*="font-size"]){font-size:18px!important}svg[data-xp="16"] text.ld-v:not([font-size]):not([style*="font-size"]){font-size:18px!important}:has(>svg[data-xp="5"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="5"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}:has(>svg[data-xp="6"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="6"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}:has(>svg[data-xp="16"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="16"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}}</style>
 </head>
 <body>
 <main>
@@ -286,7 +288,7 @@ canvas{display:block; width:100%}
       <button type="button" data-step="4" aria-pressed="false"><span class="n">4</span>Skip</button>
     </div>
     <p class="caption" id="mmCap" aria-live="polite">Imagine every move and reply. Put a score on where each line ends.</p>
-    <svg class="mm-svg" id="mm" data-step="1" viewBox="0 0 720 440" role="img" aria-label="A small game tree: three of your moves, two opponent replies each, with scores">
+    <svg data-xp="5" class="mm-svg" id="mm" data-step="1" viewBox="0 0 720 440" role="img" aria-label="A small game tree: three of your moves, two opponent replies each, with scores">
       <text class="mm-side" x="14" y="44">YOU</text>
       <text class="mm-side" x="14" y="184">THEM</text>
       <text class="mm-side" x="14" y="334">SCORE</text>
@@ -346,7 +348,7 @@ canvas{display:block; width:100%}
     <p class="lede">Plus means White is better. 1 point ≈ one extra pawn.</p>
   </div>
   <div class="panel">
-    <svg class="eval-svg" viewBox="0 0 720 190" role="img" aria-label="A board goes into a neural network and comes out as the number plus 1.3">
+    <svg data-xp="6" class="eval-svg" viewBox="0 0 720 190" role="img" aria-label="A board goes into a neural network and comes out as the number plus 1.3">
       <g id="miniBoard" transform="translate(20,25)"></g>
       <path class="ev-arrow" d="M175 95 H230 M220 85 L232 95 L220 105"/>
       <g id="nn" transform="translate(250,20)"></g>
@@ -356,7 +358,7 @@ canvas{display:block; width:100%}
       <text class="ev-t" x="360" y="182">a trained “gut feel”</text>
       <text class="ev-t" x="615" y="182">White ≈ a pawn better</text>
     </svg>
-    <svg class="eval-svg" viewBox="0 0 720 120" role="img" aria-label="Number line from Black winning to White winning, marker at plus 1.3">
+    <svg data-xp="7" class="eval-svg" viewBox="0 0 720 120" role="img" aria-label="Number line from Black winning to White winning, marker at plus 1.3">
       <defs><linearGradient id="evg" x1="0" x2="1"><stop offset="0" stop-color="#1d1f1c"/><stop offset="1" stop-color="#f6f5ee"/></linearGradient></defs>
       <rect x="40" y="30" width="640" height="26" rx="13" fill="url(#evg)" stroke="var(--line)"/>
       <g id="evTicks"></g>
@@ -437,7 +439,7 @@ canvas{display:block; width:100%}
     <p class="lede">Chess ratings. Every 400 points ≈ the stronger side scores about 90%.</p>
   </div>
   <div class="panel">
-    <svg class="ladder" id="ladder" viewBox="0 0 720 340" role="img" aria-label="Bar chart of chess ratings: beginner 800, club player 1500, master 2200, grandmaster 2500, world champion about 2850, top engine about 3600"></svg>
+    <svg data-xp="16" class="ladder" id="ladder" viewBox="0 0 720 340" role="img" aria-label="Bar chart of chess ratings: beginner 800, club player 1500, master 2200, grandmaster 2500, world champion about 2850, top engine about 3600"></svg>
     <p class="small">Engine ratings come from engine-vs-engine games, so the gap is an estimate. Top humans no longer play top engines; the result isn’t in doubt.</p>
   </div>
 </section>
@@ -446,7 +448,7 @@ canvas{display:block; width:100%}
 <section class="close" aria-labelledby="t-close">
   <p class="kicker">In one line</p>
   <h2 id="t-close">Humans ask <span class="h-c">“what’s the plan?”</span><br>Engines ask <span class="e-c">“what’s the number?”</span></h2>
-  <p class="lede">And more computer power means more light on the tree. That’s the whole edge.</p>
+  <p class="lede">And more computer power means more light on the tree. That, plus a better sense of which positions are good, is the edge.</p>
 </section>
 
 </main>
@@ -637,6 +639,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
 redraw();
 })();
 </script>
+<section data-sources aria-labelledby="xp-src" style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;padding:40px 20px 0;margin:0;position:relative;z-index:1;color:inherit;text-align:left"><div style="max-width:680px;margin:0 auto;font:400 15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><h2 id="xp-src" style="font:600 18px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;margin:0 0 10px;color:inherit">Sources</h2><ul class="xp-src"><li><a href="https://doi.org/10.1080/14786445008521796" rel="noopener">Shannon (1950), Programming a computer for playing chess</a>: the plan engines still follow</li><li><a href="https://doi.org/10.1126/science.aar6404" rel="noopener">Silver et al. (2018), A general algorithm that masters chess, shogi and Go</a>: learning to judge positions</li><li><a href="https://stockfishchess.org/" rel="noopener">Stockfish</a></li><li><a href="https://www.computerchess.org.uk/ccrl/4040/" rel="noopener">CCRL rating list</a>: engine-against-engine ratings</li></ul></div></section>
 <div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
 </body>
 </html>

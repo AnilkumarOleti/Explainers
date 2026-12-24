@@ -110,9 +110,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   .dom{transition:none}
 }
 </style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="1"] text.mono.ink-f[font-size="20"]{font-size:24.5px!important}svg[data-xp="1"] text.muted-f[font-size="17"]{font-size:24.5px!important}svg[data-xp="1"] text.disp.red-f[font-size="22"]{font-size:24.5px!important}svg[data-xp="1"] text.mono.ink-f[font-size="18"]{font-size:24.5px!important}svg[data-xp="2"] g[font-size="16"] text:not([font-size]):not([style*="font-size"]){font-size:26.5px!important}svg[data-xp="2"] g[font-size="16"] text.mono:not([font-size]):not([style*="font-size"]){font-size:26.5px!important}svg[data-xp="2"] text.muted-f[font-size="16"]{font-size:26.5px!important}svg[data-xp="2"] text.disp.red-f[font-size="24"]{font-size:26.5px!important}svg[data-xp="2"] text.ink-f[font-size="19"]{font-size:26.5px!important}svg[data-xp="3"] text.mono.red-f[font-size="18"]{font-size:26.5px!important}svg[data-xp="3"] text.ink-f[font-size="19"]{font-size:26.5px!important}svg[data-xp="4"] text.ink-f[font-size="19"]{font-size:24.5px!important}svg[data-xp="5"]{min-width:530px!important;max-width:none!important}:has(>svg[data-xp="5"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="5"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}}</style>
 </head>
 <body>
-<div class="wrap">
+<div role="main" class="wrap">
 
 <!-- HERO -->
 <header class="hero">
@@ -121,7 +122,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   <p class="lede">Brain science suggests the voice in your head that says <b>“I chose”</b> works like a press secretary. It announces decisions made in a back room, a moment later, and believes it made them.</p>
 
   <div class="fig" role="img" aria-label="Illustration: a back room full of firing neurons sends an envelope marked decision to a figure at a podium, labelled you, who announces I have decided.">
-  <svg viewBox="0 0 800 440" aria-hidden="true">
+  <svg data-xp="1" viewBox="0 0 800 440" aria-hidden="true">
     <rect x="18" y="40" width="404" height="360" rx="10" class="paper-f ink-s" stroke-width="3"/>
     <text x="40" y="80" class="mono ink-f" font-size="20" letter-spacing="3">THE BACK ROOM</text>
     <text x="40" y="106" class="muted-f" font-size="17">86 billion neurons. No windows.</text>
@@ -183,7 +184,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   <h2 id="h-libet">The brain moves first</h2>
   <p class="cap">Volunteers flicked a finger whenever they felt like it, and noted on a fast clock the moment they felt the urge. Electrodes on the scalp watched the brain.</p>
   <div class="fig">
-  <svg viewBox="0 0 800 310" role="img" aria-labelledby="libet-t">
+  <svg data-xp="2" viewBox="0 0 800 310" role="img" aria-labelledby="libet-t">
     <title id="libet-t">Timeline: brain activity starts rising about 0.55 seconds before the movement; people feel the urge only about 0.2 seconds before; the finger moves at zero.</title>
     <line x1="60" y1="200" x2="740" y2="200" class="ink-s" stroke-width="3"/>
     <g class="muted-f mono" font-size="16" text-anchor="middle">
@@ -211,7 +212,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   <span class="eyebrow">Exhibit B · 2008 · Haynes lab, Berlin</span>
   <h2 id="h-scan">A scanner guessed your choice before you did</h2>
   <div class="fig">
-  <svg viewBox="0 0 800 300" role="img" aria-labelledby="scan-t">
+  <svg data-xp="3" viewBox="0 0 800 300" role="img" aria-labelledby="scan-t">
     <title id="scan-t">A brain scanner shows a prediction of left; an hourglass marks up to seven to ten seconds; later the person presses the left button believing they just chose.</title>
     <rect x="24" y="30" width="250" height="180" rx="10" class="paper-f ink-s" stroke-width="3"/>
     <g transform="translate(50 30) scale(.62)">
@@ -243,7 +244,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   <span class="eyebrow">Exhibit C · 2009 · Desmurget, Lyon</span>
   <h2 id="h-zap">Poke the brain, and a “want” appears</h2>
   <div class="fig">
-  <svg viewBox="0 0 800 375" role="img" aria-labelledby="zap-t">
+  <svg data-xp="4" viewBox="0 0 800 375" role="img" aria-labelledby="zap-t">
     <title id="zap-t">Two brains. Stimulating the back-top area makes people say they want to move. Stimulating the front area makes their hand move while they say they did not move.</title>
     <line x1="400" y1="20" x2="400" y2="330" class="line-s" stroke-width="2" stroke-dasharray="6 6"/>
     <!-- panel 1 -->
@@ -281,7 +282,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   <span class="eyebrow">Exhibit D · 1970s onward · Gazzaniga, split-brain patients</span>
   <h2 id="h-split">The narrator makes up reasons</h2>
   <div class="fig">
-  <svg viewBox="0 0 800 430" role="img" aria-labelledby="split-t">
+  <svg data-xp="5" viewBox="0 0 800 430" role="img" aria-labelledby="split-t">
     <title id="split-t">A split-brain patient. The silent half of the brain sees a snowy house and the hand picks a shovel. The talking half saw only a chicken foot, and explains the shovel is for cleaning the chicken shed.</title>
     <rect x="150" y="18" width="500" height="150" rx="8" class="paper-f ink-s" stroke-width="3"/>
     <line x1="400" y1="18" x2="400" y2="168" class="ink-s" stroke-width="3" stroke-dasharray="7 6"/>
@@ -360,22 +361,22 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   <h2 id="h-verdict">The scorecard</h2>
   <div class="verdict">
     <div><strong>Well supported</strong>
-      <ul><li>The brain gets to work before you feel you’ve decided.</li><li>The feeling of “I willed it” can be created or removed.</li><li>Your mind invents reasons after the fact, and believes them.</li></ul></div>
+      <ul><li>The feeling of “I willed it” can be created or removed.</li><li>Your mind invents reasons after the fact, and believes them.</li></ul></div>
     <div class="open"><strong>Still open</strong>
-      <ul><li>Whether conscious thinking can steer the back room over longer decisions.</li><li>Whether any of this rules out the everyday meaning of “free.”</li></ul></div>
+      <ul><li>Whether the brain activity seen before a choice is the decision itself or background noise.</li><li>Whether conscious thinking can steer the back room over longer decisions.</li><li>Whether any of this rules out the everyday meaning of “free.”</li></ul></div>
   </div>
   <p class="closing">The press secretary is real. What’s argued is whether it ever sends notes back.</p>
 
   <div class="sources">
     <strong>Studies behind the pictures</strong>
     <ul>
-      <li>Libet et al., <i>Brain</i> (1983) · readiness potential and timing of intention</li>
-      <li>Soon, Brass, Heinze &amp; Haynes, <i>Nature Neuroscience</i> (2008) · predicting choices from fMRI</li>
-      <li>Desmurget et al., <i>Science</i> (2009) · stimulation creates the intention to move</li>
-      <li>Gazzaniga · split-brain “interpreter” studies</li>
-      <li>Johansson &amp; Hall, <i>Science</i> (2005) · choice blindness</li>
-      <li>Schurger, Sitt &amp; Dehaene, <i>PNAS</i> (2012) · readiness potential as neural noise</li>
-      <li>Schultze-Kraft et al., <i>PNAS</i> (2016) · the point of no return for vetoing</li>
+      <li><a href="https://doi.org/10.1093/brain/106.3.623">Libet et al.</a>, <i>Brain</i> (1983) · readiness potential and timing of intention</li>
+      <li><a href="https://doi.org/10.1038/nn.2112">Soon, Brass, Heinze &amp; Haynes</a>, <i>Nature Neuroscience</i> (2008) · predicting choices from fMRI</li>
+      <li><a href="https://doi.org/10.1126/science.1169896">Desmurget et al.</a>, <i>Science</i> (2009) · stimulation creates the intention to move</li>
+      <li><a href="https://doi.org/10.1093/brain/123.7.1293">Gazzaniga</a>, <i>Brain</i> (2000) · split-brain “interpreter” studies</li>
+      <li><a href="https://doi.org/10.1126/science.1111709">Johansson, Hall et al.</a>, <i>Science</i> (2005) · choice blindness</li>
+      <li><a href="https://doi.org/10.1073/pnas.1210467109">Schurger, Sitt &amp; Dehaene</a>, <i>PNAS</i> (2012) · readiness potential as neural noise</li>
+      <li><a href="https://doi.org/10.1073/pnas.1513569112">Schultze-Kraft et al.</a>, <i>PNAS</i> (2016) · the point of no return for vetoing</li>
       <li>Sapolsky, <i>Determined</i> (2023) · Dennett, <i>Elbow Room</i> (1984)</li>
     </ul>
   </div>

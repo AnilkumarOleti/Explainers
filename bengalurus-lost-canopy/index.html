@@ -414,8 +414,10 @@ input[type=range]{accent-color:var(--accent);width:100%}
   *{animation:none!important}
 }
 </style>
+<style data-xp-fix>.xp-skip{position:fixed;left:12px;top:-80px;z-index:9999;padding:12px 16px;border-radius:0 0 8px 8px;background:#111;color:#fff;font:600 16px/1.2 system-ui,sans-serif;text-decoration:none}.xp-skip:focus{top:0;outline:3px solid #fff;outline-offset:-5px}input[type="range"]{min-height:24px}input[type="checkbox"]{min-width:20px;min-height:20px}label:has(>input[type="checkbox"]){min-height:24px}sup.cite a{position:relative;}sup.cite a::after{content:"";position:absolute;inset:-8px -9px}</style>
 </head>
 <body>
+<a class="xp-skip" href="#xp-main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 
 <header class="hero" id="top">
@@ -443,7 +445,7 @@ input[type=range]{accent-color:var(--accent);width:100%}
   </div>
 </header>
 
-<main>
+<main id="xp-main">
 
 <!-- ============ 1 ============ -->
 <section class="chapter" id="ch1" aria-labelledby="ch1-t">
@@ -495,12 +497,12 @@ input[type=range]{accent-color:var(--accent);width:100%}
     </ul>
     <div class="waffle-grid">
       <div class="waffle-panel">
-        <h4>1973<small>the start of the record</small></h4>
+        <h4 aria-level="3">1973<small>the start of the record</small></h4>
         <svg id="waffle-a" viewBox="0 0 200 200" role="img" aria-label="Land cover in 1973: 68.3% vegetation, 3.4% water, 20.4% open and other land, 8% built-up"></svg>
         <ul class="waffle-read" id="read-a"></ul>
       </div>
       <div class="waffle-panel">
-        <h4 id="w-year-h"><span id="w-year">2017</span><small id="w-year-note">the latest mapped year in the table</small></h4>
+        <h4 aria-level="3" id="w-year-h"><span id="w-year">2017</span><small id="w-year-note">the latest mapped year in the table</small></h4>
         <svg id="waffle-b" viewBox="0 0 200 200" role="img" aria-label="Land cover in the selected year"></svg>
         <ul class="waffle-read" id="read-b" aria-live="polite"></ul>
       </div>
@@ -566,25 +568,25 @@ input[type=range]{accent-color:var(--accent);width:100%}
   <div class="causes">
     <article class="cause">
       <p class="cause-num">484 acres<small>of 41 lakes, taken by the city&rsquo;s own development authority</small></p>
-      <h4>Lakes became layouts</h4>
+      <h4 aria-level="3">Lakes became layouts</h4>
       <p>As the city spread, lake beds were drained and built on, often by public agencies. A legislature committee found the Bangalore Development Authority itself had encroached on 41 lakes.<sup class="cite"><a href="#s-12" aria-label="Source 12">12</a></sup></p>
       <p class="why"><b>Why it happened:</b> a flood of people needed housing, and lake beds were public land that could be handed out quickly.</p>
     </article>
     <article class="cause">
       <p class="cause-num">2011<small>the year a court-appointed commission raised the alarm</small></p>
-      <h4>Offices on the floodplain</h4>
+      <h4 aria-level="3">Offices on the floodplain</h4>
       <p>The Outer Ring Road grew into the city&rsquo;s IT corridor. The Patil Commission, set up on the High Court&rsquo;s orders, warned that parts of it, including Agara, Ibbalur and Mahadevapura, had been built on lake land.<sup class="cite"><a href="#s-14" aria-label="Source 14">14</a></sup></p>
       <p class="why"><b>Why it happened:</b> the technology boom brought jobs, and it needed land fast.</p>
     </article>
     <article class="cause">
       <p class="cause-num">245 trees<small>marked for felling on one road, Jayamahal Road, in 2017</small></p>
-      <h4>Wider roads</h4>
+      <h4 aria-level="3">Wider roads</h4>
       <p>Every road widening takes out a row of trees. On Jayamahal Road the corporation marked 245 trees and planned to fell 112 in the first phase.<sup class="cite"><a href="#s-15" aria-label="Source 15">15</a></sup></p>
       <p class="why"><b>Why it happened:</b> congestion. Widening was the quickest fix on offer.</p>
     </article>
     <article class="cause">
       <p class="cause-num">6,868 trees<small>affected by Metro Phase 3 alone</small></p>
-      <h4>The Metro</h4>
+      <h4 aria-level="3">The Metro</h4>
       <p>Phase 2 of Namma Metro removed 4,067 trees, and the Silk Board to KR Puram line sought to clear 2,115 more. Only about a quarter were marked to be moved rather than felled.<sup class="cite"><a href="#s-16" aria-label="Source 16">16</a></sup> Of the trees in Phase 3&rsquo;s path, 65% are to be felled, 15% transplanted and 20% pruned.<sup class="cite"><a href="#s-17" aria-label="Source 17">17</a></sup></p>
       <p class="why"><b>Why it happened:</b> a metro line carries far more people than a road of the same width. The argument has mostly been about how many trees each line must take.</p>
     </article>
@@ -684,7 +686,7 @@ input[type=range]{accent-color:var(--accent);width:100%}
         <text x="214" y="135">and hotter</text>
         <text x="214" y="151">road</text>
       </svg>
-      <h4>Shade</h4>
+      <h4 aria-level="3">Shade</h4>
       <p>Leaves stop sunlight before it heats the road. They also sweat. Water pulled up from the soil evaporates from the leaves, and evaporation carries heat out of the air around them.</p>
       <p class="data">On Bengaluru roads, stretches under trees were up to 5.6&deg;C cooler in the afternoon, and their asphalt up to 27.5&deg;C cooler.<sup class="cite"><a href="#s-38" aria-label="Source 38">38</a></sup></p>
     </article>
@@ -712,7 +714,7 @@ input[type=range]{accent-color:var(--accent);width:100%}
         <text x="176" y="168">stays dry</text>
         <text x="276" y="178">drain</text>
       </svg>
-      <h4>Sponge</h4>
+      <h4 aria-level="3">Sponge</h4>
       <p>Rain hits the leaves first and reaches the ground slowly. Roots and fallen leaves keep the soil loose, so water sinks in and refills the ground. On concrete it runs straight to the drains.</p>
       <p class="data">More than 85% of the city&rsquo;s surface is now paved.<sup class="cite"><a href="#s-7" aria-label="Source 7">7</a></sup></p>
     </article>
@@ -739,7 +741,7 @@ input[type=range]{accent-color:var(--accent);width:100%}
         <text x="8" y="160">rain washes it</text>
         <text x="8" y="175">down to the soil</text>
       </svg>
-      <h4>Sieve</h4>
+      <h4 aria-level="3">Sieve</h4>
       <p>Leaves catch dust on their surfaces and take in some gases through their pores. Rain then washes the dust down into the soil.</p>
       <p class="data">Tree-lined road stretches had up to 65% less sulphur dioxide. 80% of them kept dust within legal limits, while half the exposed roads came close to twice the limit.<sup class="cite"><a href="#s-38" aria-label="Source 38">38</a></sup></p>
     </article>
@@ -843,7 +845,7 @@ input[type=range]{accent-color:var(--accent);width:100%}
     <article class="card">
       <div class="plate"><svg class="pl" data-sp="rain" viewBox="0 0 240 150" aria-hidden="true"></svg></div>
       <div class="card-body">
-        <h4>Rain tree</h4>
+        <h4 aria-level="3">Rain tree</h4>
         <p class="latin">Samanea saman</p>
         <dl class="tags">
           <dt>From</dt><dd>Tropical Central and South America</dd>
@@ -857,7 +859,7 @@ input[type=range]{accent-color:var(--accent);width:100%}
     <article class="card">
       <div class="plate"><svg class="pl" data-sp="gulmohar" viewBox="0 0 240 150" aria-hidden="true"></svg></div>
       <div class="card-body">
-        <h4>Gulmohar</h4>
+        <h4 aria-level="3">Gulmohar</h4>
         <p class="latin">Delonix regia</p>
         <dl class="tags">
           <dt>From</dt><dd>Madagascar</dd>
@@ -871,7 +873,7 @@ input[type=range]{accent-color:var(--accent);width:100%}
     <article class="card">
       <div class="plate"><svg class="pl" data-sp="jacaranda" viewBox="0 0 240 150" aria-hidden="true"></svg></div>
       <div class="card-body">
-        <h4>Jacaranda</h4>
+        <h4 aria-level="3">Jacaranda</h4>
         <p class="latin">Jacaranda mimosifolia</p>
         <dl class="tags">
           <dt>From</dt><dd>South America</dd>
@@ -885,7 +887,7 @@ input[type=range]{accent-color:var(--accent);width:100%}
     <article class="card">
       <div class="plate"><svg class="pl" data-sp="tabebuia" viewBox="0 0 240 150" aria-hidden="true"></svg></div>
       <div class="card-body">
-        <h4>Pink trumpet tree</h4>
+        <h4 aria-level="3">Pink trumpet tree</h4>
         <p class="latin">Tabebuia rosea</p>
         <dl class="tags">
           <dt>From</dt><dd>Mexico to northern South America</dd>
@@ -899,7 +901,7 @@ input[type=range]{accent-color:var(--accent);width:100%}
     <article class="card">
       <div class="plate"><svg class="pl" data-sp="peepal" viewBox="0 0 240 150" aria-hidden="true"></svg></div>
       <div class="card-body">
-        <h4>Peepal</h4>
+        <h4 aria-level="3">Peepal</h4>
         <p class="latin">Ficus religiosa</p>
         <p class="kan" lang="kn">&#3205;&#3248;&#3251;&#3263; &#3246;&#3248; <span lang="en">&middot; arali mara</span></p>
         <dl class="tags">
@@ -914,7 +916,7 @@ input[type=range]{accent-color:var(--accent);width:100%}
     <article class="card">
       <div class="plate"><svg class="pl" data-sp="banyan" viewBox="0 0 240 150" aria-hidden="true"></svg></div>
       <div class="card-body">
-        <h4>Banyan</h4>
+        <h4 aria-level="3">Banyan</h4>
         <p class="latin">Ficus benghalensis</p>
         <p class="kan" lang="kn">&#3206;&#3250;&#3238; &#3246;&#3248; <span lang="en">&middot; aalada mara</span></p>
         <dl class="tags">

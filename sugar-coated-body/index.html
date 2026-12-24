@@ -22,9 +22,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 :root{
-  --paper:#EDF1F2; --card:#F9FBFB; --ink:#13202A; --ink-2:#4A5A66; --ink-3:#6F7F8A;
+  --paper:#EDF1F2; --card:#F9FBFB; --ink:#13202A; --ink-2:#4A5A66; --ink-3:#616e78;
   --rule:#D2DADE; --sil:#D9E0E3; --sil-2:#C5CED3;
-  --b1:#2C5EA8; --b2:#4C8736; --b3:#B98D12; --b4:#CC6520; --b5:#9C3220;
+  --b1:#2C5EA8; --b2:#4C8736; --b3:#B98D12; --b4:#b4591c; --b5:#9C3220;
   --blood:#F5E6E2; --cell:#E4EDE3; --link:#2C5EA8;
   --display:"Young Serif", Georgia, "Times New Roman", serif;
   --body:"Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -222,9 +222,10 @@ footer{border-top:1px solid var(--rule);padding-block:48px 64px}
   *{transition:none!important;scroll-behavior:auto!important}
 }
 </style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="1"] text[font-size="9"]{font-size:10.5px!important}svg[data-xp="2"] text[font-size="9"]{font-size:10.5px!important}}input[type="range"]{min-height:24px}</style>
 </head>
 <body>
-<div class="wrap">
+<div role="main" class="wrap">
 
 <header class="hero">
   <div class="hero-grid">
@@ -278,7 +279,7 @@ footer{border-top:1px solid var(--rule);padding-block:48px 64px}
     <h2>The key that stops turning</h2>
   </div>
   <div class="prose">
-    <p>After a meal, glucose floods your blood. Your pancreas releases <strong>insulin</strong>, which works like a key: it unlocks doors on muscle, fat and liver cells so glucose can move inside and be burned or stored.</p>
+    <p>After a meal, glucose floods your blood. Your pancreas releases <strong>insulin</strong>, which works like a key: it unlocks doors on muscle and fat cells so glucose can move inside and be burned or stored. It also tells the liver to store sugar and stop releasing it.</p>
     <p>In Type 2 diabetes the locks get stiff. This is <strong>insulin resistance</strong>, and it builds quietly for a decade or more. The pancreas compensates by making more and more insulin, so blood sugar looks normal on tests for years. Diagnosis usually comes only when the insulin-making beta cells start to tire. By then, roughly half of their function is already gone.</p>
   </div>
 
@@ -332,15 +333,15 @@ footer{border-top:1px solid var(--rule);padding-block:48px 64px}
     <h2>The cells that can't close the door</h2>
   </div>
   <div class="prose" style="margin-bottom:28px">
-    <p>Here is the twist. Muscle and fat cells use an insulin-operated door (a transporter called GLUT4). When insulin stops working, those doors stay shut and those cells are protected from the excess.</p>
+    <p>Here is the twist. Muscle and fat cells use an insulin-operated door (a transporter called GLUT4). When insulin stops working, those doors stay shut and those cells are protected from the excess. The liver is a different case. Its doors (GLUT2) are always open, and insulin controls what happens inside: store sugar, or make more and send it out.</p>
     <p>Other cells use doors that are always open (mainly GLUT1). They take in glucose in proportion to how much is in the blood. When blood sugar stays high, these cells fill with more sugar than they can handle. The lining of every blood vessel works this way, and so do the retina, the kidney's filters and the nerves. This is the main reason diabetes damages these tissues first.</p>
   </div>
 
   <div class="doors">
     <div class="door-card">
-      <div class="who">Muscle · fat · liver</div>
+      <div class="who">Muscle · fat</div>
       <h3>Insulin-operated door</h3>
-      <svg viewBox="0 0 300 230" role="img" aria-label="A cell with a locked door; many glucose molecules crowd outside, few are inside">
+      <svg data-xp="1" viewBox="0 0 300 230" role="img" aria-label="A cell with a locked door; many glucose molecules crowd outside, few are inside">
         <rect x="0" y="0" width="300" height="92" rx="8" fill="var(--blood)"/>
         <text x="12" y="20" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-3)">BLOOD · SUGAR RISING</text>
         <rect x="10" y="104" width="280" height="118" rx="10" fill="var(--cell)"/>
@@ -357,7 +358,7 @@ footer{border-top:1px solid var(--rule);padding-block:48px 64px}
     <div class="door-card">
       <div class="who">Vessel lining · retina · kidney filter · nerve</div>
       <h3>Always-open door</h3>
-      <svg viewBox="0 0 300 230" role="img" aria-label="A cell with an open door; glucose floods inside and turns into damaging by-products">
+      <svg data-xp="2" viewBox="0 0 300 230" role="img" aria-label="A cell with an open door; glucose floods inside and turns into damaging by-products">
         <rect x="0" y="0" width="300" height="92" rx="8" fill="var(--blood)"/>
         <text x="12" y="20" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-3)">BLOOD · SUGAR RISING</text>
         <rect x="10" y="104" width="280" height="118" rx="10" fill="var(--cell)"/>

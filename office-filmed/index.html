@@ -22,8 +22,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 :root{
-  --wall:#E9EDEA; --paper:#FFFFFF; --ink:#1D2630; --ink-2:#4A5561; --muted:#6F7A85; --rule:#CBD3CF;
-  --ballpoint:#2C4DB0; --ballpoint-soft:#DCE3F6; --manila:#E3C77E; --manila-ink:#6B5418; --rec:#D2312A;
+  --wall:#E9EDEA; --paper:#FFFFFF; --ink:#1D2630; --ink-2:#4A5561; --muted:#616a74; --rule:#CBD3CF;
+  --ballpoint:#2C4DB0; --ballpoint-soft:#DCE3F6; --manila:#E3C77E; --manila-ink:#6B5418; --rec:#c62e28;
   --carpet:#DCE2DE; --glass:#D5E4EA; --room:#F4F6F4;
   --scene-wall:#DCE3DF; --scene-floor:#B7C1BC; --scene-ceiling:#F2F4F2; --scene-light:#FFFFFF;
   --scene-desk:#8C7A62; --scene-metal:#9AA4AA; --scene-screen:#2F4A5C; --scene-blind:#EEF2F0;
@@ -237,9 +237,11 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);paddin
 @media (max-width:460px){ .family{grid-template-columns:1fr} .pill{display:none} .p-rec{display:flex} }
 @media (prefers-reduced-motion:reduce){ .dot,.cam{animation:none} .desk rect,.bar path{transition:none} }
 </style>
+<style data-xp>.xp-src{list-style:disc;margin:0;padding:0 0 0 20px}.xp-src li{margin:0 0 8px;padding:0;max-width:none;color:inherit}.xp-src a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="6"] text.rlabel:not([font-size]):not([style*="font-size"]){font-size:14.5px!important}svg[data-xp="6"] text:not([class]):not([font-size]):not([style*="font-size"]){font-size:14.5px!important}svg[data-xp="7"] text:not([class]):not([font-size]):not([style*="font-size"]){font-size:14px!important}svg[data-xp="7"] text.xl:not([font-size]):not([style*="font-size"]){font-size:14px!important}svg[data-xp="7"] text.xy:not([font-size]):not([style*="font-size"]){font-size:14px!important}svg[data-xp="7"] text.vlabel:not([font-size]):not([style*="font-size"]){font-size:14px!important}svg[data-xp="8"]{min-width:500px!important;max-width:none!important}svg[data-xp="8"] text.city-sub:not([font-size]):not([style*="font-size"]){font-size:16px!important}:has(>svg[data-xp="8"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="8"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}}summary{padding-block:4px}</style>
 </head>
 <body>
-<div class="wrap">
+<div role="main" class="wrap">
 
 <!-- HERO -->
 <header>
@@ -396,7 +398,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);paddin
   </div>
   <div class="plan-grid">
     <div class="plan">
-      <svg viewBox="0 0 800 545" id="plan" aria-label="Floor plan of the Scranton office with clickable desks">
+      <svg data-xp="6" viewBox="0 0 800 545" id="plan" aria-label="Floor plan of the Scranton office with clickable desks">
         <rect class="room floor" x="10" y="10" width="780" height="440"/>
         <rect class="room" x="10" y="10" width="200" height="150"/>
         <text class="rlabel" x="24" y="32">Conference room</text>
@@ -432,7 +434,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);paddin
     <p class="hint">Bar height is the number of episodes. Tap a season.</p>
   </div>
   <div class="chart-card">
-    <div class="chart-wrap" id="chartWrap"><svg viewBox="0 0 720 300" id="chart" aria-label="Bar chart of episodes per season"></svg></div>
+    <div class="chart-wrap" id="chartWrap"><svg data-xp="7" viewBox="0 0 720 300" id="chart" aria-label="Bar chart of episodes per season"></svg></div>
     <div class="beat" id="beat">
       <div class="s" id="b-s">S7</div>
       <div class="meta" id="b-meta"></div>
@@ -471,7 +473,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);paddin
     <p class="lede">The documentary crew packs up and finds a new workplace to film.</p>
   </div>
   <div class="route">
-    <svg viewBox="0 0 800 210" role="img" aria-label="A camera travels west from Scranton, Pennsylvania to Toledo, Ohio.">
+    <svg data-xp="8" viewBox="0 0 800 210" role="img" aria-label="A camera travels west from Scranton, Pennsylvania to Toledo, Ohio.">
       <path class="road" d="M150 120 C 300 60, 500 180, 650 120"/>
       <circle class="pin-b" cx="150" cy="120" r="11"/>
       <circle class="pin-a" cx="650" cy="120" r="11"/>
@@ -649,6 +651,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);paddin
   tb.innerHTML=rows;
 })();
 </script>
+<section data-sources aria-labelledby="xp-src" style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;padding:40px 20px 0;margin:0;position:relative;z-index:1;color:inherit;text-align:left"><div style="max-width:680px;margin:0 auto;font:400 15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><h2 id="xp-src" style="font:600 18px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;margin:0 0 10px;color:inherit">Sources</h2><ul class="xp-src"><li><a href="https://www.televisionacademy.com/shows/office" rel="noopener">Television Academy, The Office</a>: Emmy wins and nominations</li></ul></div></section>
 <div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
 </body>
 </html>

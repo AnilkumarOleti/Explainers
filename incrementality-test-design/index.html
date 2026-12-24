@@ -41,8 +41,11 @@ button{font:700 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-ra
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:24px}
 </style>
+<style data-xp>.xp-src{list-style:disc;margin:0;padding:0 0 0 20px}.xp-src li{margin:0 0 8px;padding:0;max-width:none;color:inherit}.xp-src a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style>
+<style data-xp-fix>.xp-skip{position:fixed;left:12px;top:-80px;z-index:9999;padding:12px 16px;border-radius:0 0 8px 8px;background:#111;color:#fff;font:600 16px/1.2 system-ui,sans-serif;text-decoration:none}.xp-skip:focus{top:0;outline:3px solid #fff;outline-offset:-5px}</style>
 </head>
 <body>
+<a class="xp-skip" href="#twin">Skip to content</a>
 <style>
 nav.scroll{display:flex;gap:6px;padding:12px max(5vw,16px);white-space:nowrap;font-size:14px;font-weight:600}
 nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;background:var(--pan)}
@@ -58,6 +61,7 @@ nav.scroll a:hover{background:var(--y);color:var(--yi)}
 <a href="#twin">The ghost twin</a><a href="#build">Build the twin</a><a href="#size">Sizing</a><a href="#power">Power</a><a href="#time">Duration</a><a href="#quasi">Quasi-experiments</a><a href="#live">Live launch</a><a href="#checks">Pre-launch checks</a><a href="#doc">Design doc</a>
 </nav>
 
+<main id="xp-main" style="display:contents">
 <section class="band hero" id="twin"><div class="in g2">
 <div>
 <h1>Every launch has a ghost twin</h1>
@@ -584,6 +588,8 @@ $('#copy').addEventListener('click',()=>{navigator.clipboard.writeText($('#docT'
 calc();runPeek();
 }
 </script>
+<section data-sources aria-labelledby="xp-src" style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;padding:40px 20px 0;margin:0;position:relative;z-index:1;color:inherit;text-align:left"><div style="max-width:680px;margin:0 auto;font:400 15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><h2 id="xp-src" style="font:600 18px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;margin:0 0 10px;color:inherit">Sources</h2><ul class="xp-src"><li><a href="https://doi.org/10.1145/2433396.2433413" rel="noopener">Deng et al. (2013), Improving the sensitivity of online controlled experiments</a>: CUPED</li><li><a href="https://doi.org/10.1287/opre.2021.2135" rel="noopener">Johari et al. (2022), Always valid inference</a>: peeking safely</li><li><a href="https://doi.org/10.1145/3292500.3330722" rel="noopener">Fabijan et al. (2019), Diagnosing sample ratio mismatch</a>: when the split goes wrong</li><li><a href="https://doi.org/10.1093/qje/qjv023" rel="noopener">Lewis &amp; Rao (2015), The unfavorable economics of measuring the returns to advertising</a>: why these tests need so many people</li></ul></div></section>
+</main>
 <div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
 </body>
 </html>

@@ -32,7 +32,7 @@
   --amber-soft:rgba(243,181,68,.16);
   --teal:#6cc4bd;       /* self-model theories */
   --teal-soft:rgba(108,196,189,.16);
-  --velvet:#d0566a;     /* curtain red: beyond-neurons, and cracks */
+  --velvet:#d46375;     /* curtain red: beyond-neurons, and cracks */
   --velvet-soft:rgba(208,86,106,.16);
   --f-display:"Instrument Serif", "Iowan Old Style", Georgia, serif;
   --f-body:"Figtree", "Segoe UI", system-ui, sans-serif;
@@ -394,7 +394,7 @@ footer{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-
   </div>
 
   <div class="deep">
-    <h4>More paradigms</h4>
+    <h4 aria-level="3">More paradigms</h4>
     <ul class="kv">
       <li><span>Blindsight</span><span>Damage to primary visual cortex (V1). Patients deny seeing in part of the visual field, yet point to and discriminate objects there well above chance.</span></li>
       <li><span>Inattentional blindness</span><span>Count basketball passes and you miss a person in a gorilla suit walking through (Simons &amp; Chabris, 1999).</span></li>
@@ -402,14 +402,14 @@ footer{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-
       <li><span>No-report</span><span>Infer the percept from eye movements or pupil size instead of a button press, so report-related activity drops out (Tsuchiya, Koch and colleagues, 2015).</span></li>
       <li><span>Mental imagery</span><span>"Imagine playing tennis" lights up supplementary motor area; "imagine walking your house" lights up parahippocampal cortex. Used to detect hidden awareness (Owen, 2006).</span></li>
     </ul>
-    <h4>Instruments</h4>
+    <h4 aria-level="3">Instruments</h4>
     <ul class="kv">
       <li><span>fMRI</span><span>Blood-oxygen signal. Millimetre resolution, but sluggish: the haemodynamic response peaks around 5–6 s.</span></li>
       <li><span>EEG / MEG</span><span>Electrical / magnetic fields at the scalp. Millisecond timing, centimetre-level blur.</span></li>
       <li><span>iEEG</span><span>Electrodes inside the skull of epilepsy patients awaiting surgery. Fast and precise, but only where clinicians placed them.</span></li>
       <li><span>TMS</span><span>A magnetic pulse that briefly perturbs a patch of cortex. Turns correlation into causation, and powers "zap and zip".</span></li>
     </ul>
-    <h4>Measuring the level: "zap and zip"</h4>
+    <h4 aria-level="3">Measuring the level: "zap and zip"</h4>
     <div class="pic" role="img" aria-label="Perturbational complexity index pipeline and scale with threshold 0.31">
       <svg viewBox="0 0 340 230">
         <path class="ln-c" d="M20 70 C 20 40 50 24 80 24 C 110 24 130 44 130 70 C 130 96 110 112 80 112 C 50 112 20 96 20 70 Z"/>
@@ -956,13 +956,13 @@ footer{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-
   </div>
   <p>The <b>Cogitate Consortium</b> brought theory proponents and theory-neutral labs together. Before collecting data, both camps signed off on the design, their divergent predictions, and what results would count against them. An approach first championed by Daniel Kahneman. Seven years later it appeared in <i>Nature</i> (online 30 April 2025).</p>
   <div class="deep">
-    <h4>Design</h4>
+    <h4 aria-level="3">Design</h4>
     <ul class="kv">
       <li><span>People</span><span>256 participants across fMRI, MEG and intracranial EEG (epilepsy patients), in several labs.</span></li>
       <li><span>Stimuli</span><span>Clearly visible faces, objects, letters and false fonts at different orientations, shown for 0.5, 1.0 or 1.5 s. Some were task targets, most weren't, so report could be separated from experience.</span></li>
       <li><span>Logic</span><span>Both theories agree these stimuli are consciously seen. They disagree on <i>where</i>, <i>when</i> and <i>how connected</i> the conscious content should be.</span></li>
     </ul>
-    <h4>Predictions and results</h4>
+    <h4 aria-level="3">Predictions and results</h4>
     <div class="tablewrap">
       <table>
         <thead><tr><th>Question</th><th>IIT predicted</th><th>GNWT predicted</th><th>Found</th></tr></thead>
@@ -976,8 +976,8 @@ footer{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-
     <p class="small muted">The authors also flagged a field-wide issue: support for a theory often depended on the analysis choices made, a sign of confirmation bias that pre-registration is meant to fix.</p>
   </div>
   <div class="verdict">
-    <div><h5>IIT</h5><span>Got its "where" and partly its "when". Lost its core connectivity claim.</span></div>
-    <div><h5>Workspace</h5><span>Got onset ignition. Lost offset ignition and full prefrontal content.</span></div>
+    <div><h5 aria-level="4">IIT</h5><span>Got its "where" and partly its "when". Lost its core connectivity claim.</span></div>
+    <div><h5 aria-level="4">Workspace</h5><span>Got onset ignition. Lost offset ignition and full prefrontal content.</span></div>
   </div>
   <p>Fallout followed. Media coverage of the 2023 preliminary results called IIT a leading, tested theory, which helped prompt the 124-signature pseudoscience letter. The field's response was more adversarial collaborations, not fewer: <b>INTREPID</b> now pits IIT against Friston's active inference and Pennartz's neurorepresentationalism, with a joint review published in 2026 laying out planned multi-site experiments.</p>
 </section>
@@ -1086,7 +1086,7 @@ footer{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-
 </section>
 
 <footer>
-  <span>Key sources: Cogitate Consortium, <i>Nature</i> 642 (2025); Albantakis et al., IIT 4.0, <i>PLoS Comp Biol</i> (2023); Butlin et al., "Consciousness in AI" (arXiv 2308.08708, 2023); Corcoran et al., INTREPID review, <i>Neurosci Biobehav Rev</i> (2026); Laureys, <i>Trends Cogn Sci</i> (2005); Casali et al., <i>Sci Transl Med</i> (2013); Bodien et al., <i>NEJM</i> (2024); institutional profiles.</span>
+  <span>Key sources: <a href="https://doi.org/10.1038/s41586-025-08888-1">Cogitate Consortium</a>, <i>Nature</i> 642 (2025); <a href="https://doi.org/10.1371/journal.pcbi.1011465">Albantakis et al.</a>, IIT 4.0, <i>PLoS Comp Biol</i> (2023); <a href="https://arxiv.org/abs/2308.08708">Butlin et al.</a>, "Consciousness in AI" (arXiv 2308.08708, 2023); <a href="https://pubmed.ncbi.nlm.nih.gov/42114729/">Corcoran et al.</a>, INTREPID review, <i>Neurosci Biobehav Rev</i> (2026); <a href="https://doi.org/10.1016/j.tics.2005.10.010">Laureys</a>, <i>Trends Cogn Sci</i> (2005); <a href="https://doi.org/10.1126/scitranslmed.3006294">Casali et al.</a>, <i>Sci Transl Med</i> (2013); <a href="https://doi.org/10.1056/NEJMoa2400645">Bodien et al.</a>, <i>NEJM</i> (2024); institutional profiles.</span>
   <span>Affiliations as of October 2026. Diagrams marked schematic are illustrative; charts with numbers are drawn to scale.</span>
 </footer>
 </main>

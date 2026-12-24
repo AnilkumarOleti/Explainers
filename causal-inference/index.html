@@ -24,7 +24,7 @@
 /* Layout: a single scroll of "two worlds" — solid ink is what happened, dashed teal is the world you never see. Big pictures, one line of words each. */
 :root{
   --paper:#EDF0F3; --card:#FBFCFD; --ink:#18212E; --muted:#5B6676; --line:#CDD4DC;
-  --act:#DC6A1F; --ghost:#1F8794; --ghost-soft:#D7ECEE; --act-soft:#F7E2D2;
+  --act:#b7581a; --ghost:#1b7682; --ghost-soft:#D7ECEE; --act-soft:#F7E2D2;
   --display:"Young Serif", Georgia, "Times New Roman", serif;
   --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -133,6 +133,8 @@ h2{font-size:clamp(1.9rem,4.4vw,2.9rem);max-width:20ch}
   body{font-size:16px}
 }
 </style>
+<style data-xp>.xp-src{list-style:disc;margin:0;padding:0 0 0 20px}.xp-src li{margin:0 0 8px;padding:0;max-width:none;color:inherit}.xp-src a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="2"] text.lbl.lbl-ink:not([font-size]):not([style*="font-size"]){font-size:19.5px!important}svg[data-xp="2"] text.lbl.lbl-ghost:not([font-size]):not([style*="font-size"]){font-size:19.5px!important}svg[data-xp="2"] text.lbl.lbl-s.lbl-act:not([font-size]):not([style*="font-size"]){font-size:19.5px!important}svg[data-xp="3"] text.lbl.lbl-s:not([font-size]):not([style*="font-size"]){font-size:18px!important}svg[data-xp="3"] text.lbl.lbl-act:not([font-size]):not([style*="font-size"]){font-size:18px!important}svg[data-xp="3"] text.lbl.lbl-ink:not([font-size]):not([style*="font-size"]){font-size:18px!important}svg[data-xp="4"] text.lbl.lbl-act:not([font-size]):not([style*="font-size"]){font-size:19.5px!important}svg[data-xp="4"] text.lbl.lbl-ink:not([font-size]):not([style*="font-size"]){font-size:19.5px!important}svg[data-xp="5"]{min-width:458px!important;max-width:none!important}:has(>svg[data-xp="5"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="5"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -159,7 +161,7 @@ h2{font-size:clamp(1.9rem,4.4vw,2.9rem);max-width:20ch}
     </div>
   </div>
   <div class="frame">
-    <svg viewBox="0 0 600 300" role="img" aria-label="A person at a fork. One path, solid, where they took a pill and feel better. The other path, dashed, where they did not take it, ending in a question mark.">
+    <svg data-xp="2" viewBox="0 0 600 300" role="img" aria-label="A person at a fork. One path, solid, where they took a pill and feel better. The other path, dashed, where they did not take it, ending in a question mark.">
       <text x="150" y="30" text-anchor="middle" class="lbl lbl-ink">what happened</text>
       <text x="450" y="30" text-anchor="middle" class="lbl lbl-ghost">what would have happened</text>
       <path d="M300 222 C300 165 160 175 150 108" class="f-none s-ink w3"/>
@@ -181,11 +183,11 @@ h2{font-size:clamp(1.9rem,4.4vw,2.9rem);max-width:20ch}
   <h2>Things that move together don't always cause each other.</h2>
   <div class="two">
     <div class="frame">
-      <svg id="trapChart" viewBox="0 0 600 220" role="img" aria-label="Ice cream sales and drownings rise and fall together across the year, peaking in summer."></svg>
+      <svg data-xp="3" id="trapChart" viewBox="0 0 600 220" role="img" aria-label="Ice cream sales and drownings rise and fall together across the year, peaking in summer."></svg>
       <p class="caption">Ice cream sales and drownings, month by month (illustrative)</p>
     </div>
     <div class="frame">
-      <svg id="sunDiagram" viewBox="0 0 600 240" role="img" aria-label="Diagram: does ice cream cause drownings? Reveal shows hot weather causes both.">
+      <svg data-xp="4" id="sunDiagram" viewBox="0 0 600 240" role="img" aria-label="Diagram: does ice cream cause drownings? Reveal shows hot weather causes both.">
         <g id="sunGroup" opacity="0">
           <g transform="translate(300 52)">
             <circle r="22" class="f-act"/>
@@ -224,7 +226,7 @@ h2{font-size:clamp(1.9rem,4.4vw,2.9rem);max-width:20ch}
   <p class="eyebrow">The core idea</p>
   <h2>The answer lives in a world you never get to see.</h2>
   <div class="frame" id="twinFrame">
-    <svg id="twinSvg" viewBox="0 0 600 250" role="img" aria-label="Left: Riya takes a pill and her headache goes. Right, dashed: Riya without the pill, outcome unknown.">
+    <svg data-xp="5" id="twinSvg" viewBox="0 0 600 250" role="img" aria-label="Left: Riya takes a pill and her headache goes. Right, dashed: Riya without the pill, outcome unknown.">
       <rect x="8" y="8" width="284" height="234" rx="16" class="f-none s-ink w2"/>
       <rect x="308" y="8" width="284" height="234" rx="16" class="f-none s-ghost w2"/>
       <text x="28" y="36" class="lbl lbl-ink">REAL WORLD</text>
@@ -378,7 +380,7 @@ h2{font-size:clamp(1.9rem,4.4vw,2.9rem);max-width:20ch}
   <p class="eyebrow">The catch</p>
   <h2>Each trick asks you to believe one thing.</h2>
   <div class="catch">
-    <div><b>Flip a coin</b><span>Almost nothing. That's why it's the gold standard.</span></div>
+    <div><b>Flip a coin</b><span>That people stayed in the group they were given, few dropped out, and nobody affected anyone in the other group. Still the gold standard.</span></div>
     <div><b>Find look-alikes</b><span>You matched on everything that matters.</span></div>
     <div><b>Before &amp; after, twice</b><span>Both groups would have kept moving in parallel.</span></div>
     <div><b>Look right at the line</b><span>Nothing else changes exactly at the cutoff.</span></div>
@@ -590,6 +592,7 @@ const line=pts=>'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
 })();
 })();
 </script>
+<section data-sources aria-labelledby="xp-src" style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;padding:40px 20px 0;margin:0;position:relative;z-index:1;color:inherit;text-align:left"><div style="max-width:680px;margin:0 auto;font:400 15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><h2 id="xp-src" style="font:600 18px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;margin:0 0 10px;color:inherit">Sources</h2><ul class="xp-src"><li><a href="https://doi.org/10.1037/h0037350" rel="noopener">Rubin (1974), Estimating causal effects of treatments</a>: the comparison behind every method here</li><li><a href="https://doi.org/10.1080/01621459.1996.10476902" rel="noopener">Angrist, Imbens &amp; Rubin (1996), Identification of causal effects using instrumental variables</a>: the nudge</li><li><a href="https://doi.org/10.1093/biomet/70.1.41" rel="noopener">Rosenbaum &amp; Rubin (1983), The central role of the propensity score</a>: matching look-alikes</li><li><a href="https://doi.org/10.1016/j.jeconom.2007.05.001" rel="noopener">Imbens &amp; Lemieux (2008), Regression discontinuity designs</a>: the cut-off</li><li><a href="https://doi.org/10.3386/w4509" rel="noopener">Card &amp; Krueger (1993), Minimum wages and employment</a>: before and after, with a comparison group</li><li><a href="https://doi.org/10.1198/jasa.2009.ap08746" rel="noopener">Abadie, Diamond &amp; Hainmueller (2010), Synthetic control methods</a>: building a stand-in</li></ul></div></section>
 <div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
 </body>
 </html>

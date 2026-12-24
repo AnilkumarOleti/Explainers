@@ -352,8 +352,10 @@ dl.kv dd{margin:0;font-size:.98rem;line-height:1.35}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.coursebar{transition:none}}
 </style>
+<style data-xp-fix>.xp-skip{position:fixed;left:12px;top:-80px;z-index:9999;padding:12px 16px;border-radius:0 0 8px 8px;background:#111;color:#fff;font:600 16px/1.2 system-ui,sans-serif;text-decoration:none}.xp-skip:focus{top:0;outline:3px solid #fff;outline-offset:-5px}details.deep summary>*{min-width:0}</style>
 </head>
 <body>
+<a class="xp-skip" href="#xp-main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="runner" viewBox="0 0 200 300">
@@ -422,24 +424,24 @@ dl.kv dd{margin:0;font-size:.98rem;line-height:1.35}
       <figcaption>The course. Each pink flag is an aid station, one per chapter. The kilometres measure how far through the page you are, from start to finish line. Tap a flag or a title to jump.</figcaption>
     </figure>
     <nav class="toc" aria-label="Chapters">
-      <div><h3>I · The animal</h3><ol>
+      <div><h3 aria-level="2">I · The animal</h3><ol>
         <li><a href="#s01"><span class="n">01</span><span class="t">Running is a chain of small jumps</span></a></li>
         <li><a href="#s02"><span class="n">02</span><span class="t">Three machines in one body</span></a></li>
         <li><a href="#s03"><span class="n">03</span><span class="t">Built to run slowly, for hours</span></a></li>
         <li><a href="#s04"><span class="n">04</span><span class="t">Why anyone does this now</span></a></li>
       </ol></div>
-      <div><h3>II · The engine</h3><ol>
+      <div><h3 aria-level="2">II · The engine</h3><ol>
         <li><a href="#s05"><span class="n">05</span><span class="t">The furnace and its three numbers</span></a></li>
         <li><a href="#s06"><span class="n">06</span><span class="t">What every run leaves behind</span></a></li>
         <li><a href="#s07"><span class="n">07</span><span class="t">The payoff, and the price</span></a></li>
       </ol>
-      <h3 style="margin-top:18px">III · The running people</h3><ol>
+      <h3 aria-level="2" style="margin-top:18px">III · The running people</h3><ol>
         <li><a href="#s08"><span class="n">08</span><span class="t">The Rarámuri of the canyons</span></a></li>
         <li><a href="#s09"><span class="n">09</span><span class="t">A race with a wooden ball</span></a></li>
         <li><a href="#s10"><span class="n">10</span><span class="t">Sandals, feet and corn</span></a></li>
         <li><a href="#s11"><span class="n">11</span><span class="t">When the world came looking</span></a></li>
       </ol></div>
-      <div><h3>IV · The ultra</h3><ol>
+      <div><h3 aria-level="2">IV · The ultra</h3><ol>
         <li><a href="#s12"><span class="n">12</span><span class="t">Anything past 42.195 km</span></a></li>
         <li><a href="#s13"><span class="n">13</span><span class="t">The map of hard places</span></a></li>
         <li><a href="#s14"><span class="n">14</span><span class="t">A day and a night</span></a></li>
@@ -447,7 +449,7 @@ dl.kv dd{margin:0;font-size:.98rem;line-height:1.35}
         <li><a href="#s16"><span class="n">16</span><span class="t">Water, salt and the overdrinking trap</span></a></li>
         <li><a href="#s17"><span class="n">17</span><span class="t">Up, down and thin air</span></a></li>
       </ol></div>
-      <div><h3>IV · The ultra, continued</h3><ol>
+      <div><h3 aria-level="2">IV · The ultra, continued</h3><ol>
         <li><a href="#s18"><span class="n">18</span><span class="t">What breaks, and when</span></a></li>
         <li><a href="#s19"><span class="n">19</span><span class="t">The governor at 3 a.m.</span></a></li>
         <li><a href="#s20"><span class="n">20</span><span class="t">Training for the long run</span></a></li>
@@ -459,7 +461,7 @@ dl.kv dd{margin:0;font-size:.98rem;line-height:1.35}
   </div>
 </header>
 
-<main>
+<main id="xp-main">
 
 <!-- ================= PART I ================= -->
 <section class="part" aria-labelledby="p1">
@@ -598,9 +600,9 @@ dl.kv dd{margin:0;font-size:.98rem;line-height:1.35}
       </div>
     </figure>
     <div class="cards three" style="margin-top:16px">
-      <div class="card"><h4><span class="dot" style="background:var(--flag)"></span>Spring</h4><p>Tendons, muscles and bones that store and return energy each step. Limited by how much pounding they can absorb.</p><p class="meta">Breaks as: shredded quads, sore feet, stress fractures</p></div>
-      <div class="card"><h4><span class="dot" style="background:var(--carb-fill)"></span>Furnace</h4><p>Heart, lungs, blood and mitochondria turning fuel and oxygen into motion. Limited by oxygen delivery, fuel and heat.</p><p class="meta">Breaks as: bonking, overheating, an upset gut</p></div>
-      <div class="card"><h4><span class="dot" style="background:var(--gov-fill)"></span>Governor</h4><p>The brain reads signals from the body and sets the pace it predicts you can survive. Limited by fatigue, sleep and motivation.</p><p class="meta">Breaks as: 3 a.m. despair, hallucinations, bad decisions</p></div>
+      <div class="card"><h4 aria-level="3"><span class="dot" style="background:var(--flag)"></span>Spring</h4><p>Tendons, muscles and bones that store and return energy each step. Limited by how much pounding they can absorb.</p><p class="meta">Breaks as: shredded quads, sore feet, stress fractures</p></div>
+      <div class="card"><h4 aria-level="3"><span class="dot" style="background:var(--carb-fill)"></span>Furnace</h4><p>Heart, lungs, blood and mitochondria turning fuel and oxygen into motion. Limited by oxygen delivery, fuel and heat.</p><p class="meta">Breaks as: bonking, overheating, an upset gut</p></div>
+      <div class="card"><h4 aria-level="3"><span class="dot" style="background:var(--gov-fill)"></span>Governor</h4><p>The brain reads signals from the body and sets the pace it predicts you can survive. Limited by fatigue, sleep and motivation.</p><p class="meta">Breaks as: 3 a.m. despair, hallucinations, bad decisions</p></div>
     </div>
   </div>
 </section>
@@ -679,12 +681,12 @@ dl.kv dd{margin:0;font-size:.98rem;line-height:1.35}
       <p class="lede">Almost nobody needs to run anymore. People do it to feel better, to think, to belong, to chase a goal or to be outside. Part of the pull is chemical.</p>
     </header>
     <div class="cards" style="margin-top:30px">
-      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><h4>Health</h4><p>A lot of fitness for very little time and kit.</p></div>
-      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-mind"/></svg><h4>Headspace</h4><p>Moving meditation. Problems shrink at an easy pace.</p></div>
-      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg><h4>Company</h4><p>Clubs, weekend group runs and long conversations at talking pace.</p></div>
-      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-goal"/></svg><h4>A finish line</h4><p>A clear goal with a clock on it. Progress you can measure.</p></div>
-      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-mountain"/></svg><h4>Places</h4><p>Trails, sunrises, and cities seen on foot.</p></div>
-      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-shoe"/></svg><h4>Simplicity</h4><p>Shoes, a door, done.</p></div>
+      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><h4 aria-level="3">Health</h4><p>A lot of fitness for very little time and kit.</p></div>
+      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-mind"/></svg><h4 aria-level="3">Headspace</h4><p>Moving meditation. Problems shrink at an easy pace.</p></div>
+      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg><h4 aria-level="3">Company</h4><p>Clubs, weekend group runs and long conversations at talking pace.</p></div>
+      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-goal"/></svg><h4 aria-level="3">A finish line</h4><p>A clear goal with a clock on it. Progress you can measure.</p></div>
+      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-mountain"/></svg><h4 aria-level="3">Places</h4><p>Trails, sunrises, and cities seen on foot.</p></div>
+      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-shoe"/></svg><h4 aria-level="3">Simplicity</h4><p>Shoes, a door, done.</p></div>
     </div>
     <figure class="fig">
       <div class="frame">
@@ -927,9 +929,9 @@ dl.kv dd{margin:0;font-size:.98rem;line-height:1.35}
     </figure>
     <p class="fig-title" style="margin-top:34px">The price</p>
     <div class="cards three">
-      <div class="card" style="border-top:4px solid var(--danger)"><h4>Injuries</h4><p>The common cost. Most are overuse injuries to shins, knees, feet and the Achilles, usually after doing too much, too soon.</p></div>
-      <div class="card" style="border-top:4px solid var(--danger)"><h4>1 in 184,000</h4><p>race runners had a cardiac arrest in a decade of US marathons and half marathons. Most had undiagnosed heart disease.</p><p class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/22236223/">Kim et al., 2012</a></p></div>
-      <div class="card" style="border-top:4px solid var(--danger)"><h4>≈2.5× odds</h4><p>of atrial fibrillation, an irregular heartbeat, in athletes compared with non-athletes. Higher in those under 55.</p><p class="meta"><a href="https://doi.org/10.1136/bjsports-2021-103994">Newman et al., 2021</a></p></div>
+      <div class="card" style="border-top:4px solid var(--danger)"><h4 aria-level="3">Injuries</h4><p>The common cost. Most are overuse injuries to shins, knees, feet and the Achilles, usually after doing too much, too soon.</p></div>
+      <div class="card" style="border-top:4px solid var(--danger)"><h4 aria-level="3">1 in 184,000</h4><p>race runners had a cardiac arrest in a decade of US marathons and half marathons. Most had undiagnosed heart disease.</p><p class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/22236223/">Kim et al., 2012</a></p></div>
+      <div class="card" style="border-top:4px solid var(--danger)"><h4 aria-level="3">≈2.5× odds</h4><p>of atrial fibrillation, an irregular heartbeat, in athletes compared with non-athletes. Higher in those under 55.</p><p class="meta"><a href="https://doi.org/10.1136/bjsports-2021-103994">Newman et al., 2021</a></p></div>
     </div>
     <details class="deep">
       <summary><span class="tag">Deep dive</span>Reading the health evidence<span class="pm" aria-hidden="true"></span></summary>
@@ -1152,13 +1154,13 @@ dl.kv dd{margin:0;font-size:.98rem;line-height:1.35}
       <li><span class="yr">2026</span><p>Ultra Caballo Blanco, the race True started, runs from 28 February to 1 March.<span>Distances from 14 km to 160 km.</span></p></li>
     </ol>
     <div class="mvr" style="margin-top:30px">
-      <div class="myth"><h4>The myth</h4><ul>
+      <div class="myth"><h4 aria-level="3">The myth</h4><ul>
         <li>Every Rarámuri is a superhuman runner.</li>
         <li>They follow a secret training method.</li>
         <li>The sandals are the secret.</li>
         <li>Running is their sport.</li>
       </ul></div>
-      <div class="real"><h4>What researchers found</h4><ul>
+      <div class="real"><h4 aria-level="3">What researchers found</h4><ul>
         <li>Running ability varies, as it does everywhere. Not every Rarámuri is a good runner.</li>
         <li>There is no Western-style training. Fitness comes from daily walking, work, hunting, dances and races.</li>
         <li>Minimal footwear builds stronger feet over decades. Researchers warn against switching shoes on that basis alone.</li>
@@ -1201,12 +1203,12 @@ dl.kv dd{margin:0;font-size:.98rem;line-height:1.35}
       <figcaption>Fig 18 · Logarithmic scale, so each step up multiplies the distance. Everything above the marathon line counts as an ultra.</figcaption>
     </figure>
     <div class="cards" style="margin-top:22px">
-      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg><h4>Fixed distance</h4><p>50 km, 50 miles, 100 km, 100 miles. Fastest time wins, on road, track or trail.</p></div>
-      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><h4>Fixed time</h4><p>6, 12 or 24 hours, or six days. Most distance wins, usually on a short loop.</p></div>
-      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-loop"/></svg><h4>Backyard</h4><p>6.706 km every hour, on the hour. Keep going until one runner is left.</p></div>
-      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-tent"/></svg><h4>Stage race</h4><p>Several days with a camp each night, often carrying your own food and kit.</p></div>
-      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-mountain"/></svg><h4>Mountain</h4><p>Long distances plus thousands of metres of climbing. Mostly walked uphill.</p></div>
-      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><h4>Point to point</h4><p>From one place to another, like Athens to Sparta, or Death Valley to Mount Whitney.</p></div>
+      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg><h4 aria-level="3">Fixed distance</h4><p>50 km, 50 miles, 100 km, 100 miles. Fastest time wins, on road, track or trail.</p></div>
+      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><h4 aria-level="3">Fixed time</h4><p>6, 12 or 24 hours, or six days. Most distance wins, usually on a short loop.</p></div>
+      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-loop"/></svg><h4 aria-level="3">Backyard</h4><p>6.706 km every hour, on the hour. Keep going until one runner is left.</p></div>
+      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-tent"/></svg><h4 aria-level="3">Stage race</h4><p>Several days with a camp each night, often carrying your own food and kit.</p></div>
+      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-mountain"/></svg><h4 aria-level="3">Mountain</h4><p>Long distances plus thousands of metres of climbing. Mostly walked uphill.</p></div>
+      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><h4 aria-level="3">Point to point</h4><p>From one place to another, like Athens to Sparta, or Death Valley to Mount Whitney.</p></div>
     </div>
     <div class="facts c3">
       <div class="fact"><p class="n">+1,676<small>%</small></p><p>growth in ultra race participations from 1996 to 2019.</p><cite><a href="https://runrepeat.com/state-of-ultra-running">RunRepeat</a></cite></div>
@@ -1548,12 +1550,12 @@ dl.kv dd{margin:0;font-size:.98rem;line-height:1.35}
       <div class="fact"><p class="n">16<small>days</small></p><p>for strength to fully return. Most of it was back by day 9.</p><cite><a href="https://doi.org/10.1371/journal.pone.0017059">Millet et al., 2011</a></cite></div>
     </div>
     <div class="cards" style="margin-top:26px">
-      <div class="card"><h4>Chunk it</h4><p>Think only as far as the next aid station.</p></div>
-      <div class="card"><h4>Power naps</h4><p>Some runners use naps of 15–30 minutes to reset a foggy brain.</p></div>
-      <div class="card"><h4>Feed the mood</h4><p>Low blood sugar often shows up as low mood. Eat before deciding to quit.</p></div>
-      <div class="card"><h4>Caffeine at night</h4><p>Many runners save it for the small hours, when it does most.</p></div>
-      <div class="card"><h4>Company</h4><p>A pacer or another runner keeps you moving, talking and safe.</p></div>
-      <div class="card"><h4>Expect strangeness</h4><p>Sleep-deprived runners often report hallucinations. Knowing that helps.</p></div>
+      <div class="card"><h4 aria-level="3">Chunk it</h4><p>Think only as far as the next aid station.</p></div>
+      <div class="card"><h4 aria-level="3">Power naps</h4><p>Some runners use naps of 15–30 minutes to reset a foggy brain.</p></div>
+      <div class="card"><h4 aria-level="3">Feed the mood</h4><p>Low blood sugar often shows up as low mood. Eat before deciding to quit.</p></div>
+      <div class="card"><h4 aria-level="3">Caffeine at night</h4><p>Many runners save it for the small hours, when it does most.</p></div>
+      <div class="card"><h4 aria-level="3">Company</h4><p>A pacer or another runner keeps you moving, talking and safe.</p></div>
+      <div class="card"><h4 aria-level="3">Expect strangeness</h4><p>Sleep-deprived runners often report hallucinations. Knowing that helps.</p></div>
     </div>
     <details class="deep">
       <summary><span class="tag">Deep dive</span>Who is in charge of fatigue?<span class="pm" aria-hidden="true"></span></summary>
@@ -1584,12 +1586,12 @@ dl.kv dd{margin:0;font-size:.98rem;line-height:1.35}
       <figcaption>Fig 28 · Illustrative weekly hours. Three weeks up, one easier, then a two-to-three-week taper. Real plans depend on the runner and the race.</figcaption>
     </figure>
     <div class="cards" style="margin-top:22px">
-      <div class="card"><h4>Mostly easy</h4><p>Most runs at a pace where you could chat. A small share of hard sessions on top.</p></div>
-      <div class="card"><h4>Long runs</h4><p>Time on feet matters more than speed. Back-to-back long days teach running on tired legs.</p></div>
-      <div class="card"><h4>Climb and descend</h4><p>Hill repeats, power hiking and poles going up. Controlled descents to toughen the quads.</p></div>
-      <div class="card"><h4>Strength</h4><p>Squats, lunges, step-downs and calf raises. Strong legs absorb the downhills.</p></div>
-      <div class="card"><h4>Train the gut</h4><p>Practise race food at race pace in long runs, building the carbs per hour gradually.</p></div>
-      <div class="card"><h4>Recover</h4><p>Sleep, easier weeks and a taper. Fitness is built during rest.</p></div>
+      <div class="card"><h4 aria-level="3">Mostly easy</h4><p>Most runs at a pace where you could chat. A small share of hard sessions on top.</p></div>
+      <div class="card"><h4 aria-level="3">Long runs</h4><p>Time on feet matters more than speed. Back-to-back long days teach running on tired legs.</p></div>
+      <div class="card"><h4 aria-level="3">Climb and descend</h4><p>Hill repeats, power hiking and poles going up. Controlled descents to toughen the quads.</p></div>
+      <div class="card"><h4 aria-level="3">Strength</h4><p>Squats, lunges, step-downs and calf raises. Strong legs absorb the downhills.</p></div>
+      <div class="card"><h4 aria-level="3">Train the gut</h4><p>Practise race food at race pace in long runs, building the carbs per hour gradually.</p></div>
+      <div class="card"><h4 aria-level="3">Recover</h4><p>Sleep, easier weeks and a taper. Fitness is built during rest.</p></div>
     </div>
     <details class="deep">
       <summary><span class="tag">Deep dive</span>Why so much slow running<span class="pm" aria-hidden="true"></span></summary>

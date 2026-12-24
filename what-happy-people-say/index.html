@@ -22,7 +22,7 @@
 <style>
 :root{
   --paper:#F2F4F3; --card:#FFFFFF; --ink:#1B2130; --soft:#5E6573; --line:#D8DCDF;
-  --up:#B06A00; --upBg:#FBEFD9; --down:#4E5396; --downBg:#E6E7F5;
+  --up:#9b5d00; --upBg:#FBEFD9; --down:#4E5396; --downBg:#E6E7F5;
   --serif:"Instrument Serif", Georgia, serif;
   --sans:"Public Sans", system-ui, -apple-system, sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
@@ -101,9 +101,11 @@ p{margin:0;max-width:62ch}
 }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
 </style>
+<style data-xp>.xp-src{list-style:disc;margin:0;padding:0 0 0 20px}.xp-src li{margin:0 0 8px;padding:0;max-width:none;color:inherit}.xp-src a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="1"]{min-width:391px!important;max-width:none!important}svg[data-xp="1"] text[font-size="11"]{font-size:18px!important}:has(>svg[data-xp="1"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="1"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}}button.item{min-height:26px}.col{min-width:0}.col .item{overflow-wrap:anywhere;max-width:100%}</style>
 </head>
 <body>
-<div class="wrap">
+<div role="main" class="wrap">
 
   <header class="hero">
     <div class="eyebrow">Personality × life satisfaction · ~22,000 people</div>
@@ -119,7 +121,7 @@ p{margin:0;max-width:62ch}
     <div class="eyebrow">How to read it</div>
     <h2>One number per statement</h2>
     <div class="likert" aria-hidden="true"><span>Strongly disagree</span><span>Disagree</span><span>Neutral</span><span class="on">Agree</span><span>Strongly agree</span></div>
-    <p>The number is a correlation. <b>0</b> means agreeing tells you nothing about someone’s life satisfaction. <b>±1</b> would mean it tells you everything. Anything past <b>0.5</b> is unusually strong for psychology.</p>
+    <p>The number is a correlation, corrected for rating error, so it runs higher than a plain one would. <b>0</b> means agreeing tells you nothing about someone’s life satisfaction. <b>±1</b> would mean it tells you everything. Anything past <b>0.5</b> is unusually strong for psychology.</p>
   </section>
 
   <section class="board" aria-labelledby="h-all">
@@ -128,7 +130,7 @@ p{margin:0;max-width:62ch}
       <h2 id="h-all">The words are the chart</h2>
       <p class="small">Tap any statement to place it on the scale.</p>
     </div>
-    <div class="ruler"><svg id="ruler" viewBox="0 0 700 64" preserveAspectRatio="none" role="img" aria-label="Scale from minus 0.7 to plus 0.7"></svg></div>
+    <div class="ruler"><svg data-xp="1" id="ruler" viewBox="0 0 700 64" preserveAspectRatio="none" role="img" aria-label="Scale from minus 0.7 to plus 0.7"></svg></div>
     <div class="readout" aria-live="polite"><span class="stmt" id="rs">&nbsp;</span><span class="num" id="rn">Largest words matter most.</span></div>
     <div class="cloud" id="cloud">
       <div class="col u"><div class="colhead up">Goes with high satisfaction</div></div>
@@ -204,6 +206,7 @@ function select(b,s,r){
   document.getElementById('rn').textContent=`r ≈ ${r>0?'+':'−'}${a.toFixed(2)} · ${w}, ${r>0?'higher':'lower'} satisfaction`;
 }
 </script>
+<section data-sources aria-labelledby="xp-src" style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;padding:40px 20px 0;margin:0;position:relative;z-index:1;color:inherit;text-align:left"><div style="max-width:680px;margin:0 auto;font:400 15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><h2 id="xp-src" style="font:600 18px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;margin:0 0 10px;color:inherit">Source</h2><ul class="xp-src"><li><a href="https://doi.org/10.1037/pspp0000501" rel="noopener">Mõttus et al. (2024), Most people's life satisfaction matches their personality traits</a></li></ul></div></section>
 <div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
 </body>
 </html>

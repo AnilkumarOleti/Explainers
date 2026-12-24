@@ -157,6 +157,8 @@ svg text { font-family: var(--f-hand); fill: var(--chalk); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 <!-- shared drawing bits -->
+<style data-xp>.xp-src{list-style:disc;margin:0;padding:0 0 0 20px}.xp-src li{margin:0 0 8px;padding:0;max-width:none;color:inherit}.xp-src a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style>
+<style data-xp-fix>input[type="range"]{min-height:24px}html,body{overflow-x:clip}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -260,7 +262,7 @@ svg text { font-family: var(--f-hand); fill: var(--chalk); }
         <div class="txt">
           <div class="sym rough">n<sub style="font-size:.5em">e</sub> <small>could hold life</small></div>
           <div class="q">How many of those planets sit in the warm, watery zone?</div>
-          <div class="ans">Maybe 1 in 5 Sun-like stars has an Earth-sized planet there.</div>
+          <div class="ans">Estimates run from about 1 in 5 Sun-like stars to 1 in 2 or more.</div>
           <span class="tag rough">rough estimate</span>
         </div>
       </article>
@@ -601,6 +603,7 @@ svg text { font-family: var(--f-hand); fill: var(--chalk); }
   })();
 })();
 </script>
+<section data-sources aria-labelledby="xp-src" style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;padding:40px 20px 0;margin:0;position:relative;z-index:1;color:inherit;text-align:left"><div style="max-width:680px;margin:0 auto;font:400 15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><h2 id="xp-src" style="font:600 18px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;margin:0 0 10px;color:inherit">Sources</h2><ul class="xp-src"><li><a href="https://doi.org/10.1038/nature10684" rel="noopener">Cassan et al. (2012), One or more bound planets per Milky Way star</a></li><li><a href="https://doi.org/10.1073/pnas.1319909110" rel="noopener">Petigura, Howard &amp; Marcy (2013), Prevalence of Earth-size planets orbiting Sun-like stars</a>: about 1 in 5</li><li><a href="https://doi.org/10.3847/1538-3881/abc418" rel="noopener">Bryson et al. (2021), The occurrence of rocky habitable-zone planets</a>: higher, with a wide range</li><li><a href="https://www.seti.org/drake-equation-index" rel="noopener">SETI Institute, The Drake equation</a></li></ul></div></section>
 <div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
 </body>
 </html>

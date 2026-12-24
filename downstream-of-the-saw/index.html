@@ -23,9 +23,9 @@
 <style>
 :root{
   --ground:#E8EEE8; --surface:#F4F7F3; --surface-2:#DCE5DB; --rule:#C3D0C4;
-  --ink:#14211A; --muted:#4D5E53; --faint:#7C8C81;
+  --ink:#14211A; --muted:#4D5E53; --faint:#65736a;
   --moss:#2E6344; --moss-soft:#CFE2D3; --water:#236887; --water-soft:#D2E5EE;
-  --silt:#94561F; --silt-soft:#F0DFCB; --heat:#C0561E;
+  --silt:#91541e; --silt-soft:#F0DFCB; --heat:#C0561E;
   --sky:#DCE9EE; --soil:#8A6B4C; --soil-deep:#6B5139; --canopy:#2F6B45; --canopy-2:#3F8257; --trunk:#5A4130; --cloud:#FFFFFF; --house:#E9E3D6; --roof:#7E5A45;
   --display:"Young Serif", Georgia, "Times New Roman", serif;
   --body:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -35,7 +35,7 @@
   :root:not([data-theme="light"]){
     color-scheme:dark;
     --ground:#0E1511; --surface:#151F19; --surface-2:#1C2A22; --rule:#2B3B31;
-    --ink:#E1EAE3; --muted:#A3B3A8; --faint:#76877B;
+    --ink:#E1EAE3; --muted:#A3B3A8; --faint:#798a7e;
     --moss:#72B58C; --moss-soft:#1D3527; --water:#6DB4D4; --water-soft:#16303C;
     --silt:#DB9E62; --silt-soft:#3A2818; --heat:#F08A4B;
     --sky:#16242B; --soil:#5E4833; --soil-deep:#45351F; --canopy:#2F6B45; --canopy-2:#3F8257; --trunk:#3E2D20; --cloud:#9FB2BA; --house:#B9B2A4; --roof:#6B4A38;
@@ -44,7 +44,7 @@
 :root[data-theme="dark"]{
   color-scheme:dark;
   --ground:#0E1511; --surface:#151F19; --surface-2:#1C2A22; --rule:#2B3B31;
-  --ink:#E1EAE3; --muted:#A3B3A8; --faint:#76877B;
+  --ink:#E1EAE3; --muted:#A3B3A8; --faint:#798a7e;
   --moss:#72B58C; --moss-soft:#1D3527; --water:#6DB4D4; --water-soft:#16303C;
   --silt:#DB9E62; --silt-soft:#3A2818; --heat:#F08A4B;
   --sky:#16242B; --soil:#5E4833; --soil-deep:#45351F; --canopy:#2F6B45; --canopy-2:#3F8257; --trunk:#3E2D20; --cloud:#9FB2BA; --house:#B9B2A4; --roof:#6B4A38;
@@ -198,9 +198,10 @@ td.none{color:var(--silt);font-weight:600}
 .sources ol{margin:0;padding-left:20px;display:grid;gap:5px}
 footer.section{padding-top:56px}
 </style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="1"] g[font-size="18"] text:not([font-size]):not([style*="font-size"]){font-size:23.5px!important}}</style>
 </head>
 <body>
-<div class="wrap">
+<div role="main" class="wrap">
 
 <header class="hero">
   <p class="eyebrow">What follows a mass clearing, traced downhill</p>
@@ -209,7 +210,7 @@ footer.section{padding-top:56px}
 
   <div class="scene" id="scene" data-state="forest">
     <figure>
-      <svg viewBox="0 0 800 400" role="img" aria-labelledby="scene-title">
+      <svg data-xp="1" viewBox="0 0 800 400" role="img" aria-labelledby="scene-title">
         <title id="scene-title">Cross-section of a hillside draining to a river and a town, shown forested or cleared</title>
         <defs>
           <marker id="ah-w" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--water)"/></marker>
@@ -303,7 +304,7 @@ footer.section{padding-top:56px}
         <li class="vc"><span class="n">4</span><span>The river turns brown and rises fast. The town takes the surge.</span></li>
       </ol>
       <div class="gauges">
-        <h4>Gauges</h4>
+        <h4 aria-level="2">Gauges</h4>
         <div class="gauge"><div class="row"><span>Rain caught by canopy</span><b><span class="vf">10–30%</span><span class="vc">≈ 0%</span></b></div><div class="bar"><i style="--f:30%;--c:2%"></i></div></div>
         <div class="gauge"><div class="row"><span>Soil washed away</span><b><span class="vf">very low</span><span class="vc">10–100×</span></b></div><div class="bar"><i style="--f:3%;--c:92%"></i></div></div>
         <div class="gauge"><div class="row"><span>Daytime ground heat</span><b><span class="vf">shaded</span><span class="vc">several °C hotter</span></b></div><div class="bar"><i style="--f:35%;--c:80%"></i></div></div>
@@ -399,7 +400,8 @@ footer.section{padding-top:56px}
         <h3>Floods in the wet season, dry beds in the dry season</h3>
         <div class="st-grid">
           <div class="st-text">
-            <p>Forest soil releases water slowly. That's why forest streams keep flowing months after the rains stop. Clear the forest and the same rain leaves within hours. Flood peaks get higher and arrive faster. And because less water soaked into the ground, the springs that fed the streams fade when the dry season comes.</p>
+            <p>Forest soil releases water slowly. That's why forest streams keep flowing months after the rains stop. Clear the forest and pack down the soil, and the same rain leaves within hours. Flood peaks get higher and arrive faster. Where less water soaks into the ground, the springs that feed the streams can fade in the dry season.</p>
+            <p>Two limits. Trees also drink a lot, so in some places streams run fuller after clearing. And no forest holds back the very largest floods.</p>
             <ol class="chain"><li>Sponge gone</li><li>Fast runoff</li><li>Sharper floods</li><li>Less groundwater</li><li>Streams dry by summer</li></ol>
             <p>The soil from station 1 ends up here. Muddy water blocks light for water plants, clogs the gravel where fish lay eggs, and carries farm chemicals with it. Further down, the mud settles in reservoirs. It fills the storage that cities and farms rely on and shortens a dam's working life. Treatment plants pay more to clean the water.</p>
             <p class="aside"><b>Close to home.</b> The Krishna and the Godavari, which supply much of Hyderabad's drinking water, both rise in the forested Western Ghats. What happens on those slopes turns up in reservoirs hundreds of kilometres away.</p>
@@ -580,11 +582,12 @@ footer.section{padding-top:56px}
     <li>Reddington et al. (2025), <a href="https://www.nature.com/articles/s41558-025-02411-0">Tropical deforestation is associated with considerable heat-related mortality</a>, <i>Nature Climate Change</i>. Summary: <a href="https://www.carbonbrief.org/warming-due-to-tropical-deforestation-linked-to-28000-excess-deaths-per-year/">Carbon Brief</a>.</li>
     <li>Vittor et al. (2006), <a href="https://pubmed.ncbi.nlm.nih.gov/16407338/">The effect of deforestation on the human-biting rate of <i>Anopheles darlingi</i></a>, <i>Am J Trop Med Hyg</i>.</li>
     <li>Poorter et al. (2021), <a href="https://www.science.org/doi/10.1126/science.abh3629">Multidimensional tropical forest recovery</a>, <i>Science</i>.</li>
-    <li>MAAP (2022), <a href="https://www.maapprogram.org/amazon-tipping-point/">Amazon tipping point: where are we?</a>; Lovejoy &amp; Nobre (2018), Amazon tipping point, <i>Science Advances</i>.</li>
-    <li>Haddad et al. (2015), Habitat fragmentation and its lasting impact on Earth's ecosystems, <i>Science Advances</i>.</li>
-    <li>Ricketts et al. (2004), Economic value of tropical forest to coffee production, <i>PNAS</i>.</li>
-    <li>Pan et al. (2011), A large and persistent carbon sink in the world's forests, <i>Science</i>.</li>
-    <li>FAO &amp; UNEP (2020), <i>The State of the World's Forests 2020</i>.</li>
+    <li>MAAP (2022), <a href="https://www.maapprogram.org/amazon-tipping-point/">Amazon tipping point: where are we?</a>; Lovejoy &amp; Nobre (2018), <a href="https://doi.org/10.1126/sciadv.aat2340">Amazon tipping point</a>, <i>Science Advances</i>.</li>
+    <li>Haddad et al. (2015), <a href="https://doi.org/10.1126/sciadv.1500052">Habitat fragmentation and its lasting impact on Earth's ecosystems</a>, <i>Science Advances</i>.</li>
+    <li>Ricketts et al. (2004), <a href="https://doi.org/10.1073/pnas.0405147101">Economic value of tropical forest to coffee production</a>, <i>PNAS</i>.</li>
+    <li>Pan et al. (2011), <a href="https://doi.org/10.1126/science.1201609">A large and persistent carbon sink in the world's forests</a>, <i>Science</i>.</li>
+    <li>FAO &amp; UNEP (2020), <a href="https://doi.org/10.4060/ca8642en"><i>The State of the World's Forests 2020</i></a>.</li>
+    <li>Bruijnzeel (2004), <a href="https://doi.org/10.1016/j.agee.2004.01.015">Hydrological functions of tropical forests: not seeing the soil for the trees?</a>, <i>Agriculture, Ecosystems &amp; Environment</i>. The limits of the sponge.</li>
   </ol>
 </footer>
 

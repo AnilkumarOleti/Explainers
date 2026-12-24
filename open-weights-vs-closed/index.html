@@ -23,9 +23,9 @@
 <style>
 :root{
   --bg:#ECEEF3; --paper:#FFFFFF; --ink:#171A2C; --muted:#5B6078; --line:#D3D7E2; --tint:#E2E5EE;
-  --open:#C95F07; --open-soft:#FCE8D3; --open-ink:#8A3F00;
+  --open:#bb5807; --open-soft:#FCE8D3; --open-ink:#8A3F00;
   --closed:#3446D1; --closed-soft:#DFE3FB; --closed-ink:#1F2C99;
-  --win:#0E8A5F; --win-soft:#D5F2E6;
+  --win:#0c7853; --win-soft:#D5F2E6;
   --shadow:0 1px 0 rgba(23,26,44,.06), 0 10px 24px -12px rgba(23,26,44,.28);
   --display:"Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
   --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
@@ -230,9 +230,10 @@ footer ul{margin:0; padding-left:18px; columns:2; column-gap:28px}
 }
 </style>
 <style>.docs{grid-template-columns:repeat(28,minmax(0,10px));max-width:100%}.docs i{width:auto;height:auto;aspect-ratio:1}</style>
+<style data-xp-fix>span.team{color:#fff!important;background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45))}@media (max-width:560px){svg[data-xp="3"] text[font-size="13"]{font-size:15px!important}}</style>
 </head>
 <body>
-<div class="wrap">
+<div role="main" class="wrap">
 
 <!-- ================= HERO ================= -->
 <header class="hero">
@@ -374,7 +375,8 @@ footer ul{margin:0; padding-left:18px; columns:2; column-gap:28px}
   <div class="chart" id="priceChart" role="img" aria-label="Bar chart of cost in US dollars for the same job"></div>
   <div class="callout">
     <div class="big">≠</div>
-    <p class="lede" style="color:var(--ink)"><b>Open is no longer automatically cheap.</b> Kimi K3 costs more than GPT-6 Sol. And the cheapest card here is closed: GPT-6 Luna. DeepSeek is the one open player that is still dirt cheap.</p>
+    <p class="lede" style="color:var(--ink)"><b>Snapshot from 28 September 2026.</b> Models, prices and rankings have moved since: Claude Opus 5.6, for one, has replaced Opus 5.5. Read this page for how to choose, and check live prices before you decide.</p>
+    <p class="lede" style="color:var(--ink)"><b>Open is no longer automatically cheap.</b> Kimi K3 costs more than GPT-6 Sol. The cheapest of the six cards is open: DeepSeek V4.1 Flash. But the lowest sticker price of all belongs to a closed model that isn’t on a card, GPT-6 Luna.</p>
   </div>
 </section>
 
@@ -386,7 +388,7 @@ footer ul{margin:0; padding-left:18px; columns:2; column-gap:28px}
     <p class="lede">Open labs publish their sizes. Closed labs don't. Circle area = total parameters. The dark core = the part that actually works on each word.</p>
   </div>
   <div class="sizes">
-    <svg viewBox="0 0 900 290" role="img" aria-label="Circles comparing model sizes">
+    <svg data-xp="3" viewBox="0 0 900 290" role="img" aria-label="Circles comparing model sizes">
       <!-- K3: r=110 total, 21 active -->
       <circle cx="130" cy="130" r="110" fill="var(--open-soft)" stroke="var(--open)" stroke-width="3"/>
       <circle cx="130" cy="130" r="21" fill="var(--open)"/>
@@ -516,7 +518,7 @@ footer ul{margin:0; padding-left:18px; columns:2; column-gap:28px}
     {team:'open', name:'DeepSeek V4.1 Flash', maker:'DeepSeek · China', date:'SEP 2026', brains:40, price:0.60, size:552, sizeTxt:'552B', ctx:1000, ctxTxt:'1M', dl:1, dlTxt:'Yes', trait:'A third the size of V4 Pro, yet scores higher. DeepSeek’s new flagship.'},
     {team:'closed', name:'GPT-6 Astra', maker:'OpenAI · USA', date:'SEP 2026', brains:53, price:50, size:null, sizeTxt:'Secret', ctx:1050, ctxTxt:'1.05M', dl:0, dlTxt:'No', trait:'OpenAI’s top model. Strongest at using a computer and browsing the web.'},
     {team:'closed', name:'GPT-6 Sol', maker:'OpenAI · USA', date:'SEP 2026', brains:48, price:10, size:null, sizeTxt:'Secret', ctx:1050, ctxTxt:'1.05M', dl:0, dlTxt:'No', trait:'OpenAI’s mid-tier workhorse. Smarter than every open model, at $2 in / $10 out.'},
-    {team:'closed', name:'Claude Opus 5.5', maker:'Anthropic · USA', date:'SEP 2026', brains:58, price:20, size:null, sizeTxt:'Secret', ctx:1000, ctxTxt:'1M', dl:0, dlTxt:'No', trait:'Top of the Artificial Analysis leaderboard right now. $4 in / $20 out.'}
+    {team:'closed', name:'Claude Opus 5.5', maker:'Anthropic · USA', date:'SEP 2026', brains:58, price:20, size:null, sizeTxt:'Secret', ctx:1000, ctxTxt:'1M', dl:0, dlTxt:'No', trait:'Top of the Artificial Analysis leaderboard in late September 2026. $4 in / $20 out.'}
   ];
   var statRows = [
     {k:'brains', label:'Brains', fmt:function(c){return c.brains}},
@@ -626,7 +628,7 @@ footer ul{margin:0; padding-left:18px; columns:2; column-gap:28px}
 
   /* ---------- PICKER ---------- */
   var qs = [
-    {q:'I want the smartest answer, cost no object', tag:'c', pick:'Claude Opus 5.5', why:'Highest independent score today, and cheaper than Fable 5.1 or GPT-6 Astra.', alt:'Also great: Claude Fable 5.1 for the hardest long jobs, GPT-6 Astra for computer use.'},
+    {q:'I want the smartest answer, cost no object', tag:'c', pick:'Claude Opus 5.5', why:'Highest independent score when this was written, and cheaper than Fable 5.1 or GPT-6 Astra.', alt:'Also great: Claude Fable 5.1 for the hardest long jobs, GPT-6 Astra for computer use.'},
     {q:'I’m running millions of small tasks', tag:'b', pick:'DeepSeek V4.1 Flash or GPT-6 Luna', why:'Both cost cents per job. Flash is smarter on the index. Luna has the lowest sticker price.', alt:'Test both on your own tasks: cheap models vary a lot by job.'},
     {q:'Our data must never leave our building', tag:'o', pick:'Self-host DeepSeek or Kimi', why:'Only open weights can run fully on your own servers. DeepSeek’s MIT licence is the simplest.', alt:'Budget for the hardware: an 8-GPU server for V4 Pro, far more for K3.'},
     {q:'I want to train it on our own style', tag:'o', pick:'Open weights (DeepSeek V4 Flash-class)', why:'You can fine-tune the file directly. Smaller models are far cheaper to tune.', alt:'Closed labs offer some tuning, but you never own the result.'},

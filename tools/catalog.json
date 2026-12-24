@@ -418,8 +418,8 @@
         {
           "slug": "the-acid-gate",
           "title": "The Acid Gate",
-          "blurb": "The same germ is often harmless on an empty stomach and dangerous on a full one. One dial explains why: stomach acid.",
-          "ask": "Why is a germ harmless on an empty stomach but dangerous on a full one?"
+          "blurb": "The same germ is less likely to infect you on an empty stomach than on a full one. One dial explains why: stomach acid.",
+          "ask": "Why is a germ more dangerous on a full stomach than an empty one?"
         }
       ]
     },
@@ -691,9 +691,9 @@
         {
           "slug": "serial-killers-golden-age",
           "title": "Serial Killers' Golden Age",
-          "blurb": "For three decades America produced serial killers at a record rate. Then the numbers fell by about 85%.",
+          "blurb": "For three decades America produced serial killers at a record rate. Then their yearly victims fell by about 84%.",
           "artifact": "f5b23b29-ff8f-477c-9b91-2e3af5fe943c",
-          "ask": "Why did America's serial killers fall by 85%?",
+          "ask": "Why did America's serial killers fade away?",
           "css": ".hero>*,.factor>*,.factor .body>*{min-width:0}"
         },
         {
@@ -706,7 +706,7 @@
         {
           "slug": "from-wolf-to-dog",
           "title": "From Wolf to Dog",
-          "blurb": "How scavenging wolves at the campfire became dogs, and the jobs people bred them for.",
+          "blurb": "How wolves at the edge of the campfire became dogs, and the jobs people bred them for.",
           "artifact": "WbajMNx7sFXCyiGh1xbHQb",
           "ask": "How did a wolf become your dog?"
         },

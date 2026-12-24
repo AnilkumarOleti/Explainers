@@ -24,7 +24,7 @@
 :root{
   --paper:#EDEFE6; --paper-2:#E3E7DB; --card:#F6F7F0;
   --grid:rgba(31,70,96,.075); --grid-major:rgba(31,70,96,.13);
-  --ink:#1D2A31; --ink-2:#4B5B62; --ink-3:#7A8A8E; --rule:#B9C3BE;
+  --ink:#1D2A31; --ink-2:#4B5B62; --ink-3:#647276; --rule:#B9C3BE;
   --blue:#1F5A8A; --blue-soft:rgba(31,90,138,.12);
   --red:#BE3A22; --red-soft:rgba(190,58,34,.10);
   --ground:#8A7A5C; --hatch:rgba(138,122,92,.35);
@@ -216,6 +216,8 @@ section{scroll-margin-top:20px;display:flex;flex-direction:column;gap:22px}
 
 footer{margin-top:72px;border-top:1.5px solid var(--ink);padding-top:14px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3);display:flex;flex-direction:column;gap:6px;max-width:80ch}
 </style>
+<style data-xp>.xp-src{list-style:disc;margin:0;padding:0 0 0 20px}.xp-src li{margin:0 0 8px;padding:0;max-width:none;color:inherit}.xp-src a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="1"] text.dimtxt:not([font-size]):not([style*="font-size"]){font-size:13px!important}svg[data-xp="1"] text.ts:not([font-size]):not([style*="font-size"]){font-size:13px!important}svg[data-xp="1"] text.tred:not([font-size]):not([style*="font-size"]){font-size:13px!important}svg[data-xp="1"] text.num:not([font-size]):not([style*="font-size"]){font-size:13px!important}}input[type="checkbox"]{min-width:20px;min-height:20px}label:has(>input[type="checkbox"]){min-height:24px}</style>
 </head>
 <body>
 <div class="sheet">
@@ -228,7 +230,7 @@ footer{margin-top:72px;border-top:1.5px solid var(--ink);padding-top:14px;font-f
 
   <figure class="drawing" aria-labelledby="fig1cap">
     <div class="drawing-scroll">
-    <svg viewBox="0 0 820 470" role="img" aria-label="Cross-section of a residential tower. Above the ground line: the location with its road, the building, one highlighted unit, and a crane for the builder. Below the ground line: a hatched band of land and a stack of documents for the title. A dimension line across the top marks the price as the sum of all layers.">
+    <svg data-xp="1" viewBox="0 0 820 470" role="img" aria-label="Cross-section of a residential tower. Above the ground line: the location with its road, the building, one highlighted unit, and a crane for the builder. Below the ground line: a hatched band of land and a stack of documents for the title. A dimension line across the top marks the price as the sum of all layers.">
       <defs>
         <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <line x1="0" y1="0" x2="0" y2="8" style="stroke:var(--hatch)" stroke-width="2"/>
@@ -340,12 +342,12 @@ footer{margin-top:72px;border-top:1.5px solid var(--ink);padding-top:14px;font-f
   <div class="thesis">
     <div>
       <span class="label">What buyers usually do</span>
-      <h3>Inspect the top</h3>
+      <h3 aria-level="2">Inspect the top</h3>
       <p>The kitchen, the view, the clubhouse, the sample flat. These are the easiest to see and the easiest to change later.</p>
     </div>
     <div>
       <span class="label">What decides the outcome</span>
-      <h3>Inspect the bottom</h3>
+      <h3 aria-level="2">Inspect the bottom</h3>
       <p>Location and title can't be renovated. A bad unit costs you money to fix. A bad title or a bad location costs you the property's value.</p>
     </div>
   </div>
@@ -480,8 +482,8 @@ footer{margin-top:72px;border-top:1.5px solid var(--ink);padding-top:14px;font-f
       <div class="field"><label for="rate">Quoted rate (₹/sq ft)</label><input id="rate" type="number" inputmode="numeric" min="0" value="7500"></div>
       <div class="field"><label for="extras">Extras (₹, lump sum)</label><input id="extras" type="number" inputmode="numeric" min="0" value="500000"><small>Car park, clubhouse, floor rise, corner premium</small></div>
       <div class="field"><label for="stage">Stage</label>
-        <select id="stage"><option value="uc" selected>Under construction · 5% GST</option><option value="ready">Ready with OC · no GST</option></select></div>
-      <div class="field"><label for="stamp">Stamp + registration (%)</label><input id="stamp" type="number" inputmode="decimal" step="0.1" min="0" value="6"><small>Telangana urban ≈ 6%</small></div>
+        <select id="stage"><option value="uc" selected>Under construction · 5% GST</option><option value="uca">Under construction, affordable · 1% GST</option><option value="ready">Ready with OC · no GST</option></select></div>
+      <div class="field"><label for="stamp">Stamp + registration (%)</label><input id="stamp" type="number" inputmode="decimal" step="0.1" min="0" value="7.5"><small>Telangana towns and cities: 5.5% stamp + 1.5% transfer + 0.5% registration (Feb 2026)</small></div>
       <div class="field wide"><label for="rent">Rent it would fetch (₹/month)</label><input id="rent" type="number" inputmode="numeric" min="0" value="35000"></div>
     </form>
     <div class="calc-out" aria-live="polite">
@@ -513,7 +515,7 @@ footer{margin-top:72px;border-top:1.5px solid var(--ink);padding-top:14px;font-f
     <div class="check"><h3>Compare registered prices</h3><p>Listing prices are asks. Registered sale values for the same building or street are what people actually paid. The state registration department and property portals publish these.</p><p class="ask">What did the last three flats in this project register at?</p></div>
     <div class="check"><h3>Check the rent</h3><p>Residential yields in Indian cities usually sit around 2–4% a year. If the rent a flat could fetch implies a yield far below that, you're paying for expected appreciation, not for the home.</p><p class="ask">What do similar flats here rent for today, not after completion?</p></div>
   </div>
-  <div class="note"><span class="label">Stamp duty basis</span><p>Stamp duty is charged on the agreement value or the government guidance value for the area, whichever is higher. Rates change; confirm the current figure with your lawyer or the sub-registrar before budgeting.</p></div>
+  <div class="note"><span class="label">Stamp duty basis</span><p>Stamp duty is charged on the agreement value or the government guidance value for the area, whichever is higher. The 1% GST rate is for homes up to ₹45 lakh with a carpet area up to 60 sq m in Hyderabad and other metros, or 90 sq m elsewhere. Rates change, and some property sites still print 6% for stamp duty and registration, so confirm the current figure with your lawyer or the sub-registrar before budgeting.</p></div>
 </section>
 
 <!-- RED LINES -->
@@ -588,10 +590,10 @@ footer{margin-top:72px;border-top:1.5px solid var(--ink);padding-top:14px;font-f
   function calc(){
     const sba = num('sba'), carpet = num('carpet'), rate = num('rate'),
           extras = num('extras'), stampPct = num('stamp'), rent = num('rent');
-    const uc = $('stage').value === 'uc';
+    const uc = $('stage').value !== 'ready';
     const base = sba * rate;
     const agreement = base + extras;
-    const gst = uc ? agreement * 0.05 : 0;
+    const gst = uc ? agreement * ($('stage').value === 'uca' ? 0.01 : 0.05) : 0;
     const stamp = agreement * stampPct / 100;
     const total = agreement + gst + stamp;
     const perCarpet = carpet > 0 ? total / carpet : NaN;
@@ -643,6 +645,7 @@ footer{margin-top:72px;border-top:1.5px solid var(--ink);padding-top:14px;font-f
   count();
 })();
 </script>
+<section data-sources aria-labelledby="xp-src" style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;padding:40px 20px 0;margin:0;position:relative;z-index:1;color:inherit;text-align:left"><div style="max-width:680px;margin:0 auto;font:400 15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><h2 id="xp-src" style="font:600 18px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;margin:0 0 10px;color:inherit">Sources</h2><ul class="xp-src"><li><a href="https://mcrhrdi.gov.in/2026/group1/week4/Rajiv%20Gandhi%20Hanumanthu,%20IAS%20MCRHRDI%20-%20R&amp;S%2012.02.2026.pdf" rel="noopener">Telangana Registration and Stamps Department, training slides, 12 February 2026</a>: stamp duty 5.5%, transfer duty 1.5% and registration 0.5% in urban areas. Several property sites still print 6%, so confirm with the sub-registrar</li><li><a href="https://www.indiacode.nic.in/handle/123456789/2158" rel="noopener">Real Estate (Regulation and Development) Act, 2016</a></li></ul></div></section>
 <div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
 </body>
 </html>

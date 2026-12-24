@@ -29,9 +29,9 @@
   --muted:#5A5768;
   --rule:#C5CCB8;
   --violet:#5B3FA8;     /* crystal violet: Gram-positive */
-  --pink:#C4325E;       /* safranin: Gram-negative */
-  --amber:#A86A0E;      /* iodine: molecules */
-  --host:#2A6E7E;       /* host tissue */
+  --pink:#b12d55;       /* safranin: Gram-negative */
+  --amber:#89560b;      /* iodine: molecules */
+  --host:#276776;       /* host tissue */
   --o2:#2E74C0;         /* oxygen */
   --mucus:#D4E3CB;
   --mucus-2:#B5CFAA;
@@ -294,8 +294,10 @@ svg .mk-m{fill:var(--muted)} svg .mk-v{fill:var(--violet)} svg .mk-p{fill:var(--
 }
 </style>
 <!-- shared arrowheads -->
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="3"]{min-width:805px!important;max-width:none!important}svg[data-xp="4"] text.tmi:not([font-size]):not([style*="font-size"]){font-size:15px!important}svg[data-xp="4"] text.tm:not([font-size]):not([style*="font-size"]){font-size:15px!important}:has(>svg[data-xp="3"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="3"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}}.xp-skip{position:fixed;left:12px;top:-80px;z-index:9999;padding:12px 16px;border-radius:0 0 8px 8px;background:#111;color:#fff;font:600 16px/1.2 system-ui,sans-serif;text-decoration:none}.xp-skip:focus{top:0;outline:3px solid #fff;outline-offset:-5px}</style>
 </head>
 <body>
+<a class="xp-skip" href="#xp-main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-m"/></marker>
@@ -337,7 +339,7 @@ svg .mk-m{fill:var(--muted)} svg .mk-v{fill:var(--violet)} svg .mk-p{fill:var(--
   </div>
 </header>
 
-<main>
+<main id="xp-main">
 
 <!-- ================= LEASE ================= -->
 <section class="slide" id="lease">
@@ -348,7 +350,7 @@ svg .mk-m{fill:var(--muted)} svg .mk-v{fill:var(--violet)} svg .mk-p{fill:var(--
 
     <div class="ledger">
       <div class="col">
-        <h4>You provide</h4>
+        <h4 aria-level="3">You provide</h4>
         <ol>
           <li><span class="k">°C</span><div><strong>A steady 37 °C</strong><small>No winters, no droughts</small></div></li>
           <li><span class="k">O₂</span><div><strong>Darkness with almost no oxygen</strong><small>Most of them die in air</small></div></li>
@@ -359,7 +361,7 @@ svg .mk-m{fill:var(--muted)} svg .mk-v{fill:var(--violet)} svg .mk-p{fill:var(--
         </ol>
       </div>
       <div class="col">
-        <h4>They pay</h4>
+        <h4 aria-level="3">They pay</h4>
         <ol>
           <li><span class="k">1</span><a href="#fuel"><strong>Fuel</strong><small>Fibre turned into fatty acids you can burn</small></a></li>
           <li><span class="k">2</span><a href="#wall-sec"><strong>A sealed wall</strong><small>Thick mucus and an oxygen-free surface</small></a></li>
@@ -543,7 +545,7 @@ svg .mk-m{fill:var(--muted)} svg .mk-v{fill:var(--violet)} svg .mk-p{fill:var(--
 
     <figure class="fig">
       <div class="scroll">
-        <svg class="mw7" viewBox="0 0 990 500" role="img" aria-labelledby="scfaT scfaD">
+        <svg data-xp="3" class="mw7" viewBox="0 0 990 500" role="img" aria-labelledby="scfaT scfaD">
           <title id="scfaT">From fibre to short-chain fatty acids</title>
           <desc id="scfaD">Plant fibre is cut by bacterial enzymes into simple sugars, fermented to pyruvate, then split into acetate (about 60 percent), butyrate (about 20 percent) and propionate (about 20 percent). Acetate goes to blood and brain, butyrate feeds colon wall cells, propionate goes to the liver. Butyrate makers also eat acetate. Hydrogen gas is removed by methanogens.</desc>
 
@@ -666,7 +668,7 @@ svg .mk-m{fill:var(--muted)} svg .mk-v{fill:var(--violet)} svg .mk-p{fill:var(--
       </div>
       <div class="wall-grid">
         <div class="scroll">
-          <svg id="wall" class="mw6" viewBox="0 0 900 420" role="img" aria-labelledby="wallT wallD">
+          <svg data-xp="4" id="wall" class="mw6" viewBox="0 0 900 420" role="img" aria-labelledby="wallT wallD">
             <title id="wallT">Cross-section of the colon wall</title>
             <desc id="wallD">From bottom: blood, a single row of wall cells, a dense inner mucus layer, a loose outer mucus layer, and the gut lumen full of bacteria.</desc>
           </svg>
@@ -1195,32 +1197,32 @@ svg .mk-m{fill:var(--muted)} svg .mk-v{fill:var(--violet)} svg .mk-p{fill:var(--
     <div class="cards">
       <div class="card">
         <span class="chip ev-strong">STRONG</span>
-        <h4>Skip antibiotics you don't need</h4>
+        <h4 aria-level="3">Skip antibiotics you don't need</h4>
         <p>Each course knocks out taxa, and some stay missing for months. When antibiotics are needed, take them; the point is avoiding the unnecessary ones.</p>
       </div>
       <div class="card">
         <span class="chip ev-strong">STRONG · ONE USE</span>
-        <h4>Donor microbes for recurrent C. difficile</h4>
+        <h4 aria-level="3">Donor microbes for recurrent C. difficile</h4>
         <p>Cures most recurrent cases. For obesity, IBD, autism and other conditions it remains experimental.</p>
       </div>
       <div class="card">
         <span class="chip ev-mod">MODERATE</span>
-        <h4>Eat many kinds of plant fibre</h4>
+        <h4 aria-level="3">Eat many kinds of plant fibre</h4>
         <p>Different fibres feed different specialists. People eating <b>30+ plant types a week</b> had more diverse microbiomes than those eating 10 or fewer (observational) <span class="cite">McDonald 2018</span>. Most guidelines suggest about 25–38 g of fibre a day; most people eat less.</p>
       </div>
       <div class="card">
         <span class="chip ev-early">EARLY</span>
-        <h4>Fermented foods</h4>
+        <h4 aria-level="3">Fermented foods</h4>
         <p>In a 10-week trial of 36 adults, yogurt, kefir, kimchi and similar foods raised diversity and lowered 19 inflammatory proteins including IL-6. The high-fibre arm changed enzyme capacity but not diversity in that window <span class="cite">Wastyk 2021</span>.</p>
       </div>
       <div class="card">
         <span class="chip ev-mixed">MIXED</span>
-        <h4>Probiotic supplements</h4>
+        <h4 aria-level="3">Probiotic supplements</h4>
         <p>Strain-specific. Useful for some uses, such as preventing antibiotic-associated diarrhoea. After antibiotics, one probiotic <b>delayed</b> the native community's return compared with doing nothing <span class="cite">Suez 2018</span>.</p>
       </div>
       <div class="card">
         <span class="chip ev-early">EARLY</span>
-        <h4>Regular exercise</h4>
+        <h4 aria-level="3">Regular exercise</h4>
         <p>Six weeks of training raised butyrate-producing taxa in sedentary lean adults; the change reversed when training stopped <span class="cite">Allen 2018</span>.</p>
       </div>
     </div>
@@ -1238,67 +1240,67 @@ svg .mk-m{fill:var(--muted)} svg .mk-v{fill:var(--violet)} svg .mk-p{fill:var(--
 
     <div class="refs">
       <h3>Key studies cited</h3>
-      <p>Allen JM et al. 2018. Med Sci Sports Exerc.</p>
-      <p>Arpaia N et al. 2013. Nature.</p>
-      <p>Atarashi K et al. 2013. Nature.</p>
-      <p>Bäckhed F et al. 2004, 2007. PNAS.</p>
-      <p>Bravo JA et al. 2011. PNAS.</p>
-      <p>Buffie CG et al. 2015. Nature.</p>
-      <p>Bullman S et al. 2017. Science.</p>
-      <p>Byndloss MX et al. 2017. Science.</p>
-      <p>Cani PD et al. 2007. Diabetes.</p>
-      <p>Cantarel BL et al. 2012. Cell.</p>
-      <p>Chambers ES et al. 2015. Gut.</p>
-      <p>Clarke TB et al. 2010. Nat Med.</p>
-      <p>Cummings JH et al. 1987. Gut.</p>
-      <p>Depommier C et al. 2019. Nat Med.</p>
-      <p>Desai MS et al. 2016. Cell.</p>
-      <p>Devkota S et al. 2012. Nature.</p>
-      <p>Donohoe DR et al. 2012. Mol Cell.</p>
-      <p>Erny D et al. 2015. Nat Neurosci.</p>
-      <p>Faith JJ et al. 2013. Science.</p>
-      <p>Falony G et al. 2016. Science.</p>
-      <p>Forslund K et al. 2015. Nature.</p>
-      <p>Frost G et al. 2014. Nat Commun.</p>
-      <p>Furusawa Y et al. 2013. Nature.</p>
-      <p>Gloor GB et al. 2017. Front Microbiol.</p>
-      <p>Haiser HJ et al. 2013. Science.</p>
-      <p>Human Microbiome Project Consortium 2012. Nature.</p>
-      <p>Ivanov II et al. 2009. Cell.</p>
-      <p>Johansson MEV et al. 2008. PNAS.</p>
-      <p>Maini Rekdal V et al. 2019. Science.</p>
-      <p>Mazmanian SK et al. 2008. Nature.</p>
-      <p>McDonald D et al. 2018. mSystems.</p>
-      <p>Olszak T et al. 2012. Science.</p>
-      <p>Palleja A et al. 2018. Nat Microbiol.</p>
-      <p>Pleguezuelos-Manzano C et al. 2020. Nature.</p>
-      <p>Qin J et al. 2010. Nature.</p>
-      <p>Ridaura VK et al. 2013. Science.</p>
-      <p>Rivera-Chávez F et al. 2016. Cell Host Microbe.</p>
-      <p>Roediger WEW 1980. Gut.</p>
-      <p>Sela DA et al. 2008. PNAS.</p>
-      <p>Sender R, Fuchs S, Milo R 2016. PLoS Biol.</p>
-      <p>Shao Y et al. 2019. Nature.</p>
-      <p>Smith PM et al. 2013. Science.</p>
-      <p>Smits SA et al. 2017. Science.</p>
-      <p>Sonnenburg ED et al. 2016. Nature.</p>
-      <p>Stewart CJ et al. 2018. Nature.</p>
-      <p>Sudo N et al. 2004. J Physiol.</p>
-      <p>Suez J et al. 2018. Cell.</p>
-      <p>Tang WHW et al. 2013. NEJM.</p>
-      <p>Vaishnava S et al. 2011. Science.</p>
-      <p>Valles-Colomer M et al. 2019. Nat Microbiol.</p>
-      <p>van Nood E et al. 2013. NEJM.</p>
-      <p>Vandeputte D et al. 2017. Nature.</p>
-      <p>Vatanen T et al. 2016. Cell.</p>
-      <p>Wallace BD et al. 2010. Science.</p>
-      <p>Wastyk HC et al. 2021. Cell.</p>
-      <p>Yano JM et al. 2015. Cell.</p>
-      <p>Yoshimoto S et al. 2013. Nature.</p>
-      <p>Zeevi D et al. 2015. Cell.</p>
-      <p>Zelante T et al. 2013. Immunity.</p>
-      <p>Zhu W et al. 2016. Cell.</p>
-      <p>Zimmermann M et al. 2019. Nature.</p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/29166320/">Allen JM et al. 2018. Med Sci Sports Exerc.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/24226773/">Arpaia N et al. 2013. Nature.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/23842501/">Atarashi K et al. 2013. Nature.</a></p>
+      <p>Bäckhed F et al. <a href="https://pubmed.ncbi.nlm.nih.gov/15505215/">2004</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/17210919/">2007</a>. PNAS.</p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/21876150/">Bravo JA et al. 2011. PNAS.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/25337874/">Buffie CG et al. 2015. Nature.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/29170280/">Bullman S et al. 2017. Science.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/28798125/">Byndloss MX et al. 2017. Science.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/17456850/">Cani PD et al. 2007. Diabetes.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/22719820/">Cantarel BL et al. 2012. PLoS ONE.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/25500202/">Chambers ES et al. 2015. Gut.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/20081863/">Clarke TB et al. 2010. Nat Med.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/3678950/">Cummings JH et al. 1987. Gut.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/31263284/">Depommier C et al. 2019. Nat Med.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/27863247/">Desai MS et al. 2016. Cell.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/22722865/">Devkota S et al. 2012. Nature.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/23063526/">Donohoe DR et al. 2012. Mol Cell.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/26030851/">Erny D et al. 2015. Nat Neurosci.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/23828941/">Faith JJ et al. 2013. Science.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/27126039/">Falony G et al. 2016. Science.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/26633628/">Forslund K et al. 2015. Nature.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/24781306/">Frost G et al. 2014. Nat Commun.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/24226770/">Furusawa Y et al. 2013. Nature.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/29187837/">Gloor GB et al. 2017. Front Microbiol.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/23869020/">Haiser HJ et al. 2013. Science.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/22699609/">Human Microbiome Project Consortium 2012. Nature.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/19836068/">Ivanov II et al. 2009. Cell.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/18806221/">Johansson MEV et al. 2008. PNAS.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/31196984/">Maini Rekdal V et al. 2019. Science.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/18509436/">Mazmanian SK et al. 2008. Nature.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/29795809/">McDonald D et al. 2018. mSystems.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/22442383/">Olszak T et al. 2012. Science.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/30349083/">Palleja A et al. 2018. Nat Microbiol.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/32106218/">Pleguezuelos-Manzano C et al. 2020. Nature.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/20203603/">Qin J et al. 2010. Nature.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/24009397/">Ridaura VK et al. 2013. Science.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/27078066/">Rivera-Chávez F et al. 2016. Cell Host Microbe.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/7429343/">Roediger WEW 1980. Gut.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/19033196/">Sela DA et al. 2008. PNAS.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/27541692/">Sender R, Fuchs S, Milo R 2016. PLoS Biol.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/31534227/">Shao Y et al. 2019. Nature.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/23828891/">Smith PM et al. 2013. Science.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/28839072/">Smits SA et al. 2017. Science.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/26762459/">Sonnenburg ED et al. 2016. Nature.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/30356187/">Stewart CJ et al. 2018. Nature.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/15133062/">Sudo N et al. 2004. J Physiol.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/30193113/">Suez J et al. 2018. Cell.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/23614584/">Tang WHW et al. 2013. NEJM.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/21998396/">Vaishnava S et al. 2011. Science.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/30718848/">Valles-Colomer M et al. 2019. Nat Microbiol.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/23323867/">van Nood E et al. 2013. NEJM.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/29143816/">Vandeputte D et al. 2017. Nature.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/27133167/">Vatanen T et al. 2016. Cell.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/21051639/">Wallace BD et al. 2010. Science.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/34256014/">Wastyk HC et al. 2021. Cell.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/25860609/">Yano JM et al. 2015. Cell.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/23803760/">Yoshimoto S et al. 2013. Nature.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/26590418/">Zeevi D et al. 2015. Cell.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/23973224/">Zelante T et al. 2013. Immunity.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/26972052/">Zhu W et al. 2016. Cell.</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/31158845/">Zimmermann M et al. 2019. Nature.</a></p>
     </div>
     <p class="foot">An educational explainer, not medical advice. Many mechanisms here were shown in mice; human evidence is often associative.</p>
   </div>

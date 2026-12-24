@@ -209,8 +209,11 @@ input[type=range]{accent-color:var(--trail);width:min(100%,320px)}
 .careful{background:var(--paper-2);border-radius:6px;padding:18px;display:grid;gap:8px}
 footer{padding-block:40px 60px}
 </style>
+<style data-xp>.xp-src{list-style:disc;margin:0;padding:0 0 0 20px}.xp-src li{margin:0 0 8px;padding:0;max-width:none;color:inherit}.xp-src a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="1"] text.axlab:not([font-size]):not([style*="font-size"]){font-size:25.5px!important}svg[data-xp="4"]{min-width:470px!important;max-width:none!important}svg[data-xp="4"] text.axlab:not([font-size]):not([style*="font-size"]){font-size:13.5px!important}:has(>svg[data-xp="4"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="4"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}}.xp-skip{position:fixed;left:12px;top:-80px;z-index:9999;padding:12px 16px;border-radius:0 0 8px 8px;background:#111;color:#fff;font:600 16px/1.2 system-ui,sans-serif;text-decoration:none}.xp-skip:focus{top:0;outline:3px solid #fff;outline-offset:-5px}input[type="range"]{min-height:24px}</style>
 </head>
 <body>
+<a class="xp-skip" href="#trails">Skip to content</a>
 <header class="topnav" aria-label="Waypoints">
   <div class="wrap">
     <span class="brand">Range</span>
@@ -225,13 +228,14 @@ footer{padding-block:40px 60px}
       <li><a href="#oldtech">08 Old tech</a></li>
       <li><a href="#tools">09 Drop tools</a></li>
       <li><a href="#foxes">10 Foxes</a></li>
-      <li><a href="#pack">11 Pack list</a></li>
+      <li><a href="#packlist">11 Pack list</a></li>
     </ol></nav>
   </div>
   <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 </header>
 
 <!-- 01 HERO -->
+<main id="xp-main" style="display:contents">
 <section class="hero" id="trails">
   <canvas id="topo" aria-hidden="true"></canvas>
   <div class="wrap">
@@ -245,7 +249,7 @@ footer{padding-block:40px 60px}
     <p class="lede">Two famous athletes. Same summit. Very different trails. Press play.</p>
 
     <div class="map-card">
-      <svg class="map-svg" id="heroMap" viewBox="0 0 800 430" role="img" aria-label="Map with two trails from Start to Summit: a straight dashed line for Tiger Woods and a long winding line for Roger Federer.">
+      <svg data-xp="1" class="map-svg" id="heroMap" viewBox="0 0 800 430" role="img" aria-label="Map with two trails from Start to Summit: a straight dashed line for Tiger Woods and a long winding line for Roger Federer.">
         <path d="M470 230 L590 110 L640 150 L740 50 L800 120" fill="none" stroke="var(--ink-soft)" stroke-width="2" stroke-linejoin="round"/>
         <path d="M560 260 L640 190 L700 230" fill="none" stroke="var(--line)" stroke-width="2"/>
         <line x1="740" y1="50" x2="740" y2="14" stroke="var(--ink)" stroke-width="2"/>
@@ -268,7 +272,7 @@ footer{padding-block:40px 60px}
       </div>
       <div class="logbook">
         <div>
-          <h3><span class="key"></span> Tiger Woods · golf</h3>
+          <h3 aria-level="2"><span class="key"></span> Tiger Woods · golf</h3>
           <ol class="log-t" id="logT">
             <li>Before he can walk: a putter in his hands</li>
             <li>Age 2: putting on national TV</li>
@@ -277,7 +281,7 @@ footer{padding-block:40px 60px}
           </ol>
         </div>
         <div>
-          <h3><span class="key r"></span> Roger Federer · tennis</h3>
+          <h3 aria-level="2"><span class="key r"></span> Roger Federer · tennis</h3>
           <ol id="logR">
             <li>Skiing, wrestling, swimming</li>
             <li>Skateboarding, squash, basketball</li>
@@ -391,7 +395,7 @@ footer{padding-block:40px 60px}
         <span class="readout" id="sampleOut">4 years</span>
       </div>
       <div class="chart-scroll">
-        <svg class="fig" id="matchChart" viewBox="0 0 640 320" role="img" aria-label="Illustrative chart of skill times fit over age for an early specialist and a sampler."></svg>
+        <svg data-xp="4" class="fig" id="matchChart" viewBox="0 0 640 320" role="img" aria-label="Illustrative chart of skill times fit over age for an early specialist and a sampler."></svg>
       </div>
       <p id="matchNote" class="readout"></p>
       <p class="small">Illustrative shape, not real data. It sketches a real finding: economist Ofer Malamud compared students in England, who pick a subject before university, with students in Scotland, who sample for two years first. The early choosers were <b>more likely to switch careers later</b>. Choosing before you know yourself produces more bad fits.</p>
@@ -669,7 +673,7 @@ footer{padding-block:40px 60px}
 </section>
 
 <!-- 11 PACK LIST -->
-<section class="wp" id="pack">
+<section class="wp" id="packlist">
   <div class="wrap">
     <div class="wp-head">
       <div class="tag"><span class="flag" aria-hidden="true"></span><span class="mono">Waypoint 11 · summit check</span></div>
@@ -1003,6 +1007,8 @@ footer{padding-block:40px 60px}
   });
 })();
 </script>
+<section data-sources aria-labelledby="xp-src" style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;padding:40px 20px 0;margin:0;position:relative;z-index:1;color:inherit;text-align:left"><div style="max-width:680px;margin:0 auto;font:400 15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><h2 id="xp-src" style="font:600 18px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;margin:0 0 10px;color:inherit">Sources</h2><ul class="xp-src"><li><a href="https://doi.org/10.1177/0963721415591878" rel="noopener">Hogarth, Lejarraga &amp; Soyer (2015), Kind and wicked learning environments</a></li><li><a href="https://doi.org/10.1111/j.1467-9280.2008.02127.x" rel="noopener">Kornell &amp; Bjork (2008), Is spacing the 'enemy of induction'?</a>: mixed practice</li><li><a href="https://doi.org/10.1016/0010-0285(80)90013-4" rel="noopener">Gick &amp; Holyoak (1980), Analogical problem solving</a>: distant analogies</li></ul></div></section>
+</main>
 <div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
 </body>
 </html>

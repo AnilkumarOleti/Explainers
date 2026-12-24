@@ -23,9 +23,9 @@
 <style>
 :root{
   --bg:#E8E9E4; --card:#FAFAF6; --card-2:#F1F2EC;
-  --ink:#131518; --ink-2:#4B5058; --ink-3:#80858C; --rule:#CDD0C8;
+  --ink:#131518; --ink-2:#4B5058; --ink-3:#63686e; --rule:#CDD0C8;
   --accent:#2346D6; --accent-soft:rgba(35,70,214,.10);
-  --easy:#2F8A57; --steady:#C98B00; --hard:#CC3A34;
+  --easy:#277449; --steady:#C98B00; --hard:#ba342f;
   --easy-soft:rgba(47,138,87,.14); --steady-soft:rgba(201,139,0,.16); --hard-soft:rgba(204,58,52,.13);
   --pin:#9BA0A6;
   --display:"Archivo","Arial Narrow",Arial,sans-serif;
@@ -36,7 +36,7 @@
   :root:not([data-theme="light"]){
     color-scheme:dark;
     --bg:#111317; --card:#1A1D22; --card-2:#20242A;
-    --ink:#EDEFF2; --ink-2:#A9AFB8; --ink-3:#7A818B; --rule:#2F343C;
+    --ink:#EDEFF2; --ink-2:#A9AFB8; --ink-3:#868c95; --rule:#2F343C;
     --accent:#8DA2FF; --accent-soft:rgba(141,162,255,.14);
     --easy:#5CC48A; --steady:#F0B53A; --hard:#FF6E66;
     --easy-soft:rgba(92,196,138,.15); --steady-soft:rgba(240,181,58,.15); --hard-soft:rgba(255,110,102,.14);
@@ -46,7 +46,7 @@
 :root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#111317; --card:#1A1D22; --card-2:#20242A;
-  --ink:#EDEFF2; --ink-2:#A9AFB8; --ink-3:#7A818B; --rule:#2F343C;
+  --ink:#EDEFF2; --ink-2:#A9AFB8; --ink-3:#868c95; --rule:#2F343C;
   --accent:#8DA2FF; --accent-soft:rgba(141,162,255,.14);
   --easy:#5CC48A; --steady:#F0B53A; --hard:#FF6E66;
   --easy-soft:rgba(92,196,138,.15); --steady-soft:rgba(240,181,58,.15); --hard-soft:rgba(255,110,102,.14);
@@ -204,6 +204,8 @@ svg .gl{stroke:var(--rule);stroke-width:1}
 
 footer{margin-top:80px;border-top:1px solid var(--rule);padding-top:14px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3);display:flex;flex-direction:column;gap:6px;max-width:80ch}
 </style>
+<style data-xp>.xp-src{list-style:disc;margin:0;padding:0 0 0 20px}.xp-src li{margin:0 0 8px;padding:0;max-width:none;color:inherit}.xp-src a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="1"] text:not([class]):not([font-size]):not([style*="font-size"]){font-size:13px!important}svg[data-xp="2"] text:not([class]):not([font-size]):not([style*="font-size"]){font-size:13px!important}svg[data-xp="2"] text[style*="font-size:9.5px"]{font-size:13px!important}}@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .warn,:root:not([data-theme="dark"]) [style*="color:var(--steady)"]{color:#8a5f00!important}}:root[data-theme="light"] .warn,:root[data-theme="light"] [style*="color:var(--steady)"]{color:#8a5f00!important}@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .z2{background-color:#8f6200!important}}:root[data-theme="light"] .z2{background-color:#8f6200!important}</style>
 </head>
 <body>
 <div class="wrap">
@@ -242,11 +244,11 @@ footer{margin-top:80px;border-top:1px solid var(--rule);padding-top:14px;font-fa
       <button type="button" data-s="B" aria-pressed="false">Same build, no taper</button>
       <button type="button" data-s="C" aria-pressed="false">Too much, too soon</button>
     </div>
-    <div class="chart-scroll"><svg id="model" viewBox="0 0 720 350" role="img" aria-label="Chart of modelled fitness and fatigue over twelve weeks, with a weekly ramp-rate strip below."></svg></div>
+    <div class="chart-scroll"><svg data-xp="1" id="model" viewBox="0 0 720 350" role="img" aria-label="Chart of modelled fitness and fatigue over twelve weeks, with a weekly ramp-rate strip below."></svg></div>
     <div class="legend">
       <span><i style="background:var(--accent)"></i>Fitness (42-day average load)</span>
       <span><i style="background:var(--hard)"></i>Fatigue (7-day average load)</span>
-      <span><i style="background:var(--easy-soft);height:10px;border:1px solid var(--easy)"></i>Safe weekly ramp (0.8–1.3×)</span>
+      <span><i style="background:var(--easy-soft);height:10px;border:1px solid var(--easy)"></i>Rule-of-thumb weekly ramp (0.8–1.3×)</span>
     </div>
     <div class="readouts">
       <div><span class="label">Race-morning form</span><b id="r-form">—</b><span class="label" id="r-form-l"></span></div>
@@ -319,11 +321,11 @@ footer{margin-top:80px;border-top:1px solid var(--rule);padding-top:14px;font-fa
       <span><i style="background:var(--hard)"></i>Peak · weeks 9–10</span>
       <span><i style="background:var(--accent)"></i>Taper · weeks 11–12</span>
     </div>
-    <div class="chart-scroll"><svg id="planchart" viewBox="0 0 720 280" role="img" aria-label="Bar chart of weekly kilometres over twelve weeks with the long run for each week marked."></svg></div>
+    <div class="chart-scroll"><svg data-xp="2" id="planchart" viewBox="0 0 720 280" role="img" aria-label="Bar chart of weekly kilometres over twelve weeks with the long run for each week marked."></svg></div>
     <p class="model-note">Bars are weekly km; the dots and the bottom row are each week's long run in km. Weeks 4 and 8 are cutbacks. This is the same plan as "Steady build + taper" above. It assumes you can already run about 5 km comfortably and 15–20 km a week.</p>
   </div>
   <div class="rules">
-    <div class="panel rule"><h3>Ramp about 10% a week</h3><p>Tendons and bones adapt more slowly than heart and lungs. Most running injuries are a load that grew faster than the tissue could.</p></div>
+    <div class="panel rule"><h3>Ramp about 10% a week</h3><p>Tendons and bones adapt more slowly than heart and lungs. Many running injuries come from load that grew faster than the tissue could. The 10% itself is a habit, not a proven limit: in one trial, beginners who followed it got hurt as often as those who didn't.</p></div>
     <div class="panel rule"><h3>Cut back every 3rd or 4th week</h3><p>Drop volume by 20–30%. The recovery week is when the previous three weeks turn into fitness.</p></div>
     <div class="panel rule"><h3>Peak long run 16–19 km</h3><p>You don't need to run 21 km in training. Race-day adrenaline and the taper cover the last few km.</p></div>
   </div>
@@ -361,7 +363,7 @@ footer{margin-top:80px;border-top:1px solid var(--rule);padding-top:14px;font-fa
     <div class="panel guard"><h3>Carbs during the race</h3><p>Your stored glycogen covers roughly 90 minutes of steady running. Beyond that, take 30–60 g of carbohydrate an hour: one gel every 30–45 minutes, starting around the 45-minute mark. A 3-hour finish means about 4 gels.</p></div>
     <div class="panel guard"><h3>Train the gut</h3><p>Stomachs adapt to eating while running, just like legs. Take gels on every long run over 75 minutes, in the brand the race will hand out or the one you'll carry.</p></div>
     <div class="panel guard"><h3>Heat and humidity</h3><p>Drink to thirst and sip at most aid stations. In a humid race, add electrolytes: sweat loses sodium, and plain water alone can leave you flat. Weigh yourself before and after a long run; losing more than 2% of body weight means drink more next time.</p></div>
-    <div class="panel guard"><h3>The day before</h3><p>Eat a normal, carb-heavy dinner early. No need for a giant pasta binge before a half. Skip anything spicy, fried or new.</p></div>
+    <div class="panel guard"><h3>The day before</h3><p>Eat a normal, carb-heavy dinner early. No need for one giant pasta binge: spread the carbs over the day before. <a href="../fuel-for-21-1/">Fuel for 21.1</a> works out the amount for your weight. Skip anything spicy, fried or new.</p></div>
   </div>
 </section>
 
@@ -384,7 +386,7 @@ footer{margin-top:80px;border-top:1px solid var(--rule);padding-top:14px;font-fa
     </div>
     <div class="course-legend">
       <div><b>Hold back</b>No faster than goal pace. Every 10 s/km too fast here costs you more later. Most first-halfers go out too fast.</div>
-      <div><b>Settle</b>Lock into goal pace. Gel on schedule. Take water at stations even if you don't feel thirsty yet.</div>
+      <div><b>Settle</b>Lock into goal pace. Gel on schedule. Sip at stations when you're thirsty, as you practised in training.</div>
       <div><b>Race</b>If you have something left, spend it here. A negative split (second half faster) is the sign of a well-run race.</div>
     </div>
   </div>
@@ -395,7 +397,7 @@ footer{margin-top:80px;border-top:1px solid var(--rule);padding-top:14px;font-fa
   <div class="sh"><span class="km">KM 21 · Guardrails</span><h2 id="h-guard">The best plan is the one you finish uninjured</h2></div>
   <div class="guards">
     <div class="panel guard"><h3>Check readiness each morning</h3><p>If your overnight HRV sits clearly below your normal range, or resting heart rate is up 5+ beats for a couple of days, swap the hard session for an easy one. One missed workout costs nothing. Training through illness can cost weeks.</p></div>
-    <div class="panel guard"><h3>Strength twice a week</h3><p>Runners who lift get injured less. Focus on single-leg work and calves: split squats, step-ups, calf raises (straight and bent knee), glute bridges, planks. 25–30 minutes is enough.</p></div>
+    <div class="panel guard"><h3>Strength twice a week</h3><p>Strength work makes running more economical and may protect against injury. Focus on single-leg work and calves: split squats, step-ups, calf raises (straight and bent knee), glute bridges, planks. 25–30 minutes is enough.</p></div>
     <div class="panel guard"><h3>Sleep is training</h3><p>Most tissue repair and hormonal recovery happens in deep sleep. A week of 6-hour nights shows up as a bad long run.</p></div>
     <div class="panel guard stop"><h3>Stop and get it checked if pain is…</h3><ul><li>Sharp, or in one spot you can press with a finger</li><li>Getting worse as the run goes on</li><li>Making you change your stride</li><li>Still there the next morning, or in a bone rather than a muscle</li></ul></div>
   </div>
@@ -491,7 +493,7 @@ footer{margin-top:80px;border-top:1px solid var(--rule);padding-top:14px;font-fa
     const mr = Math.max(...r); const rEl = $('r-ramp');
     rEl.textContent = mr.toFixed(2) + '×';
     rEl.className = mr > 1.5 ? 'bad' : mr > 1.3 ? 'warn' : 'good';
-    $('r-ramp-l').textContent = mr > 1.5 ? 'injury-risk territory' : 'within a safe range';
+    $('r-ramp-l').textContent = mr > 1.5 ? 'well above the rule of thumb' : 'near the rule of thumb';
     $('model-note').innerHTML = NOTES[key];
   }
   const segBtns = document.querySelectorAll('.seg button');
@@ -553,6 +555,7 @@ footer{margin-top:80px;border-top:1px solid var(--rule);padding-top:14px;font-fa
   calc();
 })();
 </script>
+<section data-sources aria-labelledby="xp-src" style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;padding:40px 20px 0;margin:0;position:relative;z-index:1;color:inherit;text-align:left"><div style="max-width:680px;margin:0 auto;font:400 15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><h2 id="xp-src" style="font:600 18px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;margin:0 0 10px;color:inherit">Sources</h2><ul class="xp-src"><li><a href="https://doi.org/10.1177/0363546507307505" rel="noopener">Buist et al. (2008), No effect of a graded training program on running injuries in novices</a>: the trial of the 10% rule</li><li><a href="https://doi.org/10.1123/ijspp.2019-0864" rel="noopener">Impellizzeri et al. (2020), Acute:chronic workload ratio: conceptual issues and fundamental pitfalls</a>: why the 0.8–1.3 band is only a rule of thumb</li><li><a href="https://doi.org/10.1007/s40279-017-0835-7" rel="noopener">Blagrove, Howatson &amp; Hayes (2018), Effects of strength training on distance running</a>: better running economy</li><li><a href="https://doi.org/10.1136/bjsports-2013-092538" rel="noopener">Lauersen, Bertelsen &amp; Andersen (2014), Exercise interventions to prevent sports injuries</a>: strength work and injuries, across sports</li><li><a href="https://doi.org/10.1249/mss.0b013e31806010e0" rel="noopener">Bosquet et al. (2007), Effects of tapering on performance</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/26891166/" rel="noopener">Thomas, Erdman &amp; Burke (2016), Nutrition and athletic performance</a></li></ul></div></section>
 <div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
 </body>
 </html>

@@ -26,14 +26,14 @@
   --paper-2:#EBEFEA;
   --ink:#1D2842;
   --ink-soft:#505C75;
-  --ink-faint:#8A94A8;
+  --ink-faint:#69758d;
   --rule:#D3DDEA;
   --margin:#E9B0B0;
   --red:#C2313B;
   --red-wash:rgba(194,49,59,.08);
   --exact:#2C7A57;
   --sub:#A86E14;
-  --irr:#8A94A8;
+  --irr:#69758d;
   --bar:#3B5B9A;
   --card:#FFFFFF;
   --serif:"Newsreader", Georgia, "Times New Roman", serif;
@@ -44,16 +44,16 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --paper:#121824; --paper-2:#1A2231; --ink:#E4E8F1; --ink-soft:#A3AEC3; --ink-faint:#6D7890;
+    --paper:#121824; --paper-2:#1A2231; --ink:#E4E8F1; --ink-soft:#A3AEC3; --ink-faint:#7f899e;
     --rule:#1F2A3D; --margin:#5A2830; --red:#F0636C; --red-wash:rgba(240,99,108,.10);
-    --exact:#5CC293; --sub:#E1A84E; --irr:#6D7890; --bar:#7C9BE0; --card:#172031;
+    --exact:#5CC293; --sub:#E1A84E; --irr:#7f899e; --bar:#7C9BE0; --card:#172031;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --paper:#121824; --paper-2:#1A2231; --ink:#E4E8F1; --ink-soft:#A3AEC3; --ink-faint:#6D7890;
+  --paper:#121824; --paper-2:#1A2231; --ink:#E4E8F1; --ink-soft:#A3AEC3; --ink-faint:#7f899e;
   --rule:#1F2A3D; --margin:#5A2830; --red:#F0636C; --red-wash:rgba(240,99,108,.10);
-  --exact:#5CC293; --sub:#E1A84E; --irr:#6D7890; --bar:#7C9BE0; --card:#172031;
+  --exact:#5CC293; --sub:#E1A84E; --irr:#7f899e; --bar:#7C9BE0; --card:#172031;
 }
 *{box-sizing:border-box}
 body{
@@ -179,8 +179,10 @@ a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
   .hb{grid-template-columns:96px 1fr 50px}
 }
 </style>
+<style data-xp-fix>@media (max-width:560px){#svg0{min-width:391px!important;max-width:none!important}#svg0 text[font-size="10.5"]{font-size:11.5px!important}#svg1{min-width:391px!important;max-width:none!important}#svg1 text[font-size="10.5"]{font-size:11.5px!important}:has(>#svg0){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>#svg0)>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}:has(>#svg1){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>#svg1)>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}}input[type="range"]{min-height:24px}</style>
 </head>
 <body>
+<main id="xp-main" style="display:contents">
 <div class="sheet">
   <header class="hero">
     <div class="eyebrow">Embedding search · relevance filtering</div>
@@ -538,6 +540,7 @@ a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
   bars("barsB",[["No filter",0.4916],["Raw cosine",0.5217],["Max-normalised",0.5865],["Adapter (power)",0.6225,true],["Adapter (sqrt)",0.6231,true]],0.7);
 })();
 </script>
+</main>
 <div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
 </body>
 </html>

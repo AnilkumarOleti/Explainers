@@ -34,7 +34,7 @@
   --lawn: #878c6b;        /* bacterial lawn */
   --lawn-ink: #5b5f45;
   --lawn-soft: rgba(135, 140, 107, .22);
-  --res: #ad2f46;         /* resistance only */
+  --res: #a22c41;         /* resistance only */
   --res-soft: rgba(173, 47, 70, .12);
   --drug: #2f6b8f;        /* antibiotic */
   --drug-soft: rgba(47, 107, 143, .14);
@@ -59,7 +59,7 @@
     --ground: #121110; --zone: #1e1c18; --zone-edge: #34302a;
     --ink: #efe8d6; --muted: #b3aa98; --rule: rgba(239, 232, 214, .14); --rule-strong: rgba(239, 232, 214, .3);
     --lawn: #a3a884; --lawn-ink: #bfc39f; --lawn-soft: rgba(163, 168, 132, .2);
-    --res: #e0566c; --res-soft: rgba(224, 86, 108, .16);
+    --res: #e25f74; --res-soft: rgba(224, 86, 108, .16);
     --drug: #6fa7cc; --drug-soft: rgba(111, 167, 204, .17);
     --plasmid: #dcb35a; --plasmid-ink: #e4c070; --plasmid-soft: rgba(220, 179, 90, .18);
     --win: rgba(230, 150, 60, .22); --win-edge: #e3994a; --win-ink: #ebac66;
@@ -72,7 +72,7 @@
   --ground: #121110; --zone: #1e1c18; --zone-edge: #34302a;
   --ink: #efe8d6; --muted: #b3aa98; --rule: rgba(239, 232, 214, .14); --rule-strong: rgba(239, 232, 214, .3);
   --lawn: #a3a884; --lawn-ink: #bfc39f; --lawn-soft: rgba(163, 168, 132, .2);
-  --res: #e0566c; --res-soft: rgba(224, 86, 108, .16);
+  --res: #e25f74; --res-soft: rgba(224, 86, 108, .16);
   --drug: #6fa7cc; --drug-soft: rgba(111, 167, 204, .17);
   --plasmid: #dcb35a; --plasmid-ink: #e4c070; --plasmid-soft: rgba(220, 179, 90, .18);
   --win: rgba(230, 150, 60, .22); --win-edge: #e3994a; --win-ink: #ebac66;
@@ -495,6 +495,7 @@ footer.end { max-width: var(--measure); margin: 30px auto 0; padding: 24px 0 56p
 .ww-card.hidden { display: none; }
 .ww-tag { justify-self: start; }
 </style>
+<style data-xp-fix>@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .card .tier{color:#935411!important}}:root[data-theme="light"] .card .tier{color:#935411!important}@media (max-width:560px){svg[data-xp="3"]{min-width:368px!important;max-width:none!important}svg[data-xp="3"] text[font-size="8"]{font-size:9.5px!important}svg[data-xp="4"]{min-width:339px!important;max-width:none!important}svg[data-xp="4"] text[font-size="11"]{font-size:16.5px!important}svg[data-xp="4"] text[font-size="10"]{font-size:16.5px!important}svg[data-xp="4"] text[font-size="9"]{font-size:16.5px!important}svg[data-xp="5"]{min-width:384px!important;max-width:none!important}svg[data-xp="5"] text[font-size="9"]{font-size:14.5px!important}svg[data-xp="5"] text[font-size="10"]{font-size:14.5px!important}:has(>svg[data-xp="3"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="3"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}:has(>svg[data-xp="4"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="4"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}:has(>svg[data-xp="5"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="5"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}}a.wordmark{padding-block:5px}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -849,7 +850,7 @@ footer.end { max-width: var(--measure); margin: 30px auto 0; padding: 24px 0 56p
     </div>
     <div class="et-grid">
       <div class="et-fig">
-        <div class="scrollx" role="region" aria-label="E-test strip on an agar lawn" tabindex="0"><div class="inner" style="min-width:300px"><svg id="etSvg" viewBox="0 0 340 420" role="img" aria-label="An E-test gradient strip on a bacterial lawn with an elliptical zone of inhibition"></svg></div></div>
+        <div class="scrollx" role="region" aria-label="E-test strip on an agar lawn" tabindex="0"><div class="inner" style="min-width:300px"><svg data-xp="3" id="etSvg" viewBox="0 0 340 420" role="img" aria-label="An E-test gradient strip on a bacterial lawn with an elliptical zone of inhibition"></svg></div></div>
       </div>
       <div class="et-side">
         <div class="field"><span class="lab">Isolate susceptibility <output id="etLabel">—</output></span>
@@ -965,12 +966,12 @@ footer.end { max-width: var(--measure); margin: 30px auto 0; padding: 24px 0 56p
       </section>
       <section class="sim-panel" aria-labelledby="pB-h">
         <h4 id="pB-h">B · The curve</h4>
-        <div class="scrollx"><div class="inner" style="min-width:0"><svg id="pkSvg" viewBox="0 0 560 300" role="img" aria-label="Plasma drug concentration over time with the MIC and MPC lines and the shaded selection window"></svg></div></div>
+        <div class="scrollx"><div class="inner" style="min-width:0"><svg data-xp="4" id="pkSvg" viewBox="0 0 560 300" role="img" aria-label="Plasma drug concentration over time with the MIC and MPC lines and the shaded selection window"></svg></div></div>
         <p class="sim-note">Hours in the selection window, whole course: <b id="pkHours" class="val" style="color:var(--win-ink)">—</b></p>
       </section>
       <section class="sim-panel" aria-labelledby="pC-h">
         <h4 id="pC-h">C · The population</h4>
-        <div class="scrollx"><div class="inner" style="min-width:0"><svg id="popSvg" viewBox="0 0 560 300" role="img" aria-label="Susceptible and resistant bacterial populations over time on a log scale"></svg></div></div>
+        <div class="scrollx"><div class="inner" style="min-width:0"><svg data-xp="5" id="popSvg" viewBox="0 0 560 300" role="img" aria-label="Susceptible and resistant bacterial populations over time on a log scale"></svg></div></div>
         <p class="sim-note" id="popNote"></p>
       </section>
     </div>
@@ -1088,7 +1089,7 @@ footer.end { max-width: var(--measure); margin: 30px auto 0; padding: 24px 0 56p
 
     <div class="callout">
       <div class="disc" aria-hidden="true">→</div>
-      <h4>Tolerance is a stepping stone to resistance</h4>
+      <h4 aria-level="3">Tolerance is a stepping stone to resistance</h4>
       <p>This is the clinically important sequence, shown by Levin-Reisman and colleagues in <i>Science</i> in 2017. In repeated antibiotic pulses, bacteria first evolved <em>tolerance</em>, simply surviving longer, and only then, from that surviving population, did true <em>resistance</em> mutations appear and sweep. Tolerance comes first because it is easy, often a single change that slows growth, and it buys time: a population that survives longer under the drug has more opportunities to acquire or receive a resistance gene. Tolerance is cheap, and it is the on-ramp <span class="ep ep-e" title="Demonstrated experimentally with evolve-and-sequence; mechanism clear">well-established</span>.</p>
     </div>
     <p>There is a thread connecting this to the whole page. Bactericidal drugs mostly need their targets to be <em>active</em>: β-lactams need cells building wall, fluoroquinolones need replicating DNA, aminoglycosides need active translation. A dormant persister offers none of these, which is precisely why the slow-growing deep cells of a biofilm (section 06) and the starved cells of an abscess are so hard to kill, and why those sites give resistance the time it needs to evolve. The window is not only a band of concentration. It is also a span of time, and tolerance is how bacteria buy more of it.</p>
@@ -1282,43 +1283,43 @@ footer.end { max-width: var(--measure); margin: 30px auto 0; padding: 24px 0 56p
 
   <h3>Burden and priority</h3>
   <ol>
-    <li>GRAM Project (Naghavi M, Vollset SE, et al.). Global burden of bacterial antimicrobial resistance 1990–2021 with forecasts to 2050. <i>The Lancet</i>, 2024.</li>
-    <li>GBD 2019 Antimicrobial Resistance Collaborators. Global burden of bacterial antimicrobial resistance in 2019. <i>The Lancet</i>, 2022.</li>
+    <li>GRAM Project (Naghavi M, Vollset SE, et al.). <a href="https://pubmed.ncbi.nlm.nih.gov/39299261/">Global burden of bacterial antimicrobial resistance 1990–2021 with forecasts to 2050.</a> <i>The Lancet</i>, 2024.</li>
+    <li>GBD 2019 Antimicrobial Resistance Collaborators. <a href="https://pubmed.ncbi.nlm.nih.gov/35065702/">Global burden of bacterial antimicrobial resistance in 2019.</a> <i>The Lancet</i>, 2022.</li>
     <li>World Health Organization. WHO Bacterial Priority Pathogens List, 2024. Geneva: WHO, May 2024.</li>
     <li>O'Neill J. Tackling Drug-Resistant Infections Globally: Review on Antimicrobial Resistance, 2016. <span class="approx">(10-million figure is an extrapolation, presented here with that caveat.)</span></li>
-    <li>Teillant A, Gandra S, Barter D, Morgan DJ, Laxminarayan R. Potential burden of antibiotic resistance on surgery and chemotherapy in the USA. <i>Lancet Infect Dis</i>, 2015.</li>
+    <li>Teillant A, Gandra S, Barter D, Morgan DJ, Laxminarayan R. <a href="https://pubmed.ncbi.nlm.nih.gov/26482597/">Potential burden of antibiotic resistance on surgery and chemotherapy in the USA.</a> <i>Lancet Infect Dis</i>, 2015.</li>
   </ol>
 
   <h3>Mechanism, selection and PK/PD</h3>
   <ol start="6">
-    <li>Drlica K, Zhao X. Mutant selection window and mutant prevention concentration. Reviews in <i>Clin Infect Dis</i> / <i>Antimicrob Agents Chemother</i>.</li>
-    <li>Baym M, Lieberman TD, Kelsic ED, et al. Spatiotemporal microbial evolution on antibiotic landscapes (the MEGA-plate). <i>Science</i>, 2016.</li>
-    <li>Levin-Reisman I, Ronin I, Gefen O, et al. Antibiotic tolerance facilitates the evolution of resistance. <i>Science</i>, 2017.</li>
-    <li>Balaban NQ, et al. Definitions and guidelines for research on resistance, tolerance and persistence; MDK₉₉.</li>
-    <li>Richter MF, Hergenrother PJ, et al. Predictive compound accumulation rules for Gram-negative bacteria (eNTRy rules). <i>Nature</i>, 2017.</li>
-    <li>Llewelyn MJ, et al. The antibiotic course has had its day. <i>BMJ</i>, 2017.</li>
-    <li>Neuvonen PJ, Kivistö KT, Lehto P. Interference of dairy products with the absorption of ciprofloxacin. <i>Clin Pharmacol Ther</i>, 1991. Nix DE, et al. Antacids and ciprofloxacin absorption. <i>Clin Pharmacol Ther</i>, 1989.</li>
-    <li>Peloquin CA, et al. Pharmacokinetics of rifampin, and of isoniazid, under fasting conditions, with food, and with antacids. <i>Chest</i> / <i>Int J Tuberc Lung Dis</i>, 1999.</li>
+    <li>Drlica K, Zhao X. <a href="https://pubmed.ncbi.nlm.nih.gov/17278059/">Mutant selection window and mutant prevention concentration.</a> Reviews in <i>Clin Infect Dis</i> / <i>Antimicrob Agents Chemother</i>.</li>
+    <li>Baym M, Lieberman TD, Kelsic ED, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/27609891/">Spatiotemporal microbial evolution on antibiotic landscapes (the MEGA-plate).</a> <i>Science</i>, 2016.</li>
+    <li>Levin-Reisman I, Ronin I, Gefen O, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/28183996/">Antibiotic tolerance facilitates the evolution of resistance.</a> <i>Science</i>, 2017.</li>
+    <li>Balaban NQ, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/30980069/">Definitions and guidelines for research on resistance, tolerance and persistence; MDK₉₉.</a></li>
+    <li>Richter MF, Hergenrother PJ, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/28489819/">Predictive compound accumulation rules for Gram-negative bacteria (eNTRy rules).</a> <i>Nature</i>, 2017.</li>
+    <li>Llewelyn MJ, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/28747365/">The antibiotic course has had its day.</a> <i>BMJ</i>, 2017.</li>
+    <li>Neuvonen PJ, Kivistö KT, Lehto P. <a href="https://pubmed.ncbi.nlm.nih.gov/1934862/">Interference of dairy products with the absorption of ciprofloxacin.</a> <i>Clin Pharmacol Ther</i>, 1991. Nix DE, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/2598571/">Antacids and ciprofloxacin absorption.</a> <i>Clin Pharmacol Ther</i>, 1989.</li>
+    <li>Peloquin CA, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/9925057/">Pharmacokinetics of rifampin, and of isoniazid, under fasting conditions, with food, and with antacids.</a> <i>Chest</i> / <i>Int J Tuberc Lung Dis</i>, 1999.</li>
   </ol>
 
   <h3>Ecology, gut and environment</h3>
   <ol start="14">
-    <li>D'Costa VM, et al. Antibiotic resistance is ancient (Beringian permafrost). <i>Nature</i>, 2011.</li>
-    <li>Bhullar K, et al. Antibiotic resistance in the Lechuguilla Cave microbiome. <i>PLoS ONE</i>, 2012.</li>
-    <li>Palleja A, et al. Recovery of gut microbiota of healthy adults following antibiotic exposure. <i>Nature Microbiology</i>, 2018.</li>
-    <li>Larsson DGJ, de Pedro C, Paxeus N. Effluent from drug manufactures contains extremely high levels of pharmaceuticals. <i>J Hazard Mater</i>, 2007.</li>
-    <li>Kristiansson E, et al. Pyrosequencing of antibiotic-contaminated river sediments. <i>PLoS ONE</i>, 2011.</li>
-    <li>Lübbert C, et al. Environmental pollution with antimicrobial agents from bulk drug manufacturing in Hyderabad. <i>Infection</i>, 2017.</li>
+    <li>D'Costa VM, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/21881561/">Antibiotic resistance is ancient (Beringian permafrost).</a> <i>Nature</i>, 2011.</li>
+    <li>Bhullar K, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/22509370/">Antibiotic resistance in the Lechuguilla Cave microbiome.</a> <i>PLoS ONE</i>, 2012.</li>
+    <li>Palleja A, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/30349083/">Recovery of gut microbiota of healthy adults following antibiotic exposure.</a> <i>Nature Microbiology</i>, 2018.</li>
+    <li>Larsson DGJ, de Pedro C, Paxeus N. <a href="https://pubmed.ncbi.nlm.nih.gov/17706342/">Effluent from drug manufactures contains extremely high levels of pharmaceuticals.</a> <i>J Hazard Mater</i>, 2007.</li>
+    <li>Kristiansson E, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/21359229/">Pyrosequencing of antibiotic-contaminated river sediments.</a> <i>PLoS ONE</i>, 2011.</li>
+    <li>Lübbert C, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/28444620/">Environmental pollution with antimicrobial agents from bulk drug manufacturing in Hyderabad.</a> <i>Infection</i>, 2017.</li>
   </ol>
 
   <h3>Pathogens, India and interventions</h3>
   <ol start="20">
-    <li>Yong D, et al. NDM-1. <i>Antimicrob Agents Chemother</i>, 2009. Kumarasamy KK, et al. <i>Lancet Infect Dis</i>, 2010.</li>
-    <li>Liu Y-Y, et al. Plasmid-mediated colistin resistance <i class="g">mcr-1</i>. <i>Lancet Infect Dis</i>, 2016.</li>
-    <li>McGettigan P, et al. Unapproved fixed-dose combination antibiotics in India. <i>Br J Clin Pharmacol</i>, 2019.</li>
-    <li>GARDP / collaborators. Undertreatment of carbapenem-resistant Gram-negative infections in eight LMICs. <i>Lancet Infect Dis</i>, 2025.</li>
+    <li>Yong D, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/19770275/">NDM-1</a>. <i>Antimicrob Agents Chemother</i>, 2009. Kumarasamy KK, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/20705517/"><i>Lancet Infect Dis</i></a>, 2010.</li>
+    <li>Liu Y-Y, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/26603172/">Plasmid-mediated colistin resistance <i class="g">mcr-1</i>.</a> <i>Lancet Infect Dis</i>, 2016.</li>
+    <li>McGettigan P, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/29397576/">Unapproved fixed-dose combination antibiotics in India.</a> <i>Br J Clin Pharmacol</i>, 2019.</li>
+    <li>GARDP / collaborators. <a href="https://pubmed.ncbi.nlm.nih.gov/40318677/">Undertreatment of carbapenem-resistant Gram-negative infections in eight LMICs.</a> <i>Lancet Infect Dis</i>, 2025.</li>
     <li>Indian Council of Medical Research. Antimicrobial Resistance Surveillance Network (AMRSN) Annual Report 2024.</li>
-    <li>Yousafzai MT, et al. Effectiveness of typhoid conjugate vaccine in Hyderabad, Pakistan. <i>Lancet Glob Health</i>, 2021.</li>
+    <li>Yousafzai MT, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/34297962/">Effectiveness of typhoid conjugate vaccine in Hyderabad, Pakistan.</a> <i>Lancet Glob Health</i>, 2021.</li>
     <li>World Health Organization. Estimating the impact of vaccines in reducing antimicrobial resistance and antibiotic use, 2024.</li>
   </ol>
 </section>

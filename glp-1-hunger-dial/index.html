@@ -186,9 +186,10 @@ a:focus-visible{outline:2px solid var(--needle); outline-offset:2px}
 }
 @media (prefers-reduced-motion: reduce){ .pulse{animation:none} }
 </style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="2"] text.t-dim[font-size="10"]{font-size:12.5px!important}svg[data-xp="2"] text.t-dim[font-size="9"]{font-size:12.5px!important}svg[data-xp="2"] text.t-needle[font-size="11"]{font-size:12.5px!important}svg[data-xp="4"] text.t-dim[font-size="10"]{font-size:12.5px!important}svg[data-xp="4"] text.t-dim[font-size="9"]{font-size:12.5px!important}svg[data-xp="7"] text.t-dim[font-size="11"]{font-size:12px!important}svg[data-xp="7"] text.t-dim[font-size="10"]{font-size:12px!important}svg[data-xp="7"] text.t-needle[font-size="11"]{font-size:12px!important}svg[data-xp="8"] text.t-ink[font-size="11"]{font-size:12.5px!important}svg[data-xp="8"] text.t-dim[font-size="10"]{font-size:12.5px!important}}input[type="range"]{min-height:24px}</style>
 </head>
 <body>
-<div class="rack">
+<div role="main" class="rack">
 
 <!-- HERO -->
 <section class="module hero" aria-labelledby="h-hero">
@@ -196,7 +197,7 @@ a:focus-visible{outline:2px solid var(--needle); outline-offset:2px}
     <div class="nameplate"><span>GLP-1 · Model W-1 · Hunger receiver</span></div>
     <h1 id="h-hero"><span style="white-space:nowrap">GLP-1</span> turns down the volume on hunger.</h1>
     <p class="lede">Your gut already makes this hormone. The drugs are a long-lasting copy of it. Turn the dial.</p>
-    <p class="small">Drug names you'll hear: <b>semaglutide</b> (Ozempic, Wegovy, Rybelsus), <b>tirzepatide</b> (Mounjaro, Zepbound), <b>liraglutide</b> (Saxenda, Victoza).</p>
+    <p class="small">Drug names you'll hear: <b>semaglutide</b> (Ozempic, Wegovy, Rybelsus), <b>tirzepatide</b> (Mounjaro, Zepbound), <b>liraglutide</b> (Saxenda, Victoza). Most are a shot once a week. Rybelsus is a daily pill, and liraglutide is a daily shot.</p>
   </div>
   <div class="console">
     <div class="window" aria-hidden="true">
@@ -221,7 +222,7 @@ a:focus-visible{outline:2px solid var(--needle); outline-offset:2px}
   <div class="two">
     <div class="window">
       <div class="wlabel">Your own GLP-1 · one burst</div>
-      <svg id="natChart" viewBox="0 0 330 180" aria-label="Your own GLP-1 falls to half in about 2 minutes and is almost gone by 10 minutes"></svg>
+      <svg data-xp="2" id="natChart" viewBox="0 0 330 180" aria-label="Your own GLP-1 falls to half in about 2 minutes and is almost gone by 10 minutes"></svg>
       <div class="cap">
         <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#D6452F" stroke-width="3" stroke-linecap="round"><circle cx="13" cy="36" r="6"/><circle cx="35" cy="36" r="6"/><path d="M17 31 L38 6 M31 31 L10 6"/></g></svg>
         <div><h3>Gone in minutes</h3><p class="small" style="color:var(--dial-dim)">An enzyme (DPP-4) cuts it up. Half is gone in about 2 minutes.</p></div>
@@ -229,7 +230,7 @@ a:focus-visible{outline:2px solid var(--needle); outline-offset:2px}
     </div>
     <div class="window">
       <div class="wlabel">Drug copy · one shot a week</div>
-      <svg id="drugChart" viewBox="0 0 330 180" aria-label="With a weekly injection the level builds up over weeks and stays high all week"></svg>
+      <svg data-xp="4" id="drugChart" viewBox="0 0 330 180" aria-label="With a weekly injection the level builds up over weeks and stays high all week"></svg>
       <div class="cap">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 L41 11 V23 C41 34 33 41 24 44 C15 41 7 34 7 23 V11 Z" fill="none" stroke="#F4A23A" stroke-width="3" stroke-linejoin="round"/><path d="M16 24 l6 6 l10 -12" fill="none" stroke="#F4A23A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div><h3>Lasts all week</h3><p class="small" style="color:var(--dial-dim)">Built so the enzyme can't cut it. Semaglutide's half-life is about 7 days.</p></div>
@@ -299,7 +300,7 @@ a:focus-visible{outline:2px solid var(--needle); outline-offset:2px}
   <h2 id="h-stop">When you stop, the hunger comes back. So does most of the weight.</h2>
   <div class="window">
     <div class="wlabel">SURMOUNT-4 trial · everyone took tirzepatide for 36 weeks, then half switched to a dummy shot</div>
-    <div class="chart-scroll"><svg id="stopChart" viewBox="0 0 660 340" aria-label="Weight fell about 21 percent by week 36. People who kept taking it reached minus 25 percent at week 88. People who stopped drifted back to minus 10 percent."></svg></div>
+    <div class="chart-scroll"><svg data-xp="7" id="stopChart" viewBox="0 0 660 340" aria-label="Weight fell about 21 percent by week 36. People who kept taking it reached minus 25 percent at week 88. People who stopped drifted back to minus 10 percent."></svg></div>
     <div class="legend"><span><i style="background:var(--glow)"></i>Kept taking it</span><span><i style="background:var(--needle)"></i>Stopped at week 36</span></div>
     <p class="small" style="color:var(--dial-dim);margin-top:6px">Curve shapes smoothed. Start, week 36 and week 88 values are from the trial.</p>
   </div>
@@ -365,7 +366,7 @@ a:focus-visible{outline:2px solid var(--needle); outline-offset:2px}
 
   <div class="window">
     <div class="wlabel">Years of experience</div>
-    <div class="chart-scroll"><svg id="timeline" viewBox="0 0 700 150" aria-label="Timeline: 2005 first GLP-1 drug, 2010 liraglutide, 2017 semaglutide for diabetes, 2021 semaglutide for weight, 2022 tirzepatide, 2026 generics in India"></svg></div>
+    <div class="chart-scroll"><svg data-xp="8" id="timeline" viewBox="0 0 700 150" aria-label="Timeline: 2005 first GLP-1 drug, 2010 liraglutide, 2017 semaglutide for diabetes, 2021 semaglutide for weight, 2022 tirzepatide, 2026 generics in India"></svg></div>
   </div>
 
   <div class="india boxed">
@@ -384,7 +385,8 @@ a:focus-visible{outline:2px solid var(--needle); outline-offset:2px}
     <li><a href="https://www.ox.ac.uk/news/2026-01-08-new-study-finds-stopping-weight-loss-drugs-linked-faster-regain-ending-diet" target="_blank" rel="noopener">Weight regain after stopping weight-loss drugs, BMJ review (Oxford, Jan 2026)</a></li>
     <li><a href="https://newsroom.clevelandclinic.org/2026/03/12/what-happens-when-patients-stop-taking-glp-1-drugs-new-cleveland-clinic-study-reveals-real-world-insights" target="_blank" rel="noopener">Real-world outcomes after stopping GLP-1s (Cleveland Clinic, Mar 2026)</a></li>
     <li><a href="https://www.jci.org/articles/view/194740" target="_blank" rel="noopener">The science of safety: adverse effects of GLP-1 drugs (JCI, Feb 2026)</a></li>
-    <li><a href="https://therxindex.com/guides/glp-1-long-term-side-effects/" target="_blank" rel="noopener">GLP-1 long-term side effects evidence map, incl. FDA label change (2026)</a></li>
+    <li><a href="https://www.fda.gov/drugs/drug-safety-communications/fda-requests-removal-suicidal-behavior-and-ideation-warning-glucagon-peptide-1-receptor-agonist-glp" target="_blank" rel="noopener">FDA (2026), removal of the suicidal-thoughts warning from GLP-1 weight-loss drugs</a></li>
+    <li><a href="https://www.fda.gov/drugs/drug-safety-communications/fda-requires-safety-labeling-changes-glucagon-peptide-1-receptor-agonists-glp-1-ras-due-potential" target="_blank" rel="noopener">FDA (2026), new label warning on a rare but serious eye condition (NAION)</a></li>
     <li><a href="https://www.cnbc.com/2026/03/23/novo-nordisk-cheap-weight-loss-drugs-india-generic-ozempic-wegovy-semaglutide.html" target="_blank" rel="noopener">Generic semaglutide launches in India (CNBC, Mar 2026)</a></li>
   </ol>
 </footer>

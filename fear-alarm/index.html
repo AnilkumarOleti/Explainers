@@ -152,9 +152,10 @@ input[type=range]:focus-visible,button:focus-visible{outline:3px solid var(--amb
 .sources a{color:var(--ink-2)}
 .sources ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
 </style>
+<style data-xp-fix>@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) span.m,:root:not([data-theme="dark"]) .code b,:root:not([data-theme="dark"]) .v{color:#c12e29!important}}:root[data-theme="light"] span.m,:root[data-theme="light"] .code b,:root[data-theme="light"] .v{color:#c12e29!important}@media (max-width:560px){svg[data-xp="2"]{min-width:325px!important;max-width:none!important}svg[data-xp="2"] text[font-size="10"]{font-size:19.5px!important}svg[data-xp="2"] text[font-size="11"]{font-size:19.5px!important}svg[data-xp="3"] text[font-size="10"]{font-size:10.5px!important}:has(>svg[data-xp="2"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="2"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}}@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .err.fa .cost b,:root:not([data-theme="dark"]) #roFA{color:#895e08!important}}:root[data-theme="light"] .err.fa .cost b,:root[data-theme="light"] #roFA{color:#895e08!important}</style>
 </head>
 <body>
-<div class="wrap">
+<div role="main" class="wrap">
 
 <!-- HERO -->
 <header class="hero">
@@ -211,7 +212,7 @@ input[type=range]:focus-visible,button:focus-visible{outline:3px solid var(--amb
     </div>
 
     <div class="chart-box">
-      <svg id="chart" viewBox="0 0 640 230" width="100%" role="img" aria-label="Two overlapping curves, wind and snakes, with a movable fear threshold"></svg>
+      <svg data-xp="2" id="chart" viewBox="0 0 640 230" width="100%" role="img" aria-label="Two overlapping curves, wind and snakes, with a movable fear threshold"></svg>
     </div>
 
     <div class="controls">
@@ -241,7 +242,7 @@ input[type=range]:focus-visible,button:focus-visible{outline:3px solid var(--amb
   <h2>Two roads to the alarm</h2>
   <p>The brain sends danger signals down a fast road and a slow road at the same time. The fast one decides first. The slow one checks the work.</p>
   <div class="roads">
-    <svg viewBox="0 0 640 250" role="img" aria-label="Sensory input goes to the thalamus, then by a fast route straight to the amygdala, and by a slow route through the cortex to the amygdala. The amygdala triggers the body.">
+    <svg data-xp="3" viewBox="0 0 640 250" role="img" aria-label="Sensory input goes to the thalamus, then by a fast route straight to the amygdala, and by a slow route through the cortex to the amygdala. The amygdala triggers the body.">
       <defs>
         <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker>
         <marker id="ahR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--alarm)"/></marker>
@@ -283,7 +284,7 @@ input[type=range]:focus-visible,button:focus-visible{outline:3px solid var(--amb
   <div class="notes">
     <div class="note">
       <h3>The fast road</h3>
-      <p>A blurry sketch goes straight to the amygdala. In Joseph LeDoux’s rat studies it arrived roughly twice as fast as the cortical route. You flinch before you know why.</p>
+      <p>A blurry sketch goes straight to the amygdala. In Joseph LeDoux’s rat studies it arrived roughly twice as fast as the cortical route. You flinch before you know why. How much this short cut matters in people is still debated.</p>
     </div>
     <div class="note slow">
       <h3>The slow road</h3>
@@ -353,10 +354,11 @@ input[type=range]:focus-visible,button:focus-visible{outline:3px solid var(--amb
 <footer class="sources">
   <span class="label">Sources</span>
   <ol>
-    <li>Nesse, R. M. (2005). Natural selection and the regulation of defenses: a signal detection analysis of the smoke detector principle. <em>Evolution and Human Behavior</em>.</li>
+    <li>Nesse, R. M. (2005). <a href="https://doi.org/10.1016/j.evolhumbehav.2004.08.002">Natural selection and the regulation of defenses: a signal detection analysis of the smoke detector principle.</a> <em>Evolution and Human Behavior</em>.</li>
     <li>LeDoux, J. E. (1996). <em>The Emotional Brain</em>. Simon &amp; Schuster.</li>
-    <li>Cook, M. &amp; Mineka, S. (1989). Observational conditioning of fear to fear-relevant versus fear-irrelevant stimuli in rhesus monkeys. <em>Journal of Abnormal Psychology</em>.</li>
-    <li>Öhman, A. &amp; Mineka, S. (2001). Fears, phobias, and preparedness. <em>Psychological Review</em>.</li>
+    <li>Cook, M. &amp; Mineka, S. (1989). <a href="https://doi.org/10.1037/0021-843X.98.4.448">Observational conditioning of fear to fear-relevant versus fear-irrelevant stimuli in rhesus monkeys.</a> <em>Journal of Abnormal Psychology</em>.</li>
+    <li>Öhman, A. &amp; Mineka, S. (2001). <a href="https://doi.org/10.1037/0033-295X.108.3.483">Fears, phobias, and preparedness.</a> <em>Psychological Review</em>.</li>
+    <li>Pessoa, L. &amp; Adolphs, R. (2010). <a href="https://doi.org/10.1038/nrn2920">Emotion processing and the amygdala: from a “low road” to “many roads”.</a> <em>Nature Reviews Neuroscience</em>. The case against a simple fast road in people.</li>
   </ol>
   <p>Simulator numbers are illustrative: two bell curves and made-up costs, chosen to show the shape of the trade-off.</p>
 </footer>

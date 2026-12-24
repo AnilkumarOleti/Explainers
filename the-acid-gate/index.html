@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Acid Gate | Explainers</title>
-<meta name="description" content="The same germ is often harmless on an empty stomach and dangerous on a full one. One dial explains why: stomach acid.">
+<meta name="description" content="The same germ is less likely to infect you on an empty stomach than on a full one. One dial explains why: stomach acid.">
 <link rel="canonical" href="https://anilkumaroleti.github.io/Explainers/the-acid-gate/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Explainers">
 <meta property="og:title" content="The Acid Gate">
-<meta property="og:description" content="The same germ is often harmless on an empty stomach and dangerous on a full one. One dial explains why: stomach acid.">
+<meta property="og:description" content="The same germ is less likely to infect you on an empty stomach than on a full one. One dial explains why: stomach acid.">
 <meta property="og:url" content="https://anilkumaroleti.github.io/Explainers/the-acid-gate/">
 <meta property="og:image" content="https://anilkumaroleti.github.io/Explainers/the-acid-gate/card.jpg">
 <meta property="og:image:width" content="1200">
@@ -24,36 +24,36 @@
    Type: Spectral (display serif) · Hanken Grotesque (body) · IBM Plex Mono (data). */
 :root{
   --bg:#f5f6f3; --surface:#ffffff; --surface-2:#eef0ec;
-  --ink:#171a1d; --fg:#171a1d; --muted:#5c636b; --faint:#8b929a;
+  --ink:#171a1d; --fg:#171a1d; --muted:#5c636b; --faint:#656c74;
   --line:#daded9; --line-strong:#c3c9c2;
   --accent:#27496b; --accent-soft:#e4ebf2;
   /* pH universal-indicator ramp (scoped to pH scales only) */
-  --ph1:#cf3b2e; --ph2:#e06a2d; --ph3:#e7a233; --ph4:#d8c23a;
+  --ph1:#ad3126; --ph2:#e06a2d; --ph3:#e7a233; --ph4:#d8c23a;
   --ph5:#9bbf45; --ph6:#4ba368; --ph7:#2f9d86;
   /* infection-risk pair (scoped to verdicts only) */
-  --safe:#2f8f67; --warn:#c88a23; --danger:#c23a33;
+  --safe:#2f8f67; --warn:#c88a23; --danger:#be3932;
   --shadow:0 1px 2px rgba(20,24,28,.05),0 6px 22px rgba(20,24,28,.07);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#101216; --surface:#191c22; --surface-2:#21252c;
-  --ink:#ecebe6; --fg:#ecebe6; --muted:#9aa1a9; --faint:#6a717a;
+  --ink:#ecebe6; --fg:#ecebe6; --muted:#9aa1a9; --faint:#878e97;
   --line:#2a2e36; --line-strong:#3a3f49;
   --accent:#7aa6d0; --accent-soft:#1d2a38;
-  --ph1:#e2544a; --ph2:#ec7f41; --ph3:#edb24c; --ph4:#dccb50;
+  --ph1:#e5645b; --ph2:#ec7f41; --ph3:#edb24c; --ph4:#dccb50;
   --ph5:#a7cb55; --ph6:#5cb87d; --ph7:#43b39b;
-  --safe:#51b487; --warn:#d6a43f; --danger:#e2574f;
+  --safe:#51b487; --warn:#d6a43f; --danger:#e56861;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.4);
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
   --bg:#101216; --surface:#191c22; --surface-2:#21252c;
-  --ink:#ecebe6; --fg:#ecebe6; --muted:#9aa1a9; --faint:#6a717a;
+  --ink:#ecebe6; --fg:#ecebe6; --muted:#9aa1a9; --faint:#878e97;
   --line:#2a2e36; --line-strong:#3a3f49;
   --accent:#7aa6d0; --accent-soft:#1d2a38;
-  --ph1:#e2544a; --ph2:#ec7f41; --ph3:#edb24c; --ph4:#dccb50;
+  --ph1:#e5645b; --ph2:#ec7f41; --ph3:#edb24c; --ph4:#dccb50;
   --ph5:#a7cb55; --ph6:#5cb87d; --ph7:#43b39b;
-  --safe:#51b487; --warn:#d6a43f; --danger:#e2574f;
+  --safe:#51b487; --warn:#d6a43f; --danger:#e56861;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.4);
   color-scheme:dark;
 }
@@ -185,16 +185,17 @@ footer{padding-block:34px 60px; color:var(--faint); font-size:.82rem; border-top
 
 .killable{transition:opacity .9s ease, transform .9s ease}
 </style>
+<style data-xp-fix>@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .tag.sens{color:#336e46!important}}:root[data-theme="light"] .tag.sens{color:#336e46!important}@media (max-width:560px){svg[data-xp="1"] text[font-size="9"]{font-size:11.5px!important}}input[type="range"]{min-height:24px}</style>
 </head>
 <body>
 <button class="ttoggle" id="themeBtn" title="Toggle light / dark" aria-label="Toggle light and dark theme">◐</button>
 
-<div class="wrap">
+<div role="main" class="wrap">
 
   <header class="hero">
     <p class="kicker">Gut &amp; health · field note</p>
     <h1>Whether a germ makes you sick can come down to <em>what else is in your stomach.</em></h1>
-    <p class="lede">The same mouthful of bacteria is often harmless on an empty stomach and dangerous on a full one. One dial explains why: acid.</p>
+    <p class="lede">The same mouthful of bacteria is less likely to make you ill on an empty stomach than on a full one. One dial explains why: acid.</p>
   </header>
 
   <!-- 01 the moat -->
@@ -216,10 +217,10 @@ footer{padding-block:34px 60px; color:var(--faint); font-size:.82rem; border-top
     <h3>1 · It buffers the acid</h3>
     <p>Food — especially protein — soaks up hydrogen ions. A typical meal pushes gastric pH from around 2 up to <strong>4–5 within minutes</strong>, and a large protein-rich meal can briefly take it near neutral. The stomach claws its way back down over the next two to four hours as it keeps secreting acid, but during that window the barrier is far weaker. A germ swallowed with lunch meets a very different stomach than one swallowed before breakfast.</p>
     <h3>2 · It physically shields the germs</h3>
-    <p>This one is easy to miss. Bacteria tucked inside a crumb of ground beef or a droplet of milk fat are not floating freely in acid — they sit in a <span class="hl">micro-pocket</span> that the acid penetrates slowly. In lab tests, <em class="sci">Salmonella</em> that was wiped out in acid alone survived pH 2.5 when it was riding on ground beef or inside egg white. Fat and solid protein are the best shields; watery food is the worst.</p>
+    <p>This one is easy to miss. Bacteria tucked inside a crumb of ground beef or a droplet of milk fat are not floating freely in acid — they sit in a <span class="hl">micro-pocket</span> that the acid penetrates slowly. In lab tests, <em class="sci">Salmonella</em> that was wiped out in acid alone survived pH 2.5 when it was riding on ground beef or inside egg white. Solid food protects them, and it need not be fatty: egg white is nearly all protein and water.</p>
     <div class="callout">
       <span class="lab mono">WHY IT MATTERS</span>
-      This is why fatty, protein-rich foods — undercooked meat, dairy, eggs, peanut-based sauces — are such efficient vehicles for food poisoning. They don't just carry the germs; they <strong>escort them past the acid</strong>, raising the pH and hiding the cells at the same time.
+      This is why solid, protein-rich foods — undercooked meat, dairy, eggs, peanut-based sauces — are such efficient vehicles for food poisoning. They don't just carry the germs; they <strong>escort them past the acid</strong>, raising the pH and hiding the cells at the same time.
     </div>
   </section>
 
@@ -259,7 +260,7 @@ footer{padding-block:34px 60px; color:var(--faint); font-size:.82rem; border-top
 
         <div class="stage">
           <div class="stomach-box">
-            <svg id="svg" viewBox="0 0 300 300" role="img" aria-labelledby="svgt">
+            <svg data-xp="1" id="svg" viewBox="0 0 300 300" role="img" aria-labelledby="svgt">
               <title id="svgt">A stomach cross-section; swallowed cells enter from the top, acid kills a fraction, survivors fall into the gut tray below.</title>
             </svg>
           </div>
@@ -324,7 +325,7 @@ footer{padding-block:34px 60px; color:var(--faint); font-size:.82rem; border-top
     <p class="eyebrow"><b>06</b> &nbsp;The model to keep</p>
     <h2>One picture for all of it</h2>
     <p>Hold onto the gate. The stomach is a checkpoint whose strength is set by a single dial — pH — and a meal turns that dial down while also smuggling germs through in its pockets. Whether you get sick is a race between how many cells you swallowed and how many the acid can kill before they reach the gut.</p>
-    <p>That one image ties together a surprising spread of everyday facts: why food poisoning so often follows a big fatty meal rather than a glass of water, why acid-reflux medication carries a small infection risk, why cholera spreads explosively through drinking water that dilutes stomach acid, and why a dozen <em class="sci">E. coli</em> O157 from an undercooked burger can do what a million harmless gut bacteria never would.</p>
+    <p>That one image ties together a surprising spread of everyday facts: why food poisoning so often follows a meal rather than a glass of water, why acid-reflux medication carries a small infection risk, why cholera takes hold more easily when something has already neutralised the acid, and why a dozen <em class="sci">E. coli</em> O157 from an undercooked burger can do what a million harmless gut bacteria never would.</p>
     <div class="callout">
       <span class="lab mono">THE ONE LINE</span>
       A full or neutralised stomach is a lowered drawbridge. The same germs that your acid would have turned away on an empty stomach walk straight through.
@@ -335,11 +336,11 @@ footer{padding-block:34px 60px; color:var(--faint); font-size:.82rem; border-top
   <section class="reveal sources">
     <p class="eyebrow">References</p>
     <ol>
-      <li>Abuaita &amp; Withey (2009), <em>Infection and Immunity</em> — summarises volunteer data showing the cholera infectious dose fell from ~10⁸ to ~10⁴ cells when 2 g sodium bicarbonate was given with the inoculum.</li>
-      <li>Waterman &amp; Small (1998), <em>Applied and Environmental Microbiology</em> — acid-sensitive enteric pathogens, including <em>Salmonella</em>, survive pH 2.5 when inoculated onto solid food (ground beef, egg white).</li>
-      <li>Blaser &amp; Newman (1982), <em>Reviews of Infectious Diseases</em> — gastric acid as a barrier and the role of inoculum size / food in <em>Salmonella</em> infection.</li>
-      <li>Smith (2003), <em>Journal of Applied Microbiology</em> — review of the gastric acid barrier and host susceptibility to enteric infection.</li>
-      <li>Bavishi &amp; DuPont (2011), <em>Alimentary Pharmacology &amp; Therapeutics</em> — proton-pump inhibitors and increased risk of enteric infections.</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/19564378/">Abuaita &amp; Withey (2009)</a>, <em>Infection and Immunity</em> — summarises volunteer data showing the cholera infectious dose fell from ~10⁸ to ~10⁴ cells when 2 g sodium bicarbonate was given with the inoculum.</li>
+      <li><a href="https://doi.org/10.1128/AEM.64.10.3882-3886.1998">Waterman &amp; Small (1998)</a>, <em>Applied and Environmental Microbiology</em> — acid-sensitive enteric pathogens, including <em>Salmonella</em>, survive pH 2.5 when inoculated onto solid food (ground beef, egg white).</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/6760337/">Blaser &amp; Newman (1982)</a>, <em>Reviews of Infectious Diseases</em> — gastric acid as a barrier and the role of inoculum size / food in <em>Salmonella</em> infection.</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/12870767/">Smith (2003)</a>, <em>Journal of Food Protection</em> — review of the gastric acid barrier and host susceptibility to enteric infection.</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/21999643/">Bavishi &amp; DuPont (2011)</a>, <em>Alimentary Pharmacology &amp; Therapeutics</em> — proton-pump inhibitors and increased risk of enteric infections.</li>
       <li>Human volunteer challenge-model reports for <em>V. cholerae</em> (e.g. challenge dose studies using 1.33% bicarbonate buffer to neutralise gastric acid before inoculation).</li>
     </ol>
   </section>

@@ -183,9 +183,11 @@ footer{color:var(--ink-2);font-size:.9rem;border-top:1px solid var(--rule);paddi
 }
 @media (prefers-reduced-motion:reduce){ .r,.views svg{transition:none} }
 </style>
+<style data-xp>.xp-src{list-style:disc;margin:0;padding:0 0 0 20px}.xp-src li{margin:0 0 8px;padding:0;max-width:none;color:inherit}.xp-src a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="1"] text.lbl.lbl-frontal:not([font-size]):not([style*="font-size"]){font-size:15.5px!important}svg[data-xp="1"] text.lbl.lbl-parietal:not([font-size]):not([style*="font-size"]){font-size:15.5px!important}svg[data-xp="1"] text.lbl.lbl-temporal:not([font-size]):not([style*="font-size"]){font-size:15.5px!important}svg[data-xp="1"] text.lbl.sm.lbl-occipital:not([font-size]):not([style*="font-size"]){font-size:15.5px!important}svg[data-xp="1"] text.lbl.lbl-cerebellum:not([font-size]):not([style*="font-size"]){font-size:15.5px!important}svg[data-xp="1"] text.lbl:not([font-size]):not([style*="font-size"]){font-size:15.5px!important}}</style>
 </head>
 <body>
-<div class="page">
+<div role="main" class="page">
 
   <header class="mast">
     <p class="mono">Plate 1 &middot; Human brain, seen from the left</p>
@@ -204,7 +206,7 @@ footer{color:var(--ink-2);font-size:.9rem;border-top:1px solid var(--rule);paddi
 
       <div class="views">
         <!-- lateral view -->
-        <svg class="brain" id="svg-lat" viewBox="0 0 520 430" role="img" aria-label="Side view of the brain showing the four lobes, the cerebellum and the brainstem">
+        <svg data-xp="1" class="brain" id="svg-lat" viewBox="0 0 520 430" role="img" aria-label="Side view of the brain showing the four lobes, the cerebellum and the brainstem">
           <defs>
             <clipPath id="cp-cer"><path d="M52 205C40 150 80 80 160 52C230 28 320 30 380 60C440 90 478 150 470 205C466 240 452 262 432 270C400 282 370 296 330 306C290 318 230 328 180 316C150 308 128 290 132 262C133 252 138 246 140 244C110 246 66 236 52 205Z"/></clipPath>
             <clipPath id="cp-cbl"><path d="M330 298C352 282 420 266 448 280C472 294 464 342 426 358C386 374 336 362 322 336C315 320 320 306 330 298Z"/></clipPath>
@@ -321,7 +323,7 @@ footer{color:var(--ink-2);font-size:.9rem;border-top:1px solid var(--rule);paddi
       <p class="job" id="p-job">Plans, decides, and stops you acting on your first impulse.</p>
       <div class="fact">
         <span class="mono">Worth remembering</span>
-        <p id="p-fact">In 1848 an iron rod went through railway foreman Phineas Gage&rsquo;s frontal lobe. He lived, walked and talked, but his personality changed so much that friends said he was &ldquo;no longer Gage&rdquo;. This lobe is also the last to finish developing, in your mid-20s.</p>
+        <p id="p-fact">In 1848 an iron rod went through railway foreman Phineas Gage&rsquo;s frontal lobe. He lived, walked and talked, but his personality changed so much that friends said he was &ldquo;no longer Gage&rdquo;. Later he held down work as a stagecoach driver in Chile, so he may have recovered more than the legend says. This lobe is also the last to finish developing, in your mid-20s.</p>
       </div>
       <a href="#r-frontal" id="p-link">See the full entry</a>
       <p class="hint">Tap any part of the brain, or switch to <b>Inside</b> to see what sits under the surface.</p>
@@ -376,7 +378,7 @@ footer{color:var(--ink-2);font-size:.9rem;border-top:1px solid var(--rule);paddi
         <h3>Frontal lobe</h3>
         <p class="job">Plans, decides, and stops you acting on your first impulse.</p>
         <ul class="does"><li>Planning and judgement</li><li>Voluntary movement</li><li>Speaking</li></ul>
-        <div class="fact"><span class="mono">Worth remembering</span><p>In 1848 an iron rod went through railway foreman Phineas Gage&rsquo;s frontal lobe. He lived, walked and talked, but his personality changed so much that friends said he was &ldquo;no longer Gage&rdquo;. This lobe is also the last to finish developing, in your mid-20s.</p></div>
+        <div class="fact"><span class="mono">Worth remembering</span><p>In 1848 an iron rod went through railway foreman Phineas Gage&rsquo;s frontal lobe. He lived, walked and talked, but his personality changed so much that friends said he was &ldquo;no longer Gage&rdquo;. Later he held down work as a stagecoach driver in Chile, so he may have recovered more than the legend says. This lobe is also the last to finish developing, in your mid-20s.</p></div>
       </div>
     </article>
 
@@ -484,7 +486,7 @@ footer{color:var(--ink-2);font-size:.9rem;border-top:1px solid var(--rule);paddi
         <h3>Hippocampus <small>Greek for &ldquo;seahorse&rdquo;</small></h3>
         <p class="job">Saves new memories and keeps your mental map of places.</p>
         <ul class="does"><li>Forming new memories</li><li>Finding your way</li><li>Filing the day&rsquo;s memories during sleep</li></ul>
-        <div class="fact"><span class="mono">Worth remembering</span><p>In 1953 surgeons removed most of Henry Molaison&rsquo;s hippocampus on both sides. For the next 55 years he could not form a new memory. And London taxi drivers, who memorise about 25,000 streets, have a larger rear hippocampus that grows with years on the job.</p></div>
+        <div class="fact"><span class="mono">Worth remembering</span><p>In 1953 surgeons removed most of Henry Molaison&rsquo;s hippocampus on both sides. For the next 55 years he formed almost no new lasting memories of facts or events, yet he could still learn new skills with his hands. And London taxi drivers, who memorise about 25,000 streets, have a larger rear hippocampus that grows with years on the job.</p></div>
       </div>
     </article>
 
@@ -571,6 +573,7 @@ footer{color:var(--ink-2);font-size:.9rem;border-top:1px solid var(--rule);paddi
   });
 })();
 </script>
+<section data-sources aria-labelledby="xp-src" style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;padding:40px 20px 0;margin:0;position:relative;z-index:1;color:inherit;text-align:left"><div style="max-width:680px;margin:0 auto;font:400 15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><h2 id="xp-src" style="font:600 18px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;margin:0 0 10px;color:inherit">Sources</h2><ul class="xp-src"><li><a href="https://doi.org/10.1002/cne.21974" rel="noopener">Azevedo et al. (2009), Equal numbers of neuronal and nonneuronal cells</a>: 86 billion nerve cells, and how many sit in the cerebellum</li><li><a href="https://doi.org/10.1136/jnnp.20.1.11" rel="noopener">Scoville &amp; Milner (1957), Loss of recent memory after bilateral hippocampal lesions</a>: Henry Molaison</li><li><a href="https://doi.org/10.1038/nrn726" rel="noopener">Corkin (2002), What's new with the amnesic patient H.M.?</a>: what he could still learn</li><li><a href="https://doi.org/10.1080/09602011003760527" rel="noopener">Macmillan &amp; Lena (2010), Rehabilitating Phineas Gage</a>: his later life in Chile</li><li><a href="https://doi.org/10.1073/pnas.070039597" rel="noopener">Maguire et al. (2000), Navigation-related structural change in the hippocampi of taxi drivers</a></li><li><a href="https://doi.org/10.1016/j.cub.2010.11.042" rel="noopener">Feinstein et al. (2011), The human amygdala and the induction and experience of fear</a></li></ul></div></section>
 <div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
 </body>
 </html>

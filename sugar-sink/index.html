@@ -27,7 +27,7 @@
   --ink:#1B2226;
   --muted:#5B676B;
   --line:#C9CFCB;
-  --muscle:#B93A28;
+  --muscle:#aa3525;
   --muscle-soft:#F2D9D2;
   --fiber:#DDB3A8;
   --sugar:#D99511;
@@ -43,14 +43,14 @@
   :root:not([data-theme="light"]){
     color-scheme:dark;
     --ground:#141A1C;--panel:#1C2427;--ink:#E6EAE6;--muted:#9AA7AA;--line:#33403F;
-    --muscle:#E4674F;--muscle-soft:#3A2622;--fiber:#5C3A33;--sugar:#EDB23B;--sugar-ink:#F3CD7E;
+    --muscle:#e8806c;--muscle-soft:#3A2622;--fiber:#5C3A33;--sugar:#EDB23B;--sugar-ink:#F3CD7E;
     --steel:#6EAACB;--blood:#2A2022;--ok:#5DBB8F;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
   --ground:#141A1C;--panel:#1C2427;--ink:#E6EAE6;--muted:#9AA7AA;--line:#33403F;
-  --muscle:#E4674F;--muscle-soft:#3A2622;--fiber:#5C3A33;--sugar:#EDB23B;--sugar-ink:#F3CD7E;
+  --muscle:#e8806c;--muscle-soft:#3A2622;--fiber:#5C3A33;--sugar:#EDB23B;--sugar-ink:#F3CD7E;
   --steel:#6EAACB;--blood:#2A2022;--ok:#5DBB8F;
 }
 *{box-sizing:border-box}
@@ -140,9 +140,11 @@ footer a{color:var(--steel)}
 .scroll-x{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<style data-xp>.xp-src{list-style:disc;margin:0;padding:0 0 0 20px}.xp-src li{margin:0 0 8px;padding:0;max-width:none;color:inherit}.xp-src a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="1"]{min-width:513px!important;max-width:none!important}svg[data-xp="1"] text.lbl:not([font-size]):not([style*="font-size"]){font-size:13.5px!important}svg[data-xp="1"] text.lbl[font-size="11"]{font-size:13.5px!important}svg[data-xp="2"] text.lbl:not([font-size]):not([style*="font-size"]){font-size:22px!important}svg[data-xp="3"] text.lbl:not([font-size]):not([style*="font-size"]){font-size:24px!important}svg[data-xp="5"]{min-width:337px!important;max-width:none!important}svg[data-xp="5"] text:not([class]):not([font-size]):not([style*="font-size"]){font-size:20px!important}svg[data-xp="5"] text.lbl[font-size="11"]{font-size:20px!important}:has(>svg[data-xp="1"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="1"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}:has(>svg[data-xp="5"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="5"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}}input[type="range"]{min-height:24px}</style>
 </head>
 <body>
-<div class="wrap">
+<div role="main" class="wrap">
 
 <header class="hero">
   <span class="eyebrow">Strength training &amp; blood sugar</span>
@@ -150,7 +152,7 @@ footer a{color:var(--steel)}
   <p class="lede">High HbA1c means sugar is staying in your blood too long. Muscle is the main place that sugar is meant to go. Lifting weights opens that place up and makes it bigger.</p>
   <div class="fig">
     <div class="scroll-x">
-    <svg viewBox="0 0 680 270" role="img" aria-label="Diagram: sugar cleared from the blood flows mostly into muscle, about 80 percent, with about 20 percent going everywhere else.">
+    <svg data-xp="1" viewBox="0 0 680 270" role="img" aria-label="Diagram: sugar cleared from the blood flows mostly into muscle, about 80 percent, with about 20 percent going everywhere else.">
       <defs>
         <pattern id="stri" width="10" height="10" patternUnits="userSpaceOnUse">
           <rect width="10" height="10" fill="var(--muscle)"/>
@@ -175,7 +177,7 @@ footer a{color:var(--steel)}
       <text x="534" y="264" class="lbl" font-size="11">EVERYTHING ELSE</text>
     </svg>
     </div>
-    <p class="cap">When insulin is doing its job, <b>about 4 of every 5 grams</b> of sugar it pulls out of the blood go into muscle. Muscle is the biggest drain in the body.</p>
+    <p class="cap">In lab tests that hold insulin high, <b>about 4 of every 5 grams</b> of sugar leaving the blood go into muscle. After an ordinary meal the liver and other tissues take a bigger share and muscle takes less. Muscle is still the biggest drain that insulin opens.</p>
   </div>
 </header>
 
@@ -220,7 +222,7 @@ footer a{color:var(--steel)}
       <button type="button" id="m-lift" aria-pressed="false">Lifting weights</button>
     </div>
     <div class="scroll-x">
-    <svg viewBox="0 0 640 320" class="sim resist" id="sim" role="img" aria-label="Animation of sugar cubes in the blood passing through doors into a muscle cell.">
+    <svg data-xp="2" viewBox="0 0 640 320" class="sim resist" id="sim" role="img" aria-label="Animation of sugar cubes in the blood passing through doors into a muscle cell.">
       <rect x="0" y="0" width="300" height="320" fill="var(--blood)"/>
       <text x="14" y="24" class="lbl">BLOOD</text>
       <rect x="316" y="0" width="324" height="320" fill="var(--muscle-soft)"/>
@@ -276,7 +278,7 @@ footer a{color:var(--steel)}
       <button type="button" id="w3" aria-pressed="true">3 times a week</button>
     </div>
     <div class="scroll-x">
-    <svg viewBox="0 0 700 230" id="week" role="img" aria-label="Chart of extra sugar uptake over one week after strength sessions.">
+    <svg data-xp="3" viewBox="0 0 700 230" id="week" role="img" aria-label="Chart of extra sugar uptake over one week after strength sessions.">
       <line x1="40" y1="180" x2="684" y2="180" stroke="var(--line)" stroke-width="1.5"/>
       <g id="dayLines"></g>
       <path id="boostArea" fill="var(--muscle)" opacity=".22"/>
@@ -334,7 +336,7 @@ footer a{color:var(--steel)}
   </div>
   <div class="fig">
     <div class="scroll-x">
-    <svg viewBox="0 0 680 150" role="img" aria-label="HbA1c scale from 5 to 10 percent with an example drop from 7.5 to about 6.9.">
+    <svg data-xp="5" viewBox="0 0 680 150" role="img" aria-label="HbA1c scale from 5 to 10 percent with an example drop from 7.5 to about 6.9.">
       <!-- scale 5..10 -> 40..640 : 120 per point -->
       <rect x="40" y="70" width="84" height="18" fill="var(--ok)" opacity=".55"/>
       <rect x="124" y="70" width="96" height="18" fill="var(--sugar)" opacity=".7"/>
@@ -565,6 +567,7 @@ footer a{color:var(--steel)}
   drawWeek(true);
 })();
 </script>
+<section data-sources aria-labelledby="xp-src" style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;padding:40px 20px 0;margin:0;position:relative;z-index:1;color:inherit;text-align:left"><div style="max-width:680px;margin:0 auto;font:400 15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><h2 id="xp-src" style="font:600 18px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;margin:0 0 10px;color:inherit">More sources</h2><ul class="xp-src"><li><a href="https://doi.org/10.2337/diab.30.12.1000" rel="noopener">DeFronzo et al. (1981), The effect of insulin on the disposal of intravenous glucose</a>: the lab tests behind the 80%</li><li><a href="https://doi.org/10.3945/an.112.002089" rel="noopener">Moore et al. (2012), Regulation of hepatic glucose uptake and storage in vivo</a>: the liver's share after a meal</li><li><a href="https://doi.org/10.1038/sj.ijo.802219" rel="noopener">Yajnik et al. (2003), Neonatal anthropometry: the thin-fat Indian baby</a></li><li><a href="https://doi.org/10.1007/s40279-022-01649-4" rel="noopener">Buffey et al. (2022), Interrupting prolonged sitting with standing and light walking</a>: short walks and blood sugar</li></ul></div></section>
 <div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
 </body>
 </html>

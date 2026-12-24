@@ -440,8 +440,10 @@ table.stack td::before{content:attr(data-l);font-weight:700;font-size:14px}
 @media(max-width:760px){.foot .cols{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
+<style data-xp-fix>.xp-skip{position:fixed;left:12px;top:-80px;z-index:9999;padding:12px 16px;border-radius:0 0 8px 8px;background:#111;color:#fff;font:600 16px/1.2 system-ui,sans-serif;text-decoration:none}.xp-skip:focus{top:0;outline:3px solid #fff;outline-offset:-5px}</style>
 </head>
 <body>
+<a class="xp-skip" href="#picture">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
 <pattern id="hatchShade" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" class="f-snow"/><line x1="1" y1="0" x2="1" y2="7" class="s-shade" stroke-width="2.6"/></pattern>
@@ -475,13 +477,14 @@ table.stack td::before{content:attr(data-l);font-weight:700;font-size:14px}
 <a href="#picture">The picture</a><a href="#partners">The partners</a><a href="#teach">How they'd teach it</a><a href="#timeline">Timeline</a><a href="#snow">Wet snow</a><a href="#hill">A long hill</a><a href="#rocks">Miss the rocks</a><a href="#pusher">Who's pushing</a><a href="#mistakes">Mistakes</a><a href="#quiz">Quiz</a><a href="#card">One index card</a>
 </div></nav>
 
+<main id="xp-main" style="display:contents">
 <section class="band" id="picture"><div class="wrap">
 <h2>Their whole philosophy is one picture</h2>
 <blockquote class="bigquote">“The important thing is finding wet snow and a really long hill.”<cite>Warren Buffett, on life; the line that gave Alice Schroeder's 2008 biography its title, <i>The Snowball</i></cite></blockquote>
 <div class="keys">
-<div class="key"><span class="who"><i>W</i>Warren's half</span><h4>Wet snow</h4><p>Roll things that keep growing on their own: wonderful businesses, good habits, honest partners, knowledge. Dry snow, like a dying business or a lazy habit, won't stick however hard you push.</p></div>
-<div class="key"><span class="who"><i>W</i>Warren's half</span><h4>A really long hill</h4><p>Start early and stay on the hill. Each year adds snow to all the snow before it, so growth looks dull for decades and enormous at the end.</p></div>
-<div class="key"><span class="who c"><i>C</i>Charlie's half</span><h4>Miss the rocks</h4><p>A snowball that hits a rock starts again from a handful. Charlie's specialty was spotting rocks: debt, envy, fraud, folly, and anything you don't understand.</p></div>
+<div class="key"><span class="who"><i>W</i>Warren's half</span><h4 aria-level="3">Wet snow</h4><p>Roll things that keep growing on their own: wonderful businesses, good habits, honest partners, knowledge. Dry snow, like a dying business or a lazy habit, won't stick however hard you push.</p></div>
+<div class="key"><span class="who"><i>W</i>Warren's half</span><h4 aria-level="3">A really long hill</h4><p>Start early and stay on the hill. Each year adds snow to all the snow before it, so growth looks dull for decades and enormous at the end.</p></div>
+<div class="key"><span class="who c"><i>C</i>Charlie's half</span><h4 aria-level="3">Miss the rocks</h4><p>A snowball that hits a rock starts again from a handful. Charlie's specialty was spotting rocks: debt, envy, fraud, folly, and anything you don't understand.</p></div>
 </div>
 <p class="dek">Try it in the picture above: switch Charlie's steering off and roll again. The rest of this almanac takes each part of the picture in turn.</p>
 </div></section>
@@ -620,7 +623,7 @@ table.stack td::before{content:attr(data-l);font-weight:700;font-size:14px}
 <li data-y="2016" data-w="b"><span class="yr">2016</span><span class="who b"><i>&amp;</i></span><span>Berkshire starts buying Apple.</span></li>
 <li data-y="2023" data-w="c"><span class="yr">2023</span><span class="who c"><i>C</i></span><span>Charlie dies on 28 November, a month short of his 100th birthday.</span></li>
 <li data-y="2024" data-w="w"><span class="yr">2024</span><span class="who"><i>W</i></span><span>Warren's annual letter opens by calling Charlie the architect of Berkshire.</span></li>
-<li data-y="2026" data-w="w"><span class="yr">2026</span><span class="who"><i>W</i></span><span>Greg Abel takes over as CEO on 1 January. In November, Warren, 96, gives about $5.5 billion more to his family's foundations.</span></li>
+<li data-y="2026" data-w="w"><span class="yr">2026</span><span class="who"><i>W</i></span><span>Greg Abel takes over as CEO on 1 January. In November, Warren, 96, gives about $5.4 billion more to his family's foundations.</span></li>
 </ol>
 </div></section>
 
@@ -1037,13 +1040,13 @@ table.stack td::before{content:attr(data-l);font-weight:700;font-size:14px}
 <div class="pic"><div class="frame">
 <div class="lat" id="lat"><svg class="edges" id="latEdges" aria-hidden="true"></svg>
 <div class="discs" id="discs">
-<div class="disc"><h5>Math</h5><div class="chips"><button class="chip" type="button" data-m="compound">Compound interest</button><button class="chip" type="button" data-m="odds">Probability trees</button><button class="chip" type="button" data-m="invert">Inversion</button></div></div>
-<div class="disc"><h5>Physics and engineering</h5><div class="chips"><button class="chip" type="button" data-m="critical">Critical mass</button><button class="chip" type="button" data-m="backup">Backups and safety margins</button><button class="chip" type="button" data-m="breakpoint">Breakpoints</button></div></div>
-<div class="disc"><h5>Biology</h5><div class="chips"><button class="chip" type="button" data-m="selection">Natural selection</button><button class="chip" type="button" data-m="niche">Niches</button></div></div>
-<div class="disc"><h5>Psychology</h5><div class="chips"><button class="chip" type="button" data-m="incent">Incentives</button><button class="chip" type="button" data-m="social">Social proof</button><button class="chip" type="button" data-m="check">The misjudgment checklist</button></div></div>
-<div class="disc"><h5>Economics</h5><div class="chips"><button class="chip" type="button" data-m="opp">Opportunity cost</button><button class="chip" type="button" data-m="scale">Scale advantages</button><button class="chip" type="button" data-m="compar">Comparative advantage</button><button class="chip" type="button" data-m="commons">Tragedy of the commons</button></div></div>
-<div class="disc"><h5>Accounting</h5><div class="chips"><button class="chip" type="button" data-m="ledger">Double-entry bookkeeping</button><button class="chip" type="button" data-m="deprec">Depreciation is real</button></div></div>
-<div class="disc"><h5>Statistics</h5><div class="chips"><button class="chip" type="button" data-m="regress">Regression to the mean</button><button class="chip" type="button" data-m="base">Base rates</button></div></div>
+<div class="disc"><h5 aria-level="4">Math</h5><div class="chips"><button class="chip" type="button" data-m="compound">Compound interest</button><button class="chip" type="button" data-m="odds">Probability trees</button><button class="chip" type="button" data-m="invert">Inversion</button></div></div>
+<div class="disc"><h5 aria-level="4">Physics and engineering</h5><div class="chips"><button class="chip" type="button" data-m="critical">Critical mass</button><button class="chip" type="button" data-m="backup">Backups and safety margins</button><button class="chip" type="button" data-m="breakpoint">Breakpoints</button></div></div>
+<div class="disc"><h5 aria-level="4">Biology</h5><div class="chips"><button class="chip" type="button" data-m="selection">Natural selection</button><button class="chip" type="button" data-m="niche">Niches</button></div></div>
+<div class="disc"><h5 aria-level="4">Psychology</h5><div class="chips"><button class="chip" type="button" data-m="incent">Incentives</button><button class="chip" type="button" data-m="social">Social proof</button><button class="chip" type="button" data-m="check">The misjudgment checklist</button></div></div>
+<div class="disc"><h5 aria-level="4">Economics</h5><div class="chips"><button class="chip" type="button" data-m="opp">Opportunity cost</button><button class="chip" type="button" data-m="scale">Scale advantages</button><button class="chip" type="button" data-m="compar">Comparative advantage</button><button class="chip" type="button" data-m="commons">Tragedy of the commons</button></div></div>
+<div class="disc"><h5 aria-level="4">Accounting</h5><div class="chips"><button class="chip" type="button" data-m="ledger">Double-entry bookkeeping</button><button class="chip" type="button" data-m="deprec">Depreciation is real</button></div></div>
+<div class="disc"><h5 aria-level="4">Statistics</h5><div class="chips"><button class="chip" type="button" data-m="regress">Regression to the mean</button><button class="chip" type="button" data-m="base">Base rates</button></div></div>
 </div></div>
 <div class="hammer" role="group" aria-label="Man with a hammer"><b>Only know one field?</b><button class="btn ghost" type="button" data-h="Economics" aria-pressed="false">Only economics</button><button class="btn ghost" type="button" data-h="Psychology" aria-pressed="false">Only psychology</button><button class="btn ghost" type="button" data-h="Math" aria-pressed="false">Only math</button><button class="btn ghost" type="button" data-h="" aria-pressed="true">All of them</button></div>
 <div class="latinfo" id="latInfo" aria-live="polite"><h4>Pick any model</h4><p>The lines show which ideas lean on each other. Charlie's point was the connections: one model checks another.</p></div>
@@ -1212,7 +1215,7 @@ table.stack td::before{content:attr(data-l);font-weight:700;font-size:14px}
 <p class="cap">A toy, not a statistic: one straw in fifty is extra long.</p></div>
 <div class="story"><span class="who"><i>W</i>Warren's story</span>
 <p>Warren calls being born in 1930 in America, healthy, white and male, when all of those mattered enormously, winning the ovarian lottery. His sisters, he notes, were just as able and had far fewer chances. So the money is going back. He co-founded the Giving Pledge in 2010, and his own pledge is the line below.</p>
-<p>In his November 2026 Thanksgiving letter, at 96, he gave about $5.5 billion more to four family foundations, said all his Berkshire shares will go to them, and wrote that kindness compounds faster than anything he and Charlie ever bought.</p>
+<p>In his November 2026 Thanksgiving letter, at 96, he gave about $5.4 billion more to four family foundations, said all his Berkshire shares will go to them, and wrote that kindness compounds faster than anything he and Charlie ever bought.</p>
 <p>His measure of a life is love: by his age, he says, success is whether the people you'd like to love you actually do. In his 2025 letter he urged readers to give the person who cleans the office the same respect as the person who runs it.</p></div>
 <div class="flip"><h4><span class="who c" style="margin:0"><i>C</i></span>Flip it: how to waste a fortune, and a life</h4>
 <ul><li>Believe you earned all of your luck.</li>
@@ -1305,6 +1308,7 @@ table.stack td::before{content:attr(data-l);font-weight:700;font-size:14px}
 </div>
 </div></section>
 
+</main>
 <footer class="foot band"><div class="wrap">
 <h2>Sources and small print</h2>
 <div class="cols">

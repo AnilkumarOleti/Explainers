@@ -139,9 +139,11 @@
     p{font-size:18px}
   }
 </style>
+<style data-xp>.xp-src{list-style:disc;margin:0;padding:0 0 0 20px}.xp-src li{margin:0 0 8px;padding:0;max-width:none;color:inherit}.xp-src a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style>
+<style data-xp-fix>@media (max-width:560px){svg[data-xp="1"] text.svgtext[font-size="15"]{font-size:24px!important}svg[data-xp="1"] text[font-size="22"]{font-size:24px!important}svg[data-xp="1"] text.svgtext[font-size="13"]{font-size:24px!important}svg[data-xp="1"] text[font-size="11"]{font-size:24px!important}svg[data-xp="2"] text[font-size="15"]{font-size:24px!important}svg[data-xp="2"] text[font-size="17"]{font-size:24px!important}svg[data-xp="2"] text[font-size="16"]{font-size:24px!important}svg[data-xp="3"]{min-width:500px!important;max-width:none!important}svg[data-xp="3"] text.svgtext[font-size="14"]{font-size:16px!important}svg[data-xp="4"] text.svgtext[font-size="17"]{font-size:24px!important}svg[data-xp="4"] g[font-size="13"] text:not([font-size]):not([style*="font-size"]){font-size:24px!important}svg[data-xp="5"]{min-width:503px!important;max-width:none!important}svg[data-xp="5"] text[font-size="13"]{font-size:16px!important}svg[data-xp="5"] text[font-size="14"]{font-size:16px!important}svg[data-xp="6"] text.svgtext[font-size="18"]{font-size:24px!important}svg[data-xp="6"] text[font-size="16"]{font-size:24px!important}:has(>svg[data-xp="3"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="3"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}:has(>svg[data-xp="5"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="5"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}}</style>
 </head>
 <body>
-<div class="wrap">
+<div role="main" class="wrap">
 
   <header class="hero">
     <div class="stencil">Formula 1 · The pit stop</div>
@@ -149,7 +151,7 @@
     <p class="lede">Mid-race, a car darts into its garage for fresh tyres. Press play.</p>
 
     <div class="stage">
-      <svg id="hero" viewBox="0 0 800 410" role="img" aria-label="Top-down view of an F1 car in its pit box with about twenty crew members around it.">
+      <svg data-xp="1" id="hero" viewBox="0 0 800 410" role="img" aria-label="Top-down view of an F1 car in its pit box with about twenty crew members around it.">
         <defs>
           <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <rect width="8" height="8" fill="#2F3338"/>
@@ -190,14 +192,14 @@
     <h2>Tyres wear out.</h2>
     <p>Rubber gets used up, like an eraser. Worn tyres grip less, so <strong>every lap gets a little slower.</strong> Fresh tyres reset the clock.</p>
     <figure>
-      <svg id="wear" viewBox="0 0 800 300" role="img" aria-label="Lap times rise as tyres wear, drop after a pit stop, and keep rising if the car stays out."></svg>
+      <svg data-xp="2" id="wear" viewBox="0 0 800 300" role="img" aria-label="Lap times rise as tyres wear, drop after a pit stop, and keep rising if the car stays out."></svg>
     </figure>
 
     <h3>Softer tyre = faster, but dies sooner.</h3>
     <div class="tyres" id="tyres"></div>
     <div class="rule">
       <span class="stencil">Rule</span>
-      <p>In a dry race, every car must use <strong>two different dry tyres.</strong> So everyone stops at least once.</p>
+      <p>In a dry race, every car must use <strong>two different dry tyres.</strong> So everyone stops at least once. Rules change: in 2025 Monaco tried asking for two stops.</p>
     </div>
   </section>
 
@@ -205,9 +207,9 @@
   <section>
     <div class="stencil">The cost</div>
     <h2>The stop is quick. The detour isn't.</h2>
-    <p>In the pit lane cars must crawl at <strong>80 km/h</strong>. Out on track, rivals keep flying at 300.</p>
+    <p>In the pit lane cars must crawl at <strong>80 km/h</strong> at most tracks, and 60 at tight ones like Monaco. Out on track, rivals keep flying at 300.</p>
     <figure class="stage" style="padding:6px 0">
-      <svg id="lanes" viewBox="0 0 800 200" role="img" aria-label="Two cars: one stays on track at full speed, the other detours slowly through the pit lane and stops.">
+      <svg data-xp="3" id="lanes" viewBox="0 0 800 200" role="img" aria-label="Two cars: one stays on track at full speed, the other detours slowly through the pit lane and stops.">
         <path d="M20 50 H780" stroke="#3B4046" stroke-width="30" fill="none" stroke-linecap="round"/>
         <path id="pitPath" d="M20 50 H110 C170 50 170 146 240 146 H560 C630 146 630 50 690 50 H780" stroke="#2A2D31" stroke-width="22" fill="none"/>
         <path d="M110 50 C170 50 170 146 240 146 H560 C630 146 630 50 690 50" stroke="#F2C230" stroke-width="2" stroke-dasharray="8 8" fill="none" opacity=".6"/>
@@ -222,7 +224,7 @@
     </figure>
 
     <figure>
-      <svg viewBox="0 0 800 130" role="img" aria-label="About 22 seconds lost in total: about 20 seconds driving the pit lane, about 2 seconds stationary.">
+      <svg data-xp="4" viewBox="0 0 800 130" role="img" aria-label="About 22 seconds lost in total: about 20 seconds driving the pit lane, about 2 seconds stationary.">
         <text x="20" y="28" class="svgtext" font-size="17" fill="#A3AAB2">Slow drive through the pit lane ≈ 20 s</text>
         <text x="716" y="28" text-anchor="end" class="svgtext" font-size="17" fill="#8FD3E8" font-weight="600">Stop ≈ 2 s</text>
         <path d="M700 34 L700 44" stroke="#8FD3E8" stroke-width="2"/>
@@ -247,7 +249,7 @@
     <h2>A pit stop is a trade.</h2>
     <p>Lose ~22 seconds now. <strong>Win them back, lap by lap,</strong> on fresh tyres while your rival's get worse.</p>
     <figure>
-      <svg id="trade" viewBox="0 0 800 330" role="img" aria-label="Car B pits on lap 10 and falls 22 seconds behind Car A, then gains time every lap and gets back ahead around lap 25."></svg>
+      <svg data-xp="5" id="trade" viewBox="0 0 800 330" role="img" aria-label="Car B pits on lap 10 and falls 22 seconds behind Car A, then gains time every lap and gets back ahead around lap 25."></svg>
       <figcaption>Illustrative race. Car B pits on lap 10; Car A stays out on old tyres.</figcaption>
     </figure>
   </section>
@@ -262,7 +264,7 @@
     <h3>Safety car = discount stop.</h3>
     <p>After a crash, everyone follows a safety car slowly. The detour costs far less, so the whole field rushes in.</p>
     <figure>
-      <svg viewBox="0 0 800 140" role="img" aria-label="A normal stop costs about 22 seconds; under a safety car about 11.">
+      <svg data-xp="6" viewBox="0 0 800 140" role="img" aria-label="A normal stop costs about 22 seconds; under a safety car about 11.">
         <text x="20" y="44" class="svgtext" font-size="18" fill="#A3AAB2">Normal</text>
         <rect x="190" y="20" width="572" height="36" fill="url(#hatch)"/>
         <text x="770" y="44" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="16" fill="#ECECE4">≈ 22 s</text>
@@ -544,6 +546,7 @@
   })();
 })();
 </script>
+<section data-sources aria-labelledby="xp-src" style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;padding:40px 20px 0;margin:0;position:relative;z-index:1;color:inherit;text-align:left"><div style="max-width:680px;margin:0 auto;font:400 15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><h2 id="xp-src" style="font:600 18px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;margin:0 0 10px;color:inherit">Sources</h2><ul class="xp-src"><li><a href="https://www.fia.com/regulation/category/110" rel="noopener">FIA, Formula One regulations</a></li><li><a href="https://www.formula1.com/en/latest/article/explained-why-are-there-pit-lane-speed-limits-in-f1-and-how-are-they-measured.jc4jiWVsfbRhb62QomSf0" rel="noopener">Formula 1 (2026), Why are there pit lane speed limits?</a></li><li><a href="https://www.motorsport.com/f1/news/monaco-scraps-mandatory-two-stop-rule-for-2026-/10801049/" rel="noopener">Motorsport.com, Monaco scraps mandatory two-stop rule for 2026</a></li></ul></div></section>
 <div style="clear:both;flex-basis:100%;grid-column:1/-1;box-sizing:border-box;width:100%;text-align:center;padding:48px 16px 40px;margin:0;position:relative;z-index:1"><a href="../" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#101828;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0"><span aria-hidden="true">&larr;&nbsp;</span>All explainers</a></div>
 </body>
 </html>

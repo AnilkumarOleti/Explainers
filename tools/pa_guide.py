@@ -112,7 +112,7 @@ def load():
 
 
 CSS = r"""
-:root{--paper:#F6F3EC;--card:#FFFDF8;--ink:#14213D;--soft:#45506A;--muted:#6B7385;--line:#E2DCCF;--navy:#0F1B33;--gold:#F2B84B;color-scheme:light}
+:root{--paper:#F6F3EC;--card:#FFFDF8;--ink:#14213D;--soft:#45506A;--muted:#676e80;--line:#E2DCCF;--navy:#0F1B33;--gold:#F2B84B;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -220,6 +220,7 @@ summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .grow a{color:var(--gold)}
 .grow code{background:#22314F;color:#F4F1EA}
 .empty{color:var(--muted);font-style:italic}
+@media (max-width:560px){svg[data-xp="1"]{min-width:451px!important;max-width:none!important}:has(>svg[data-xp="1"]){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}:has(>svg[data-xp="1"])>:is(p,figcaption,h2,h3,h4,ul,.deep-h){position:sticky;left:0}}nav.shortcuts a{display:inline-block;min-height:26px}@media (max-width:560px){.loopgrid{grid-template-columns:minmax(0,1fr)}.ringbox{min-width:0;max-width:100%}}
 """
 
 JS = r"""
@@ -350,6 +351,7 @@ def page(stages, reads):
 <title>The Product Analytics Field Guide</title>
 <style>{CSS}</style></head>
 <body>
+<main id="xp-main" style="display:contents">
 <header class="hero"><div class="wrap">
 <div class="kicker">Product analytics · end to end</div>
 <h1>The Product Analytics Field Guide</h1>
@@ -362,7 +364,7 @@ def page(stages, reads):
 <h2>The loop</h2>
 <p class="sub">Product analytics is a cycle, not a pipeline. Each decision changes the product, and that creates new data to collect. Pick a stage to see its key question, what good teams do, the methods they use and what to read. AI now runs through every stage, so it sits on the outer ring.</p>
 <div class="loopgrid">
-<div class="ringbox"><svg class="ring" id="ring" viewBox="-80 50 720 430" role="group" aria-label="The product analytics loop"></svg><p class="hint">Click or tab to a stage. The coloured arc fills as you tick practices.</p></div>
+<div class="ringbox"><svg data-xp="1" class="ring" id="ring" viewBox="-80 50 720 430" role="group" aria-label="The product analytics loop"></svg><p class="hint">Click or tab to a stage. The coloured arc fills as you tick practices.</p></div>
 <div class="panel" id="panel" aria-live="polite"></div>
 </div></div></section>
 
@@ -386,6 +388,7 @@ def page(stages, reads):
 <p>This guide is meant to be read together. Each month, choose one stage and read one <i>Start here</i> piece and one <i>Practitioner</i> piece together. Ask one person to bring a worked example from their product.</p>
 <p>To suggest a read, add a short markdown file to <a href="{REPO}/library">the library folder</a> on GitHub. Include the title, source, link, stage, type and level. Explain in one or two sentences why it’s worth reading. Details are in <a href="{REPO}">the folder's README</a>.</p>
 </div></div></section>
+</main>
 <script>const DATA={blob};</script>
 <script>{JS}</script>
 </body></html>
