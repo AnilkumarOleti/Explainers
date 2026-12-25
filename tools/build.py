@@ -148,54 +148,71 @@ def page_html(site, page, base, lead, attrs, body):
 HOME_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
               '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
               '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
-              'family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">')
+              'family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Patrick+Hand&display=swap">')
 
 # Short names for the section buttons; a section not listed here uses its full name.
 SHORT = {"data": "Data & analytics", "ai": "AI & tech", "body": "Body & health", "brain": "Brain & mind",
          "ideas": "Big ideas", "world": "World & history", "screen": "Screen & sport"}
-SHOWN = 4  # cards on each shelf before "See all"
+SHOWN = 6  # cards on each shelf before "See all" (a phone shows 3)
+PEEK = ("dont-peek", "bayes-rule", "how-llms-work", "fear-alarm", "inside-the-pit-box")  # pictures under the headline
 
 HOME_CSS = """
-:root{color-scheme:light}
+:root{color-scheme:light;--ink:#141414;--soft:#656a72;--line:#e6e6e3;--dot:#d93c55}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#f5f6f9;color:#14161c;font:400 16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:#1d3fbf;text-decoration:none}a:hover{text-decoration:underline}
-:focus-visible{outline:3px solid #1d3fbf;outline-offset:3px;border-radius:6px}
-h1,h2,h3,p{margin:0}
-h1,h2,h3,.mark{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
-.wrap{max-width:1208px;margin:0 auto;padding:20px clamp(16px,3vw,24px) 56px}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px}
-.mark{font-size:24px;font-weight:700;color:#14161c}
-.top nav{display:flex;flex-wrap:wrap;column-gap:22px;font-size:14px}
-.top nav a{display:inline-flex;align-items:center;min-height:44px}
-h1{margin:32px 0 20px;font-size:clamp(30px,5vw,44px);line-height:1.1;max-width:720px}
-.find{width:100%;height:52px;padding:0 20px;border-radius:12px;border:1px solid #8b93a7;background:#fff;color:inherit;font:inherit}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #cfd4e0;background:#fff;color:#14161c;font-size:14px;font-weight:500}
-.shelf{margin-top:40px;scroll-margin-top:12px}
-.head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:10px}
-h2{font-size:24px}
-.all{min-height:44px;border:0;background:none;padding:0;color:#1d3fbf;font:500 15px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;list-style:none;margin:0;padding:0}
-.c{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid #dde1ea;border-radius:14px;overflow:hidden;color:#14161c}
-.c:hover{border-color:#1d3fbf;text-decoration:none}
-.c img{display:block;width:100%;height:auto;aspect-ratio:640/336;object-fit:cover;object-position:top;border-bottom:1px solid #dde1ea}
-.t{display:flex;flex-direction:column;gap:10px;flex:1;padding:14px 16px 16px}
-.t h3{font-size:17px;line-height:1.3}
-.t span{margin-top:auto;font-size:13px;color:#565d6e}
-.js .shelf:not(.open) li:nth-child(n+5){display:none}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 19px/1.55 Newsreader,Georgia,serif}
+a{color:var(--ink);text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--dot);outline-offset:4px}
+h1,h2,h3,p{margin:0;font-weight:400}
+.wrap{max-width:1000px;margin:0 auto;padding:28px clamp(20px,4vw,32px) 72px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+.mark{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}
+.mark b,h1 b{color:var(--dot);font-weight:500}
+.top nav{display:flex;flex-wrap:wrap;column-gap:22px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+.hero{text-align:center;padding-top:clamp(56px,11vw,128px)}
+h1{display:flex;flex-direction:column;gap:6px;font-size:clamp(27px,4.6vw,42px);line-height:1.2;text-transform:uppercase}
+h1 em{color:var(--soft);text-transform:none;font-size:1.18em}
+.peek{display:flex;justify-content:center;margin:48px 0 0}
+.peek a{display:block;flex:0 1 230px;min-width:0;margin:0 -12px;border:5px solid #fff;box-shadow:0 2px 14px rgba(0,0,0,.13);transform:rotate(var(--r));transition:transform .2s}
+.peek a:hover,.peek a:focus-visible{transform:rotate(0) translateY(-8px);z-index:1}
+.peek img{display:block;width:100%;height:auto;aspect-ratio:640/420;object-fit:cover;object-position:top}
+.intro{max-width:520px;margin:44px auto 0}
+.find{display:block;width:100%;max-width:520px;min-height:52px;margin:28px auto 0;padding:8px 4px;border:0;border-bottom:1px solid #8d9096;border-radius:0;background:transparent;color:var(--ink);font:italic 22px Newsreader,Georgia,serif;text-align:center}
+.find:focus{border-bottom-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;column-gap:22px;margin-top:18px}
+.chips a{display:inline-flex;align-items:center;min-height:44px;color:var(--c);font:19px "Patrick Hand",cursive;text-decoration:none}
+.chips a:hover{text-decoration:underline}
+.shelf{margin-top:clamp(72px,10vw,112px);scroll-margin-top:24px}
+.head{text-align:center;margin-bottom:32px}
+h2{color:var(--c);font:34px/1.2 "Patrick Hand",cursive;text-transform:lowercase}
+.head p{color:var(--soft);font-style:italic}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 32px;list-style:none;margin:0;padding:0}
+.c{display:block;text-align:center;text-decoration:none}
+.c img{display:block;width:100%;height:auto;aspect-ratio:640/336;object-fit:cover;object-position:top;border:1px solid var(--line);transition:transform .2s}
+.c:hover img{transform:translateY(-4px)}
+.t{padding-top:14px}
+.t h3{font-size:21px;line-height:1.3;text-wrap:balance}
+.c:hover h3{text-decoration:underline;text-decoration-color:var(--c)}
+.t span{display:block;margin-top:6px;color:var(--soft);font-size:16px;font-style:italic}
+.all{display:block;min-height:44px;margin:32px auto 0;border:0;background:none;color:var(--soft);font:italic 19px Newsreader,Georgia,serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.all:hover{color:var(--ink)}
+.js .shelf:not(.open) li:nth-child(n+7){display:none}
 .js body.searching .shelf li:nth-child(n){display:list-item}
-body.searching .all,body.searching .chips,html:not(.js) .all,html:not(.js) .find{display:none}
-.none{margin-top:32px;color:#565d6e}
-.suggest{margin-top:56px;padding:24px;border:1px solid #dde1ea;border-radius:16px;background:#fff;scroll-margin-top:12px}
-.suggest p{margin-top:6px;color:#565d6e}
-.suggest .acts{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:10px}
-.suggest .acts a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-footer{margin-top:40px;padding-top:20px;border-top:1px solid #dde1ea;color:#565d6e;font-size:14px}
-footer p{margin-bottom:6px}
+body.searching .all,body.searching .chips,body.searching .peek,body.searching .intro,html:not(.js) .all,html:not(.js) .find{display:none}
+body.searching .shelf{margin-top:56px}
+.none{margin-top:40px;text-align:center;font-style:italic;color:var(--soft)}
+.suggest{margin-top:clamp(88px,12vw,140px);text-align:center;scroll-margin-top:24px}
+.suggest p{max-width:520px;margin:10px auto 0}
+.suggest .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;margin-top:8px}
+.suggest .acts a{display:inline-flex;align-items:center;min-height:44px}
+footer{margin-top:72px;text-align:center;color:var(--soft);font-size:15px}
+footer a{color:var(--soft)}
 [hidden]{display:none!important}
-@media (max-width:560px){.g{grid-template-columns:1fr;gap:10px}.c{flex-direction:row}.c img{width:112px;flex:none;aspect-ratio:auto;height:auto;align-self:stretch;border:0;border-right:1px solid #dde1ea}.t{padding:12px;gap:6px}.t h3{font-size:15px}.chips{flex-wrap:nowrap;overflow-x:auto}.chips a{flex:none}}
+@media (max-width:760px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:540px){.g{grid-template-columns:1fr;gap:0}.c{display:flex;gap:16px;align-items:center;text-align:left;padding:14px 0;border-top:1px solid var(--line)}.c img{width:96px;flex:none;aspect-ratio:1}.t{padding:0}.t h3{font-size:19px;text-wrap:pretty}.js .shelf:not(.open) li:nth-child(n+4){display:none}.js body.searching .shelf li:nth-child(n){display:list-item}.chips{column-gap:18px}.peek a{margin:0 -8px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.peek a,.c img{transition:none}}
 """.strip()
 
 HOME_JS = """
@@ -232,6 +249,16 @@ HOME_JS = """
 """.strip()
 
 
+# colour and italic line under each section name
+STYLE = {"data": ("#8a2a3b", "Is that number telling you the truth?"),
+         "ai": ("#24478a", "What the machines are really doing."),
+         "body": ("#4f6b1f", "Muscle, sugar, hunger and the rest of you."),
+         "brain": ("#6b3a7a", "The thing doing the reading."),
+         "ideas": ("#855710", "Ideas worth carrying around."),
+         "world": ("#1d6464", "Places, history and what grows there."),
+         "screen": ("#9a4418", "For after work.")}
+
+
 def card_html(p):
     ask = p.get("ask")
     note = p.get("note")
@@ -265,25 +292,33 @@ def index_html(cat):
            "<meta name=\"twitter:card\" content=\"summary_large_image\">\n"
            "<script>document.documentElement.className='js'</script>\n"
            f"{HOME_FONTS}\n<style>\n{HOME_CSS}\n</style>\n{analytics(site)}</head>\n<body>\n<div class=\"wrap\">\n"
-           f"<header class=\"top\"><a class=\"mark\" href=\"./\">{e(site['title'])}</a>\n"
-           f"<nav aria-label=\"Site\"><a href=\"{e(site['handbook'])}\">DS/ML Handbook</a>"
-           f"<a href=\"{e(site['linkedin'])}\" rel=\"me noopener\">LinkedIn</a><a href=\"#suggest\">Suggest an idea</a></nav></header>\n"
-           "<main>\n<h1>One idea per page, with a picture you can play with.</h1>\n"
-           f"<input class=\"find\" id=\"find\" type=\"search\" aria-label=\"Search all {len(pages)} pages\" "
-           f"placeholder=\"Search {len(pages)} pages\u2026\" autocomplete=\"off\">\n"
-           "<p id=\"count\" role=\"status\" style=\"position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)\"></p>\n"
-           "<nav class=\"chips\" aria-label=\"Sections\">"]
+           f"<header class=\"top\"><a class=\"mark\" href=\"./\">{e(site['title'])}<b>.</b></a>\n"
+           f"<nav aria-label=\"Site\"><a href=\"{e(site['handbook'])}\">Handbook</a>"
+           f"<a href=\"{e(site['linkedin'])}\" rel=\"me noopener\">LinkedIn</a><a href=\"#suggest\">Suggest</a></nav></header>\n"
+           "<main>\n<div class=\"hero\">\n<h1><span>One idea per page,</span> <em>with a picture</em> <span>you can play with<b>.</b></span></h1>\n"
+           "<div class=\"peek\">"]
+    by_slug = {p["slug"]: p for p in pages}
+    for i, slug in enumerate(x for x in PEEK if x in by_slug):
+        out.append(f"<a href=\"{e(slug)}/\" style=\"--r:{(-6, -2.5, 1, -1.5, 5)[i % 5]}deg\"><img src=\"{e(slug)}/thumb.webp\" "
+                   f"width=\"640\" height=\"336\" alt=\"{e(by_slug[slug]['title'])}\"></a>")
+    out.append("</div>\n"
+               f"<p class=\"intro\">{len(pages)} questions I wanted answered, each on its own page. Pick one, then drag, tap or flip until it makes sense.</p>\n"
+               f"<input class=\"find\" id=\"find\" type=\"search\" aria-label=\"Search all {len(pages)} pages\" "
+               f"placeholder=\"search all {len(pages)}\u2026\" autocomplete=\"off\">\n"
+               "<p id=\"count\" role=\"status\" style=\"position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)\"></p>\n"
+               "<nav class=\"chips\" aria-label=\"Sections\">")
     for s in cat["sections"]:
-        out.append(f"<a href=\"#{e(s['id'])}\">{e(SHORT.get(s['id'], s['name']))} · {len(s['pages'])}</a>")
-    out.append("</nav>\n<p class=\"none\" id=\"none\" hidden>No pages match. Try one word.</p>\n")
+        out.append(f"<a href=\"#{e(s['id'])}\" style=\"--c:{STYLE.get(s['id'], ('#141414', ''))[0]}\">{e(SHORT.get(s['id'], s['name']).lower())}</a>")
+    out.append("</nav>\n</div>\n<p class=\"none\" id=\"none\" hidden>No pages match. Try one word.</p>\n")
     for s in cat["sections"]:
         # starter pages lead their shelf
         ordered = sorted(s["pages"], key=lambda p: not p.get("starter"))
         more = (f"<button type=\"button\" class=\"all\" aria-expanded=\"false\">See all {len(ordered)}</button>"
                 if len(ordered) > SHOWN else "")
-        out.append(f"<section class=\"shelf\" id=\"{e(s['id'])}\"><div class=\"head\"><h2>{e(s['name'])}</h2>{more}</div>\n<ul class=\"g\">\n")
+        colour, line = STYLE.get(s["id"], ("#141414", ""))
+        out.append(f"<section class=\"shelf\" id=\"{e(s['id'])}\" style=\"--c:{colour}\"><div class=\"head\"><h2>{e(s['name'])}</h2><p>{e(line)}</p></div>\n<ul class=\"g\">\n")
         out.extend(card_html(p) for p in ordered)
-        out.append("</ul></section>\n")
+        out.append(f"</ul>{more}</section>\n")
     ask_body = "What idea or question would you like explained?\n\n\n\nWhy does it matter to you? (optional)\n"
     issue = f"{site['repo']}/issues/new?" + urllib.parse.urlencode({"title": "Idea: ", "body": ask_body}, quote_via=urllib.parse.quote)
     mail = f"mailto:{site['email']}?" + urllib.parse.urlencode({"subject": "An idea for Explainers", "body": ask_body}, quote_via=urllib.parse.quote)
