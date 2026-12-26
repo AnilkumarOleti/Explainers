@@ -448,6 +448,16 @@
       "name": "Brain and mind",
       "pages": [
         {
+          "slug": "human-brain-evolution",
+          "thumbnail": "thumb.jpg",
+          "kind": "article",
+          "added": "2026-12-26",
+          "minutes": 15,
+          "title": "The Ape That Learned to Think",
+          "blurb": "How did a primate with a brain the size of a chimpanzee’s become a species capable of understanding the universe? Food, fire, cooperation and cumulative culture.",
+          "ask": "Why did human intelligence evolve?"
+        },
+        {
           "slug": "brain-field-guide",
           "title": "Brain Field Guide",
           "blurb": "Twelve parts of the brain: where each one sits, what it does, and one thing about it you will not forget.",

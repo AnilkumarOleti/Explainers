@@ -26,6 +26,7 @@ A catalog entry may carry "css": a small style fix applied to that page only, fo
 in the saved page (a chart that pushes a phone screen sideways, say). The saved page is not edited.
 
 Run tools/shots.py afterwards to make the preview pictures for new or changed pages.
+An entry may also specify "thumbnail" for a custom preview filename (defaults to thumb.webp).
 """
 import glob
 import html
@@ -291,13 +292,18 @@ STYLE = {"data": ("#8a2a3b", "Is that number telling you the truth?"),
          "screen": ("#9a4418", "For after work.")}
 
 
+def thumbnail(p):
+    """A catalog entry can opt into a custom preview image; existing pages use WebP."""
+    return p.get("thumbnail", "thumb.webp")
+
+
 def card_html(p):
     ask = p.get("ask")
     note = p.get("note")
     foot = " · ".join(x for x in (p["title"] if ask else "", note or "") if x)
     find = " ".join((p["title"], ask or "", p["blurb"]))
     return (f"<li data-find=\"{e(find)}\"><a class=\"c\" href=\"{e(p['slug'])}/\" title=\"{e(p['blurb'])}\">"
-            f"<img src=\"{e(p['slug'])}/thumb.webp\" width=\"640\" height=\"336\" alt=\"\" loading=\"lazy\" decoding=\"async\">"
+            f"<img src=\"{e(p['slug'])}/{e(thumbnail(p))}\" width=\"640\" height=\"336\" alt=\"\" loading=\"lazy\" decoding=\"async\">"
             f"<div class=\"t\"><h3>{e(ask or p['title'])}</h3>" + (f"<span>{e(foot)}</span>" if foot else "") + "</div></a></li>\n")
 
 
@@ -372,7 +378,7 @@ def index_html(cat):
            "<div class=\"peek\">"]
     by_slug = {p["slug"]: p for p in pages}
     for i, slug in enumerate(x for x in PEEK if x in by_slug):
-        out.append(f"<a href=\"{e(slug)}/\" style=\"--r:{(-6, -2.5, 1, -1.5, 5)[i % 5]}deg\"><img src=\"{e(slug)}/thumb.webp\" "
+        out.append(f"<a href=\"{e(slug)}/\" style=\"--r:{(-6, -2.5, 1, -1.5, 5)[i % 5]}deg\"><img src=\"{e(slug)}/{e(thumbnail(by_slug[slug]))}\" "
                    f"width=\"640\" height=\"336\" alt=\"{e(by_slug[slug]['title'])}\"></a>")
     out.append("</div>\n"
                f"<p class=\"intro\">{len(pages)} questions I wanted answered, each on its own page. Pick one, then drag, tap or flip until it makes sense.</p>\n"
@@ -416,7 +422,7 @@ def articles_html(cat):
         when = f"{MONTHS[int(m) - 1]} {y}"
         slug = e(p["slug"])
         out.append(f"<li style=\"--c:{STYLE.get(s['id'], ('#141414', ''))[0]}\"><a href=\"../{slug}/\">"
-                   f"<img src=\"../{slug}/thumb.webp\" width=\"640\" height=\"336\" alt=\"\" loading=\"lazy\" decoding=\"async\">"
+                   f"<img src=\"../{slug}/{e(thumbnail(p))}\" width=\"640\" height=\"336\" alt=\"\" loading=\"lazy\" decoding=\"async\">"
                    f"<div><p class=\"kind\">{e(SHORT.get(s['id'], s['name']).lower())}</p><h2>{e(p['title'])}</h2>"
                    f"<p class=\"sum\">{e(p['blurb'])}</p><p class=\"when\">{minutes(p)}-minute read, {when}</p></div></a></li>\n")
     out.append("</ul>\n" + list_foot(site))
@@ -493,7 +499,7 @@ def main():
     n = len(articles_of(cat))
     print(f"home page: {len(pages) - n} explainers in {len(cat['sections'])} sections; articles page: {n} articles")
     print(f"pages rebuilt: {len(built)}; kept as they were: {len(kept)}")
-    no_pic = [s for s in slugs if not os.path.exists(os.path.join(ROOT, s, "thumb.webp"))]
+    no_pic = [p["slug"] for p in pages if not os.path.exists(os.path.join(ROOT, p["slug"], thumbnail(p)))]
     if no_pic:
         print(f"no preview picture yet (run tools/shots.py): {', '.join(no_pic)}")
 
