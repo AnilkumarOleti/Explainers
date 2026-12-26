@@ -635,6 +635,13 @@
       "name": "World and history",
       "pages": [
         {
+          "slug": "the-human-journey",
+          "title": "The Human Journey",
+          "blurb": "300,000 years of us on one living map. Drag time and watch seas fall, ice melt, people walk, empires bloom and the world light up.",
+          "css": "div:has(>a[href=\"../\"]){position:fixed!important;left:14px;top:max(6px,env(safe-area-inset-top));width:auto!important;padding:0!important;z-index:31!important}div:has(>a[href=\"../\"])>a{padding:8px 14px!important;min-height:36px;background:#0c2a33!important;font-size:14px!important}#now{top:calc(50px + env(safe-area-inset-top))!important}#now .t{display:none}#time{padding-bottom:max(10px,env(safe-area-inset-bottom))!important}",
+          "ask": "How did we end up everywhere?"
+        },
+        {
           "slug": "world-hunger",
           "title": "World hunger",
           "blurb": "Who goes hungry, where, and how that has changed since 2000, in the UN’s figures.",
