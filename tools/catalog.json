@@ -155,6 +155,8 @@
         },
         {
           "slug": "ebay-cltv-orchard",
+          "kind": "article",
+          "added": "2026-11-24",
           "title": "eBay CLTV Orchard",
           "blurb": "What is a customer worth? Grow an orchard of customers to see lifetime value, and where it breaks.",
           "ask": "What is a customer worth over their whole life?"
@@ -181,6 +183,9 @@
       "pages": [
         {
           "slug": "how-llms-work",
+          "kind": "article",
+          "added": "2026-11-25",
+          "minutes": 20,
           "title": "How LLMs Work",
           "blurb": "A language model forecasts the next token, draws one and repeats. Every part of that machine, from tokens to training, opened up and working.",
           "artifact": "ba57ef0a-ab10-4ed3-ba0f-c4307a795b08",
@@ -200,6 +205,9 @@
         },
         {
           "slug": "everyone-at-once",
+          "kind": "article",
+          "added": "2026-12-10",
+          "minutes": 20,
           "title": "Everyone at Once",
           "blurb": "Why the Transformer changed AI: old models read one word at a time and forgot; it lets every word look at every word at once. What was missing, why it took until 2017, and the whole machine, hands on.",
           "artifact": "e927a7cd-1bb8-4413-8ecb-123248fa9777",
@@ -267,6 +275,8 @@
         },
         {
           "slug": "quantum-computing-for-data-people",
+          "kind": "article",
+          "added": "2026-11-12",
           "title": "Quantum Computing, for Data People",
           "blurb": "Quantum computing makes wrong answers cancel out. What that buys an analyst, and what it doesn't.",
           "artifact": "75355f17-92b8-426f-887e-dd11e5a1a77a",
@@ -336,6 +346,8 @@
         },
         {
           "slug": "cholesterol-decoded",
+          "kind": "article",
+          "added": "2026-11-29",
           "title": "Cholesterol, Decoded",
           "blurb": "Plaque is particles times years. ApoB, LDL, HDL, Lp(a), the trials that prove what matters, and how to read your own lipid report.",
           "artifact": "GjhAiTNbukRgk4nL99T7D8",
@@ -384,6 +396,8 @@
         },
         {
           "slug": "the-running-animal",
+          "kind": "article",
+          "added": "2026-11-02",
           "title": "The Running Animal",
           "blurb": "Why humans are built to run, how the Rarámuri run for prayer and play, and what 100 miles does to a body.",
           "artifact": "9uF7JncUdzKt6jZ3cMUMAk",
@@ -391,6 +405,8 @@
         },
         {
           "slug": "why-fit-hearts-stop",
+          "kind": "article",
+          "added": "2026-11-02",
           "title": "Why Fit Hearts Stop",
           "blurb": "Why some young, fit runners collapse near the finish line: how rare it is, the hidden heart faults behind it, the India data, and how to protect yourself.",
           "artifact": "DykP37wMf1n3ERSPdDjeuc",
@@ -404,12 +420,16 @@
         },
         {
           "slug": "the-microbiome-lease",
+          "kind": "article",
+          "added": "2026-10-14",
           "title": "The Microbiome Lease",
           "blurb": "What do gut bacteria do for you? You give them fibre and a home; they pay in fuel, a sealed gut wall and a trained immune system.",
           "ask": "What do the bacteria in your gut do for you?"
         },
         {
           "slug": "the-narrow-window",
+          "kind": "article",
+          "added": "2026-10-15",
           "title": "The Narrow Window",
           "blurb": "Resistance is not something bacteria acquire when you attack them — it is something you cultivate when you attack them badly. Antibiotic resistance at molecular and pharmacokinetic depth.",
           "artifact": "EYWJ388HKZufnpMJHRSQRv",
@@ -498,6 +518,8 @@
         },
         {
           "slug": "wanting-the-hard-thing",
+          "kind": "article",
+          "added": "2026-10-10",
           "title": "Wanting the Hard Thing",
           "blurb": "Why a feed feels so good and effort feels bad, and how a brain can learn to prefer the long game.",
           "artifact": "229c2201-7ef5-48ed-b918-e3267ec43d44",
@@ -522,6 +544,8 @@
         },
         {
           "slug": "the-light-inside",
+          "kind": "article",
+          "added": "2026-10-17",
           "title": "The Light Inside",
           "blurb": "Why does it feel like something to be you? Nine theories of consciousness: who backs each, how they test it, and where each one cracks.",
           "artifact": "db26343a-584a-496e-849c-e92dabc9f8ca",
@@ -570,6 +594,8 @@
         },
         {
           "slug": "omaha-almanac",
+          "kind": "article",
+          "added": "2026-12-03",
           "title": "The Omaha Almanac",
           "blurb": "Warren Buffett and Charlie Munger's philosophy of money, thinking and living, as one snowball: wet snow, a long hill, and rocks to miss.",
           "ask": "What did Warren Buffett and Charlie Munger know that most people don't?",
@@ -657,6 +683,8 @@
         },
         {
           "slug": "bengalurus-lost-canopy",
+          "kind": "article",
+          "added": "2026-10-10",
           "title": "Bengaluru's Lost Canopy",
           "blurb": "Bengaluru lived under a roof of leaves. In fifty years it lost most of that roof.",
           "artifact": "9e0812f4-83ec-40b2-b7f4-58d814522fa4",

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make the preview pictures: <slug>/card.jpg (1200x630, used by link previews and the home page's
 opening picture) and <slug>/thumb.webp (640x336, used by the home page grid), plus card.jpg for the
-home page itself.
+home page and the articles page.
 
 usage: python3 tools/shots.py [--all] [--fonts DIR] [slug ...]
 
@@ -100,13 +100,13 @@ def main():
         ctx = browser.new_context(viewport={"width": 1200, "height": 630}, color_scheme="light", reduced_motion="reduce")
         ctx.route(re.compile(r"^https?://"), route_fonts)
         page = ctx.new_page()
-        for slug in todo + ([""] if not wanted or every else []):
+        for slug in todo + (["articles", ""] if not wanted or every else []):
             page.goto("file://" + os.path.join(ROOT, slug, "index.html"))
             page.evaluate("document.fonts.ready")
             page.wait_for_timeout(900)
             shot = Image.open(io.BytesIO(page.screenshot(type="png"))).convert("RGB")
             shot.save(os.path.join(ROOT, slug, "card.jpg"), quality=84, optimize=True, progressive=True)
-            if slug:
+            if slug in slugs:
                 shot.resize((640, 336), Image.LANCZOS).save(os.path.join(ROOT, slug, "thumb.webp"), quality=80, method=6)
             print("made", slug or "(home)")
         browser.close()
