@@ -6,7 +6,7 @@ A deck of big, arguable questions about life and work as AI gets good. Each answ
 
 On the page you pick a card, write your own call first, then flip it to see the take. Open cards are an invitation to argue.
 
-**18 of 18 takes in.**
+**18 of 42 takes in.**
 
 | # | | Question | Spice | The take |
 |---|---|---|---|---|
@@ -28,6 +28,30 @@ On the page you pick a card, write your own call first, then flip it to see the 
 | 16 | 🌍 | [In 10 years, what will we find embarrassing about how we used AI in 2026?](takes/16-embarrassing-in-2036.md) | 🌶️🌶️🌶️🌶️🌶️ | 🔥 **How much we trusted fluent answers without checking them, and how much we let AI write things that were supposed to come from us.** |
 | 17 | 🪞 | [What's something you always wanted to do but couldn't execute, which is now within reach?](takes/17-now-within-reach.md) | 🌶️ | 🔥 **Whatever you've been describing for years with "if only I had the time or skill to…". The excuse is gone; only the wanting is left.** |
 | 18 | 🪞 | [If you had a tireless, brilliant intern for life, what would you give them on day one?](takes/18-day-one-for-your-intern.md) | 🌶️🌶️ | 🔥 **Your personal operating manual: how you think, what you're working toward, and what you keep getting wrong. What you hand over first shows what you actually value.** |
+| 19 | 💼 | [If AI did half the work, do you tell your boss?](takes/19-tell-your-boss.md) | 🌶️🌶️🌶️🌶️ | _open_ |
+| 20 | 💼 | [You finish a day's work in two hours. Who owns the other six?](takes/20-who-owns-the-saved-hours.md) | 🌶️🌶️🌶️🌶️🌶️ | _open_ |
+| 21 | 💼 | [A colleague sends you polished AI rubbish. Do you fix it, return it or call it out?](takes/21-polished-ai-rubbish.md) | 🌶️🌶️🌶️ | _open_ |
+| 22 | 💼 | [Your boss runs your good work through ChatGPT and makes it worse. What do you do?](takes/22-boss-makes-it-worse.md) | 🌶️🌶️🌶️ | _open_ |
+| 23 | 💼 | [You found a prompt that makes you twice as fast. Do you share it?](takes/23-share-the-prompt.md) | 🌶️🌶️🌶️ | _open_ |
+| 24 | 💼 | [Who should get the promotion: the person who does great work alone, or the one who does it with AI?](takes/24-who-gets-promoted.md) | 🌶️🌶️🌶️🌶️ | _open_ |
+| 25 | 💼 | [Your company asks you to document how you work so an AI can learn it. Do you do it well?](takes/25-train-your-replacement.md) | 🌶️🌶️🌶️🌶️🌶️ | _open_ |
+| 26 | 🌍 | [If an AI is trained on your judgment, does it still belong to your employer after you leave?](takes/26-who-owns-your-judgment.md) | 🌶️🌶️🌶️🌶️ | _open_ |
+| 27 | 🪞 | [You're 40, well paid and in the middle layer. Do you go deeper, go broader or get out?](takes/27-forty-in-the-middle.md) | 🌶️🌶️🌶️🌶️ | _open_ |
+| 28 | 🪞 | [Which of your skills would you be scared to be tested on without AI?](takes/28-tested-without-ai.md) | 🌶️🌶️🌶️🌶️ | _open_ |
+| 29 | 💼 | [Is using AI in a job interview cheating if the company uses AI to screen you?](takes/29-ai-in-the-interview.md) | 🌶️🌶️🌶️🌶️ | _open_ |
+| 30 | 💼 | [How do you prove you're good when anyone's portfolio can look good?](takes/30-prove-you-are-good.md) | 🌶️🌶️🌶️ | _open_ |
+| 31 | 💼 | [Would you hire a fresher today, and what would you give them to do?](takes/31-hire-a-fresher.md) | 🌶️🌶️🌶️🌶️ | _open_ |
+| 32 | 💼 | [When an AI-made analysis leads to a bad decision, whose name goes on it?](takes/32-whose-name-on-it.md) | 🌶️🌶️🌶️🌶️ | _open_ |
+| 33 | 💼 | [If your team asks AI instead of you, are you a better manager or an absent one?](takes/33-team-asks-ai-instead.md) | 🌶️🌶️🌶️ | _open_ |
+| 34 | 📚 | [Would you still pay for an engineering degree for your child?](takes/34-pay-for-engineering-degree.md) | 🌶️🌶️🌶️🌶️🌶️ | _open_ |
+| 35 | 📚 | [Your child's AI-assisted homework gets an A. Do you say something?](takes/35-homework-gets-an-a.md) | 🌶️🌶️🌶️ | _open_ |
+| 36 | 📚 | [What should a child struggle through without AI, even when it's slower?](takes/36-what-to-struggle-through.md) | 🌶️🌶️🌶️ | _open_ |
+| 37 | 🌍 | [Your partner's beautiful apology was written by ChatGPT. Does it still count?](takes/37-apology-by-chatgpt.md) | 🌶️🌶️🌶️🌶️ | _open_ |
+| 38 | 🌍 | [Your doctor and the AI disagree. What do you do next?](takes/38-doctor-versus-ai.md) | 🌶️🌶️🌶️🌶️ | _open_ |
+| 39 | 🪞 | [Which money decision would you never let AI make for you?](takes/39-money-decision-off-limits.md) | 🌶️🌶️🌶️ | _open_ |
+| 40 | 🌍 | [Your AI agent buys the wrong thing. Who pays?](takes/40-agent-buys-the-wrong-thing.md) | 🌶️🌶️🌶️ | _open_ |
+| 41 | 🪞 | [What do you tell AI that you should be telling a person?](takes/41-tell-a-person-instead.md) | 🌶️🌶️🌶️🌶️ | _open_ |
+| 42 | 🪞 | [If AI gave you back an hour a day, would you notice where it went?](takes/42-the-hour-you-got-back.md) | 🌶️🌶️ | _open_ |
 
 ## Add a question or a take
 
