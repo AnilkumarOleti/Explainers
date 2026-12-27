@@ -476,6 +476,14 @@
           "ask": "What happens in your brain when a smell brings back a memory?"
         },
         {
+          "slug": "one-stagehand-missing",
+          "title": "One stagehand missing",
+          "blurb": "Nineteen strange brain conditions, from phantom limbs to the mother who seemed an impostor: what happens, why, and what each one gives away about you.",
+          "artifact": "65dd8142-d984-4925-98be-c90a3e9132ab",
+          "note": "Hands-on, 19 cases",
+          "ask": "What happens when one part of the brain goes missing?"
+        },
+        {
           "slug": "why-cant-you-tickle-yourself",
           "title": "Why can't you tickle yourself?",
           "blurb": "Your brain knows your own touch is coming, so it turns the feeling down before it arrives.",

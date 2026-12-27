@@ -7,7 +7,7 @@ The site has two halves:
 - **[Explainers](https://anilkumaroleti.github.io/Explainers/)**: one idea per page, with a picture you can play with.
 - **[Articles](https://anilkumaroleti.github.io/Explainers/articles/)**: longer reads that take one subject from the basics to the fine print, in chapters.
 
-There are 93 explainers and 13 articles so far, in seven groups: analytics and data science, AI and technology, body and health, brain and mind, big ideas, world and history, and screen and sport.
+There are 94 explainers and 13 articles so far, in seven groups: analytics and data science, AI and technology, body and health, brain and mind, big ideas, world and history, and screen and sport.
 
 Nothing to install. Every page opens in any browser, on a phone or a laptop, and has its own address you can share, for example https://anilkumaroleti.github.io/Explainers/why-cant-you-tickle-yourself/.
 
