@@ -454,6 +454,15 @@
           "artifact": "7f720202-6fab-470c-ae10-b532409e230c"
         },
         {
+          "slug": "your-working-brain",
+          "title": "Your working brain",
+          "blurb": "A 3D brain you can turn, open and see through. Tap any of 84 areas to learn what it does, then switch one off.",
+          "artifact": "c2785506-fbd2-4dac-aad9-d86bed8883fb",
+          "note": "Hands-on, 3D",
+          "ask": "What does each part of your brain do for you?",
+          "css": "body>div[style*=\"grid-column\"]{display:none!important}"
+        },
+        {
           "slug": "how-the-brain-got-so-powerful",
           "title": "How the Brain Got So Powerful",
           "blurb": "Thirteen chapters, from the first neurons to you.",
